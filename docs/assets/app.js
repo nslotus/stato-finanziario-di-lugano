@@ -80,7 +80,7 @@ const T = {
     notBudget: "non a preventivo", notSpent: "non spesa",
     hint: "Trascinate per scorrere · rotella o pizzico per allargare uno spicchio · doppio clic su una stella per avvicinarvi · 0 per la vista d'insieme",
     legend: "Luminosità: spesa 2025 (mio CHF)",
-    budget: "Preventivo", actual: "Consuntivo", diff: "Scarto", cant: "cantonale", cantTip: "Importo fissato o calcolato dal Cantone, secondo i documenti citati", cons: "consortile", consTip: "Importo deciso in un consorzio di comuni, nel quale la Città ha una quota dei voti e delle spese", cantSay: "Cosa dicono i documenti", cantNote: "«cantonale»: voci il cui importo, secondo i documenti citati, è fissato o calcolato dal Cantone; «consortile»: voci decise in un consorzio di comuni, nel quale la Città ha una quota dei voti e delle spese (in entrambi i casi i conti citati sono almeno il 90% della voce). Per le altre voci la Città non pubblica la base legale della spesa (dati mancanti #2): una voce senza il segno non è per forza una scelta del Municipio. «Netto»: lo scarto dei costi meno quello dei ricavi.", netLine: "Netto: lo scarto dei costi meno quello dei ricavi, cioè quanto è cambiato ciò che la voce costa alla Città, al netto di ciò che incassa.", net: "Netto", netTip: "Scarto netto: lo scarto dei costi meno quello dei ricavi, cioè quanto è cambiato ciò che la voce costa alla Città al netto di ciò che incassa", netNA: "n.d.", mio: "mio CHF", fn: "Funzione", line: "Voce",
+    budget: "Preventivo", actual: "Consuntivo", diff: "Scarto", cant: "cantonale", cantTip: "Importo fissato o calcolato dal Cantone, secondo i documenti citati", cons: "consortile", consTip: "Importo deciso in un consorzio di comuni, nel quale la Città ha una quota dei voti e delle spese", cantSay: "Cosa dicono i documenti", cantNote: "«cantonale»: voci il cui importo, secondo i documenti citati, è fissato o calcolato dal Cantone; «consortile»: voci decise in un consorzio di comuni, nel quale la Città ha una quota dei voti e delle spese (in entrambi i casi i conti citati sono almeno il 90% della voce). Per le altre voci la Città non pubblica la base legale della spesa (dati mancanti #2): una voce senza il segno non è per forza una scelta del Municipio. «Netto»: lo scarto dei costi meno quello dei ricavi.", netSum: (list, star) => `Pesano di più sullo scarto netto: ${list}.${star ? " * ha il suo «Perché?»: aprite la voce." : ""}`, netLine: "Netto: lo scarto dei costi meno quello dei ricavi, cioè quanto è cambiato ciò che la voce costa alla Città, al netto di ciò che incassa.", net: "Netto", netTip: "Scarto netto: lo scarto dei costi meno quello dei ricavi, cioè quanto è cambiato ciò che la voce costa alla Città al netto di ciò che incassa", netNA: "n.d.", mio: "mio CHF", fn: "Funzione", line: "Voce",
     neutral: "Sopra o sotto il preventivo non è di per sé un bene o un male: può essere un risparmio, un lavoro non fatto o un bisogno in crescita.",
     scale: () => mode === "pct" ? "L'altezza segue lo scarto in percentuale su una scala compressa: i cerchi segnano 2, 5, 10, 25, 50 e 100%. Attenzione: una voce piccola può avere uno scarto percentuale grande su pochi franchi." : "L'altezza segue lo scarto in franchi su una scala compressa: i cerchi segnano 0.1, 0.25, 0.5, 1, 2 e 5 milioni.",
     height: "Altezza", view: "Cielo per",
@@ -154,7 +154,7 @@ const T = {
     notBudget: "not in the budget", notSpent: "not spent",
     hint: "Drag to scroll · wheel or pinch to widen a slice · double-click a star to get closer · 0 for the overview",
     legend: "Brightness: 2025 spending (CHF million)",
-    budget: "Budget", actual: "Actual", diff: "Gap", cant: "cantonal", cantTip: "Amount set or calculated by the Canton, as the cited documents say", cons: "consortium", consTip: "Amount decided in a consortium of municipalities, in which the City has a share of votes and costs", cantSay: "What the documents say", cantNote: "“cantonal”: lines whose amount, as the cited documents say, the Canton sets or calculates; “consortium”: lines decided in a consortium of municipalities, in which the City has a share of votes and costs (in both cases the cited accounts are at least 90% of the line). For the other lines the City does not publish the legal basis of its spending (missing data #2): a line without the tag is not necessarily a choice of the Municipio. “Net”: the cost gap less the revenue gap.", netLine: "Net: the cost gap less the revenue gap, i.e. how much what the line costs the City changed, net of what it earns.", net: "Net", netTip: "Net gap: the cost gap minus the revenue gap, i.e. how much what the line costs the City changed, net of what it earns", netNA: "n/a", mio: "CHF million", fn: "Function", line: "Line",
+    budget: "Budget", actual: "Actual", diff: "Gap", cant: "cantonal", cantTip: "Amount set or calculated by the Canton, as the cited documents say", cons: "consortium", consTip: "Amount decided in a consortium of municipalities, in which the City has a share of votes and costs", cantSay: "What the documents say", cantNote: "“cantonal”: lines whose amount, as the cited documents say, the Canton sets or calculates; “consortium”: lines decided in a consortium of municipalities, in which the City has a share of votes and costs (in both cases the cited accounts are at least 90% of the line). For the other lines the City does not publish the legal basis of its spending (missing data #2): a line without the tag is not necessarily a choice of the Municipio. “Net”: the cost gap less the revenue gap.", netSum: (list, star) => `Weighing most on the net gap: ${list}.${star ? " * has its “Why?”: open the line." : ""}`, netLine: "Net: the cost gap less the revenue gap, i.e. how much what the line costs the City changed, net of what it earns.", net: "Net", netTip: "Net gap: the cost gap minus the revenue gap, i.e. how much what the line costs the City changed, net of what it earns", netNA: "n/a", mio: "CHF million", fn: "Function", line: "Line",
     neutral: "Above or below budget is not good or bad by itself: it can be a saving, work not done, or a growing need.",
     scale: () => mode === "pct" ? "Height follows the gap in percent on a compressed scale: the circles mark 2, 5, 10, 25, 50 and 100%. Note: a small line can show a large percentage on a few francs." : "Height follows the gap in francs on a compressed scale: the circles mark 0.1, 0.25, 0.5, 1, 2 and 5 million.",
     height: "Height", view: "Sky by",
@@ -471,7 +471,9 @@ const side = (p) => (p == null || p >= 0 ? "up" : "down");
 const bars = (b, c) => { const m = Math.max(b, c, 1e-9); return `<div class="bars" aria-hidden="true"><span class="bb" style="width:${(b / m) * 100}%"></span><span class="ba" style="width:${(c / m) * 100}%"></span></div>`; };
 // the net gap: the cost gap less the revenue gap (null where the revenue is not known)
 const netOf = (b, c, rb, rc) => (rb == null || rc == null ? null : (c - rc) - (b - rb));
-const nums = (b, c, rb, rc, rnote) => { const t = T[lang], net = netOf(b, c, rb, rc); return `<dl class="nums"><div><dt>${t.budget}</dt><dd>${n(b, 2)}</dd></div><div><dt>${t.actual}</dt><dd>${n(c, 2)}</dd></div><div><dt>${t.diff}</dt><dd>${sgn(c - b, 2)}</dd></div><div title="${esc(t.netTip)}"><dt>${t.net}</dt><dd>${net == null ? t.netNA : sgn(net, 2)}</dd></div></dl><p class="small net-line">${t.netLine}${rnote ? ` ${esc(L(rnote))}` : ""}</p>`; };
+// the net-gap explanation is printed once per view: on the small card (peek), the phone card, and once in the full card
+const netLineHtml = (rnote) => `<p class="small net-line">${T[lang].netLine}${rnote ? ` ${esc(L(rnote))}` : ""}</p>`;
+const nums = (b, c, rb, rc, rnote, line = false) => { const t = T[lang], net = netOf(b, c, rb, rc); return `<dl class="nums"><div><dt>${t.budget}</dt><dd>${n(b, 2)}</dd></div><div><dt>${t.actual}</dt><dd>${n(c, 2)}</dd></div><div><dt>${t.diff}</dt><dd>${sgn(c - b, 2)}</dd></div><div title="${esc(t.netTip)}"><dt>${t.net}</dt><dd>${net == null ? t.netNA : sgn(net, 2)}</dd></div></dl>${line ? netLineHtml(rnote) : ""}`; };
 // "Perché?": the City's own words on a large gap (src/perche.json), or the pages read where it gives none
 function whyHtml(s, max = Infinity, head = true, w = s.why, title = T[lang].why) {
   const t = T[lang]; if (!w) return "";
@@ -493,6 +495,15 @@ function cantHtml(s, full = false) {
   const pages = [...new Set(c.accounts.map((a) => a.page))].join(", ");
   return `<p class="cant"><b>${c.kind === "consortium" ? t.cons : t.cant}</b> ${esc(L(c.basis))} <span class="small">(p. ${pages})</span></p>${full ? `<div class="sayall">${c.quotes.map((q) => `<p>«${esc(q.it)}» <span class="small">(p. ${q.page})</span></p>`).join("")}</div>` : ""}`;
 }
+// a group's or a function's net gap in one sentence: the lines that weigh most on it, and whether each has a "Perché?"
+function netSummary(s) {
+  if (s.kind === "line") return "";
+  const t = T[lang], kids = stars.filter((x) => x.kind === "line" && x.code.startsWith(s.code)).map((x) => ({ x, v: netOf(x.b, x.c, x.rb, x.rc) }))
+    .filter((k) => k.v != null && Math.abs(k.v) >= 0.5).sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).slice(0, 3);
+  if (!kids.length) return "";
+  const list = kids.map((k) => `${k.x.code} ${esc(L(k.x.label))} (${sgn(k.v, 2)})${k.x.why || k.x.whyNet ? " *" : ""}`).join(", ");
+  return `<p class="small net-sum">${t.netSum(list, kids.some((k) => k.x.why || k.x.whyNet))}</p>`;
+}
 const titleOf = (s) => (s.kind === "fn" ? L(s.f.name) : L(s.label));
 const groupOf = (code) => V.groups.find((g) => g.code === code.slice(0, 2));
 const pctOf = (b, c) => (b ? ((c - b) / b) * 100 : null);
@@ -507,7 +518,8 @@ function select(s, center) {
   peek.innerHTML = `<button class="p-x" aria-label="${t.close}">×</button><button class="p-back" aria-label="${t.peekBack}" title="${t.peekBack}"${peekPinned ? "" : " hidden"}>↺</button><div class="eyebrow">${Wd().slice} ${s.f.code} · ${esc(L(s.f.name))}${g && g.code !== s.code ? ` · ${g.code} ${esc(tr(g.label))}` : ""}</div>
     <h2>${s.kind === "line" ? `<i>${s.code}</i> ` : ""}${esc(titleOf(s))}${cantTag(s)}</h2>
     <div class="dev ${side(s.p)}">${devText(s)}<small>${s.p == null || s.only ? "" : onBudget(s) ? (mode === "chf" ? t.onLineChf : t.onLine) : s.p >= 0 ? t.over : t.under}</small></div>
-    ${bars(s.b, s.c)}${nums(s.b, s.c, s.rb, s.rc, s.rnote)}${cantHtml(s)}
+    ${bars(s.b, s.c)}${nums(s.b, s.c, s.rb, s.rc, s.rnote, true)}${cantHtml(s)}
+    ${netSummary(s)}
     ${s.whyNet ? whyHtml(s, 230, true, s.whyNet, t.whyNet) : ""}${s.why ? whyHtml(s, 230) : said ? `<p class="say"><b>${said[0]}:</b> «${esc(said[1].length > 230 ? said[1].slice(0, 228) + "…" : said[1])}»</p>` : ""}
     <div class="open">${s.kind === "fn" ? Wd().open(V.groups.filter((x) => x.code[0] === s.f.code).length) : t.openLine} <span aria-hidden="true">→</span></div>`;
   peek.hidden = false; placePeek();
@@ -584,7 +596,7 @@ function groupCard(g, current) {
   const t = T[lang], kids = stars.filter((x) => x.kind === "line" && x.code.startsWith(g.code)), p = pctOf(g.p25, g.c25), open = focus.open.has(g.code), sayOpen = focus.say?.has(g.code);
   return `<article class="card" data-y="${mode === "pct" ? p ?? 0 : g.c25 - g.p25}" data-key="g${g.code}">
     <header><i>${g.code}</i><h3>${esc(tr(g.label))}</h3><b class="dv ${side(p)}">${p == null ? t.notBudget : `${sgn(p, 1)}%`}</b></header>
-    ${bars(g.p25, g.c25)}${nums(g.p25, g.c25, g.rp25, g.rc25)}
+    ${bars(g.p25, g.c25)}${nums(g.p25, g.c25, g.rp25, g.rc25)}${netSummary({ kind: "group", code: g.code })}
     <div class="btns"><button class="more" data-group="${g.code}" aria-expanded="${open}">${Wd().units(kids.length)} <span aria-hidden="true">${open ? "▴" : "▾"}</span></button>
     ${g.text?.length ? `<button class="more" data-say="${g.code}" aria-expanded="${!!sayOpen}">${t.say} <span aria-hidden="true">${sayOpen ? "▴" : "▾"}</span></button>` : ""}</div>
     ${sayOpen ? `<div class="sayall">${g.text.map((x) => `<p>${esc(x)}</p>`).join("")}</div>` : ""}
@@ -596,7 +608,7 @@ function fnCard(f) {
   const t = T[lang];
   return `<article class="card" data-y="${mode === "pct" ? f.pct : f.c25 - f.p25}" data-key="f${f.code}">
     <header><i>${f.code}</i><h3>${esc(L(f.name))}</h3><b class="dv ${side(f.pct)}">${sgn(f.pct, 1)}%</b></header>
-    ${bars(f.p25, f.c25)}${nums(f.p25, f.c25, f.rp25, f.rc25, f.rnote)}
+    ${bars(f.p25, f.c25)}${nums(f.p25, f.c25, f.rp25, f.rc25, f.rnote)}${netSummary({ kind: "fn", code: f.code })}
     <button class="more" data-fn="${f.code}">${Wd().open(V.groups.filter((x) => x.code[0] === f.code).length)} <span aria-hidden="true">→</span></button>
   </article>`;
 }
@@ -852,7 +864,7 @@ function renderFocus(from) {
     <div class="f-line"><span>${hz()}</span></div><span class="f-tag up">↑ ${t.over}</span><span class="f-tag down">↓ ${t.under}</span>
     <svg class="f-links" aria-hidden="true"></svg>
     <div class="orb" style="--r:${orbR}px"><div class="ball"></div><div class="orb-text"><div class="eyebrow">${s.kind === "fn" ? esc(L(f.account)) : `${Wd().unit} ${s.code}`}</div>
-      <h2>${esc(titleOf(s))}</h2><div class="dev ${side(s.p)}">${devText(s)}</div><div class="small">${t.budget} ${n(s.b, 2)} → ${t.actual} ${n(s.c, 2)} ${t.mio}</div>
+      <h2>${esc(titleOf(s))}</h2><div class="dev ${side(s.p)}">${devText(s)}</div><div class="small">${t.budget} ${n(s.b, 2)} → ${t.actual} ${n(s.c, 2)} ${t.mio}</div>${netOf(s.b, s.c, s.rb, s.rc) == null ? "" : `<div class="small"><b>${t.net} ${sgn(netOf(s.b, s.c, s.rb, s.rc), 2)}</b></div>`}${netLineHtml(s.rnote)}
       ${s.only ? `<p class="small">${s.only === "actual" ? t.onlyActual : t.onlyBudget}</p>` : ""}${pagesOf(s)}</div></div>
     <div class="cards">${meaning.join("")}${context.join("")}</div>`;
   focusEl.hidden = false; if (fresh) focusEl.scrollTop = 0;
@@ -895,8 +907,11 @@ function layoutFocus(from) {
   ctxCards.forEach((el) => (el.style.width = `${cwC}px`));
   focusEl.querySelector(".f-line").style.top = `${cy}px`;
   focusEl.querySelectorAll(".f-tag").forEach((el) => (el.style.top = `${el.classList.contains("up") ? cy - 30 : cy + 10}px`));
-  orb.style.left = `${cx}px`; orb.style.top = `${cy}px`;
+  orb.style.left = `${cx}px`;
   const span = H * 0.36, yOf = (p) => cy - Math.sign(p) * span * Math.abs(p) / (Math.abs(p) + SC().focusK);
+  // the open star sits at its own gap, on the same scale as the cards (not on the budget line)
+  const fs = focus.s, oy = Math.min(H - 24 - r, Math.max(78 + r + 8, yOf(mode === "pct" ? fs.p ?? 0 : fs.c - fs.b)));
+  orb.style.top = `${oy}px`;
   const colX = { L: cx - r - gapX - cw, R: cx + r + gapX, C: cx + r + gapX + cw + 40 };
   const items = meaning.map((el) => ({ el, h: el.offsetHeight, want: yOf(+el.dataset.y) })).sort((a, b) => a.want - b.want);
   const HEAD = 22;
@@ -919,10 +934,10 @@ function layoutFocus(from) {
     it.x = colX[it.col];
     const was = lastPos.get(it.el.dataset.key);
     it.el.style.setProperty("--d", was ? "0ms" : `${Math.min(i, 10) * 45}ms`);
-    it.el.style.transform = was ? `translate(${was.x}px, ${was.y}px)` : `translate(${cx - cw / 2}px, ${cy - 20}px) scale(0.5)`;
+    it.el.style.transform = was ? `translate(${was.x}px, ${was.y}px)` : `translate(${cx - cw / 2}px, ${oy - 20}px) scale(0.5)`;
     if (was) it.el.classList.add("in");
   });
-  if (from) { orb.style.setProperty("--fx", `${from.x - cx}px`); orb.style.setProperty("--fy", `${from.y - cy}px`); orb.classList.add("from"); void orb.offsetWidth; requestAnimationFrame(() => orb.classList.remove("from")); }
+  if (from) { orb.style.setProperty("--fx", `${from.x - cx}px`); orb.style.setProperty("--fy", `${from.y - oy}px`); orb.classList.add("from"); void orb.offsetWidth; requestAnimationFrame(() => orb.classList.remove("from")); }
   void focusEl.offsetWidth;
   requestAnimationFrame(() => all.forEach((it) => { it.el.style.transform = `translate(${it.x}px, ${it.y}px)`; it.el.classList.add("in"); }));
   lastPos = new Map(all.map((it) => [it.el.dataset.key, { x: it.x, y: it.y }]));
@@ -933,7 +948,7 @@ function layoutFocus(from) {
   links.style.height = `${reach}px`; focusEl.querySelector(".f-dim").style.height = `${reach}px`;
   links.setAttribute("viewBox", `0 0 ${W} ${reach}`);
   links.innerHTML = all.map((it) => {
-    const ctx = it.col === "C", ex = it.col === "L" ? it.x + cw : it.x, ey = it.y + 22, sx = cx + (it.col === "L" ? -r : r) * 0.92, sy = cy;
+    const ctx = it.col === "C", ex = it.col === "L" ? it.x + cw : it.x, ey = it.y + 22, sx = cx + (it.col === "L" ? -r : r) * 0.92, sy = oy;
     const mx = (sx + ex) / 2;
     return `<path d="M ${sx} ${sy} C ${mx} ${sy}, ${mx} ${ey}, ${ex} ${ey}" class="${ctx ? "ctx" : ""}" style="--d:${ctx ? 300 : 120}ms"/>`;
   }).join("");

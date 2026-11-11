@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Reviewer's last notes:
+  - The "Netto" explanation appears once per view, not on every card.
+  - A star opened in the sky now sits at its own gap in its card; 710 (+4.14) was drawn on the budget line.
+  - Function, sector and group cards name the lines that weigh most on the net gap, e.g. Ambiente (+5.72): 710 +4.14,
+    720 +2.85, 769 −0.68. Each has its "Perché?".
+  - The tax notes (910, centre 2010) quote the City's itemised list (p. 127), including global tax credits of −2.62.
+    The items add up to +27.95 against a revenue gap of +27.61; the note says the 0.34 difference is not itemised.
+    The full card shows the line's net gap next to it.
 - Reviewer's notes on the net gap:
   - Line 910 Imposte showed a net gap of −286.47, because the budget's table by function leaves out the CHF 258.0
     million tax yield (p. 40) that the accounts book on 910. The yield is now added to 910's budget revenue, and

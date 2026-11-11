@@ -560,28 +560,23 @@
    "quotes": [
     {
      "file": "sources/city-consuntivo-2025-messaggio.pdf",
-     "page": 14,
-     "it": "Tra i più marcati scostamenti sottostanti questa evoluzione segnaliamo le maggiori sopravvenienze di imposta sia di persone fisiche che giuridiche per CHF 23.3 mio"
+     "page": 127,
+     "it": "Di seguito riportiamo i principali scostamenti dei ricavi da imposte – gruppo 40: … Sopravvenienze imposta PF e PG + CHF23.36 mio … Imposte suppletorie PF e PG + CHF 2.67 mio … Recupero imposte abbandonate PF e PG + CHF 0.87 mio … Computi globali di imposta PF e PG - CHF 2.62 mio … Imposte alla fonte PF + CHF 1.40 mio … Imposte speciali + CHF 2.27 mio"
     },
     {
      "file": "sources/city-consuntivo-2025-messaggio.pdf",
      "page": 58,
      "it": "Questa significativa variazione è in gran parte giustificata da decisioni di tassazione di imprese operanti nel settore del “trading” di materie prime e dello “shipping” che hanno beneficiato di condizioni di mercato eccezionali negli anni di esercizio 2022-2024."
-    },
-    {
-     "file": "sources/city-consuntivo-2025-messaggio.pdf",
-     "page": 14,
-     "it": "Ulteriori incrementi di CHF 6.3 mio si sono registrati per imposte supplettorie, imposte alla fonte e imposte speciali."
     }
    ],
-   "en": "\"Among the largest deviations … higher tax windfalls (late assessments) from both individuals and companies, CHF 23.3 million.\" \"This large change is mostly explained by tax assessments of companies in commodity trading and shipping, which enjoyed exceptional market conditions in the financial years 2022–2024.\" \"A further CHF 6.3 million came from supplementary taxes, withholding taxes and special taxes.\"",
+   "en": "The main deviations in tax revenue (group 40) against the 2025 budget: tax windfalls (late assessments) from individuals and companies +CHF 23.36 million; supplementary taxes +2.67; abandoned taxes recovered +0.87; global tax credits −2.62; withholding tax +1.40; special taxes +2.27. \"This large change is mostly explained by tax assessments of companies in commodity trading and shipping, which enjoyed exceptional market conditions in the financial years 2022–2024.\"",
    "searched": {
     "it": "consuntivo 2025, pp. 14, 38, 40, 50, 57–59 e 127.",
     "en": "2025 accounts, pp. 14, 38, 40, 50, 57–59 and 127."
    },
    "computed": {
-    "it": "il gettito (258 milioni) è stato quello previsto; i 27.6 milioni di ricavi in più sono sopravvenienze e altre imposte.",
-    "en": "the tax yield (258 million) was as budgeted; the 27.6 million of extra revenue are windfalls and other taxes."
+    "it": "le voci elencate dalla Città sommano a +27.95 milioni (23.36 + 2.67 + 0.87 − 2.62 + 1.40 + 2.27), contro uno scarto dei ricavi della voce di +27.61: la differenza (−0.34) riguarda voci minori che la Città non elenca. Il gettito (258 milioni) è stato quello previsto.",
+    "en": "the items the City lists add up to +27.95 million (23.36 + 2.67 + 0.87 − 2.62 + 1.40 + 2.27), against a revenue gap on this line of +27.61: the difference (−0.34) is smaller items the City does not list. The tax yield (258 million) was as budgeted."
    }
   },
   "fn 961": {
@@ -677,28 +672,23 @@
    "quotes": [
     {
      "file": "sources/city-consuntivo-2025-messaggio.pdf",
-     "page": 14,
-     "it": "Tra i più marcati scostamenti sottostanti questa evoluzione segnaliamo le maggiori sopravvenienze di imposta sia di persone fisiche che giuridiche per CHF 23.3 mio"
+     "page": 127,
+     "it": "Di seguito riportiamo i principali scostamenti dei ricavi da imposte – gruppo 40: … Sopravvenienze imposta PF e PG + CHF23.36 mio … Imposte suppletorie PF e PG + CHF 2.67 mio … Recupero imposte abbandonate PF e PG + CHF 0.87 mio … Computi globali di imposta PF e PG - CHF 2.62 mio … Imposte alla fonte PF + CHF 1.40 mio … Imposte speciali + CHF 2.27 mio"
     },
     {
      "file": "sources/city-consuntivo-2025-messaggio.pdf",
      "page": 58,
      "it": "Questa significativa variazione è in gran parte giustificata da decisioni di tassazione di imprese operanti nel settore del “trading” di materie prime e dello “shipping” che hanno beneficiato di condizioni di mercato eccezionali negli anni di esercizio 2022-2024."
-    },
-    {
-     "file": "sources/city-consuntivo-2025-messaggio.pdf",
-     "page": 14,
-     "it": "Ulteriori incrementi di CHF 6.3 mio si sono registrati per imposte supplettorie, imposte alla fonte e imposte speciali."
     }
    ],
-   "en": "\"Among the largest deviations … higher tax windfalls (late assessments) from both individuals and companies, CHF 23.3 million.\" \"This large change is mostly explained by tax assessments of companies in commodity trading and shipping, which enjoyed exceptional market conditions in the financial years 2022–2024.\" \"A further CHF 6.3 million came from supplementary taxes, withholding taxes and special taxes.\"",
+   "en": "The main deviations in tax revenue (group 40) against the 2025 budget: tax windfalls (late assessments) from individuals and companies +CHF 23.36 million; supplementary taxes +2.67; abandoned taxes recovered +0.87; global tax credits −2.62; withholding tax +1.40; special taxes +2.27. \"This large change is mostly explained by tax assessments of companies in commodity trading and shipping, which enjoyed exceptional market conditions in the financial years 2022–2024.\" Default interest on tax receivables also rose, +CHF 686,769.84 (p. 127).",
    "searched": {
     "it": "consuntivo 2025, pp. 14, 50, 57–59 e 127.",
     "en": "2025 accounts, pp. 14, 50, 57–59 and 127."
    },
    "computed": {
-    "it": "i ricavi qui sono senza il gettito di 258 milioni, come nella tabella per dicastero (p. 40).",
-    "en": "revenue here excludes the 258 million tax yield, as in the department table (p. 40)."
+    "it": "le voci elencate (+27.95 milioni), gli interessi di mora (+0.69) e il contributo cantonale (+0.14, p. 127) sommano a +28.78, contro uno scarto dei ricavi del centro di +28.44: la differenza (−0.34) non è commentata. I ricavi qui sono senza il gettito di 258 milioni, come nella tabella per dicastero (p. 40).",
+    "en": "the listed items (+27.95 million), default interest (+0.69) and the cantonal contribution (+0.14, p. 127) add up to +28.78, against a revenue gap for the centre of +28.44: the difference (−0.34) is not commented on. Revenue here excludes the 258 million tax yield, as in the department table (p. 40)."
    }
   },
   "org 2020": {
