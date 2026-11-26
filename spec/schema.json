@@ -1,0 +1,646 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nslotus.github.io/stato-finanziario-di-lugano/schema/tax.schema.json",
+  "title": "window.TAX: data for the 'Le mie imposte / My taxes' calculator",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "dataVersion",
+    "year",
+    "currency",
+    "generatedAt",
+    "multiplier",
+    "taxBase",
+    "allocation",
+    "functions",
+    "groups",
+    "lines",
+    "sources",
+    "strings",
+    "version"
+  ],
+  "$defs": {
+    "i18n": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "it",
+        "en"
+      ],
+      "properties": {
+        "it": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "share": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Fraction, at most 8 decimals"
+    },
+    "mio": {
+      "type": "number",
+      "description": "CHF million, at most 6 decimals (= to the franc)"
+    },
+    "sourceId": {
+      "type": "string",
+      "enum": [
+        "consuntivo2025",
+        "preventivo2025",
+        "dcMoltiplicatori",
+        "cs2026",
+        "bu36_2024",
+        "estvTI"
+      ],
+      "description": "Extend this enum when a source is added"
+    },
+    "tariffRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "upTo",
+        "rate",
+        "taxAtUpTo"
+      ],
+      "properties": {
+        "upTo": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Upper bound of the category in CHF; null for the last, open category"
+        },
+        "rate": {
+          "type": "number",
+          "description": "Percent (income) or per mille (wealth) of the part of income in this category; the first category applies to the whole amount up to its bound"
+        },
+        "taxAtUpTo": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Tax due at the category's upper bound, as printed in the official table; null for the last category"
+        }
+      }
+    },
+    "strs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "unit"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "dataVersion": {
+      "type": "string",
+      "pattern": "^\\d{4}\\.\\d+$",
+      "description": "<year of the accounts>.<revision>; bump on any change to numbers"
+    },
+    "year": {
+      "type": "integer",
+      "description": "Year of the accounts the shares come from (2025)"
+    },
+    "currency": {
+      "const": "CHF"
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "multiplier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "year",
+        "pf",
+        "pg",
+        "basisIt",
+        "basisEn",
+        "sources"
+      ],
+      "properties": {
+        "year": {
+          "type": "integer"
+        },
+        "pf": {
+          "type": "integer",
+          "minimum": 40,
+          "maximum": 150,
+          "description": "Municipal multiplier for individuals, % of the cantonal base tax"
+        },
+        "pg": {
+          "type": "integer",
+          "minimum": 40,
+          "maximum": 150
+        },
+        "next": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "year",
+            "pf",
+            "pg"
+          ],
+          "properties": {
+            "year": {
+              "type": "integer"
+            },
+            "pf": {
+              "type": "integer"
+            },
+            "pg": {
+              "type": "integer"
+            }
+          },
+          "description": "The following year's multiplier, shown as a note only"
+        },
+        "basisIt": {
+          "type": "string"
+        },
+        "basisEn": {
+          "type": "string"
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/sourceId"
+          }
+        }
+      }
+    },
+    "taxBase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gettitoMio",
+        "gettitoPfMio",
+        "gettitoPgMio",
+        "fabbisognoMio",
+        "costTotalMio",
+        "avanzoMio",
+        "sources"
+      ],
+      "properties": {
+        "gettitoMio": {
+          "$ref": "#/$defs/mio",
+          "description": "Tax yield (gettito) at the multiplier, 258.0"
+        },
+        "gettitoPfMio": {
+          "$ref": "#/$defs/mio"
+        },
+        "gettitoPgMio": {
+          "$ref": "#/$defs/mio"
+        },
+        "fabbisognoMio": {
+          "$ref": "#/$defs/mio",
+          "description": "Costs minus all revenue except the gettito: the City's 'fabbisogno', 234.265083 (accounts p. 40)"
+        },
+        "costTotalMio": {
+          "$ref": "#/$defs/mio"
+        },
+        "avanzoMio": {
+          "$ref": "#/$defs/mio",
+          "description": "gettito - fabbisogno = the year's surplus"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceId"
+          }
+        }
+      }
+    },
+    "allocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default",
+        "bases",
+        "mandatedShareOfNet"
+      ],
+      "properties": {
+        "default": {
+          "enum": [
+            "net",
+            "gross"
+          ]
+        },
+        "bases": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "net",
+            "gross"
+          ],
+          "properties": {
+            "net": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "poolMio",
+                "offsetsMio",
+                "formulaIt",
+                "formulaEn"
+              ],
+              "properties": {
+                "poolMio": {
+                  "$ref": "#/$defs/mio"
+                },
+                "offsetsMio": {
+                  "$ref": "#/$defs/mio"
+                },
+                "formulaIt": {
+                  "type": "string"
+                },
+                "formulaEn": {
+                  "type": "string"
+                }
+              }
+            },
+            "gross": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "poolMio",
+                "formulaIt",
+                "formulaEn"
+              ],
+              "properties": {
+                "poolMio": {
+                  "$ref": "#/$defs/mio"
+                },
+                "formulaIt": {
+                  "type": "string"
+                },
+                "formulaEn": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "mandatedShareOfNet": {
+          "$ref": "#/$defs/share",
+          "description": "Share of the net pool in lines tagged cantonal or consortium"
+        }
+      }
+    },
+    "functions": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "name",
+          "hash",
+          "costMio",
+          "netPositiveMio",
+          "shareNet",
+          "shareGross",
+          "shareNetMandated"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[0-9]$"
+          },
+          "name": {
+            "$ref": "#/$defs/i18n"
+          },
+          "hash": {
+            "type": "string",
+            "pattern": "^settore/[0-9]$"
+          },
+          "costMio": {
+            "$ref": "#/$defs/mio"
+          },
+          "netPositiveMio": {
+            "$ref": "#/$defs/mio"
+          },
+          "shareNet": {
+            "$ref": "#/$defs/share"
+          },
+          "shareGross": {
+            "$ref": "#/$defs/share"
+          },
+          "shareNetMandated": {
+            "$ref": "#/$defs/share"
+          }
+        }
+      }
+    },
+    "groups": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "fn",
+          "label"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[0-9]{2}$"
+          },
+          "fn": {
+            "type": "string",
+            "pattern": "^[0-9]$"
+          },
+          "label": {
+            "$ref": "#/$defs/i18n"
+          }
+        }
+      }
+    },
+    "lines": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "fn",
+          "group",
+          "label",
+          "costMio",
+          "revenueMio",
+          "netMio",
+          "shareNet",
+          "shareGross",
+          "mandate",
+          "page",
+          "hash"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[0-9]{3}$"
+          },
+          "fn": {
+            "type": "string",
+            "pattern": "^[0-9]$"
+          },
+          "group": {
+            "type": "string",
+            "pattern": "^[0-9]{2}$"
+          },
+          "label": {
+            "$ref": "#/$defs/i18n"
+          },
+          "costMio": {
+            "$ref": "#/$defs/mio"
+          },
+          "revenueMio": {
+            "$ref": "#/$defs/mio",
+            "description": "Line's own revenue. For line 910 the tax yield (258.0) is already taken out."
+          },
+          "netMio": {
+            "$ref": "#/$defs/mio",
+            "description": "costMio - revenueMio; negative = the line earns more than it costs"
+          },
+          "shareNet": {
+            "$ref": "#/$defs/share",
+            "description": "0 when netMio <= 0; otherwise netMio / allocation.bases.net.poolMio"
+          },
+          "shareGross": {
+            "$ref": "#/$defs/share",
+            "description": "costMio / allocation.bases.gross.poolMio"
+          },
+          "mandate": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "basis"
+                ],
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "cantonal",
+                      "consortium"
+                    ]
+                  },
+                  "basis": {
+                    "$ref": "#/$defs/i18n"
+                  }
+                }
+              }
+            ]
+          },
+          "page": {
+            "type": "integer",
+            "description": "Page of the consuntivo 2025 message (no. 12700) with the line's figures"
+          },
+          "hash": {
+            "type": "string",
+            "pattern": "^settore/[0-9]{3}$",
+            "description": "Route of the line's card on the site"
+          },
+          "note": {
+            "$ref": "#/$defs/i18n",
+            "description": "Optional one-sentence caveat for lines whose name misleads (990, 710, 022); it is a sentence fragment starting in lower case"
+          }
+        }
+      }
+    },
+    "estimator": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "OPTIONAL. Present only if the income-to-tax estimate ships. Experimental until checked against the official cantonal calculator.",
+      "required": [
+        "status",
+        "year",
+        "cantonalMultiplierPct",
+        "incomeRoundTo",
+        "wealthRoundTo",
+        "exemptIncome",
+        "exemptWealth",
+        "scales",
+        "sources"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "experimental",
+            "verified"
+          ]
+        },
+        "year": {
+          "type": "integer"
+        },
+        "cantonalMultiplierPct": {
+          "const": 100
+        },
+        "incomeRoundTo": {
+          "const": 100
+        },
+        "wealthRoundTo": {
+          "const": 1000
+        },
+        "exemptIncome": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "A",
+            "B"
+          ],
+          "properties": {
+            "A": {
+              "type": "integer"
+            },
+            "B": {
+              "type": "integer"
+            }
+          }
+        },
+        "exemptWealth": {
+          "type": "integer"
+        },
+        "scales": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "A",
+            "B",
+            "wealthPerMille"
+          ],
+          "properties": {
+            "A": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/tariffRow"
+              },
+              "description": "Art. 35 cpv. 1 LT: single people without dependants"
+            },
+            "B": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/tariffRow"
+              },
+              "description": "Art. 35 cpv. 2 LT: married couples, and single parents / people supporting dependants"
+            },
+            "wealthPerMille": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/tariffRow"
+              },
+              "description": "Art. 49 LT, per mille"
+            }
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceId"
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/sourceId"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "publisher",
+          "title",
+          "url",
+          "pages",
+          "note"
+        ],
+        "properties": {
+          "publisher": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "pages": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "strings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "it",
+        "en"
+      ],
+      "description": "Only the title lives in the data file. All UI wording lives in assets/app.js T[lang].tax (see COPY.md), like the rest of the site.",
+      "properties": {
+        "it": {
+          "$ref": "#/$defs/strs"
+        },
+        "en": {
+          "$ref": "#/$defs/strs"
+        }
+      }
+    },
+    "version": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "data",
+        "method"
+      ],
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "data": {
+          "type": "string"
+        },
+        "method": {
+          "type": "integer",
+          "description": "Bump when the allocation method changes"
+        }
+      }
+    }
+  }
+}
