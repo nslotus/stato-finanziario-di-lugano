@@ -71,18 +71,18 @@ const T = {
     go: "Esplora da soli", example: "▶ Fate il tour guidato",
     controlsH: "Come muoversi",
     controls: ["<kbd>Trascinate</kbd> per scorrere il cielo", "<kbd>Rotella</kbd>, pizzico o <kbd>−</kbd> <kbd>+</kbd> in basso per lo zoom", "<kbd>Clic</kbd> su una stella: le sue cifre", "<kbd>Secondo clic</kbd> o clic sulla scheda: la apre",
-      "<kbd>Doppio clic</kbd>: vi avvicina alla stella", "<kbd>⤢</kbd> o <kbd>0</kbd>: vista d'insieme", "<kbd>←</kbd> <kbd>→</kbd> scorrono, <kbd>+</kbd> <kbd>−</kbd> ingrandiscono", "<kbd>Trascinate la scheda</kbd> dove non copre nulla; <kbd>↺</kbd> la riporta accanto alla stella", "<kbd>Esc</kbd> chiude; <kbd>?</kbd> riapre questa pagina", "<kbd>Il quadro</kbd>: entrate, debito, obbligazioni, personale e dati mancanti"],
+      "<kbd>Doppio clic</kbd>: vi avvicina alla stella", "<kbd>⤢</kbd> o <kbd>0</kbd>: vista d'insieme", "<kbd>←</kbd> <kbd>→</kbd> scorrono, <kbd>+</kbd> <kbd>−</kbd> ingrandiscono", "<kbd>N</kbd> e <kbd>P</kbd>: la stella seguente e la precedente, da sinistra a destra; <kbd>Invio</kbd> apre la scheda", "<kbd>Trascinate la scheda</kbd> dove non copre nulla; <kbd>↺</kbd> la riporta accanto alla stella", "<kbd>Esc</kbd> chiude; <kbd>?</kbd> riapre questa pagina", "<kbd>Il quadro</kbd>: entrate, debito, obbligazioni, personale e dati mancanti"],
     lede: "Siete al centro della cupola. Ogni stella è una voce di spesa della Città nel 2025. <b>L'orizzonte è il preventivo</b>: le voci che hanno speso più del previsto salgono, quelle che hanno speso meno scendono, tanto più quanto più grande è lo scarto (in franchi o in percentuale). Più è luminosa, più è grande la spesa.",
     legendBtn: "Legenda", zoomIn: "Ingrandisci", zoomOut: "Rimpicciolisci",
     moreFail: "Una parte dei dati non si è caricata: ricaricate la pagina per aprire le schede e il quadro.",
     method: "Metodo, fonti e controlli (in italiano)", show: "Mostra come", tilesBtn: "Riquadri", tilesTip: "La stessa spesa in riquadri e barre, al posto del cielo",
     table: "Tabella", sky: "Cielo", skyExplore: "Esplora il cielo", close: "Chiudi", horizon: "preventivo 2025", horizonFn: "preventivo 2025 · proposta del Municipio", over: "sopra il preventivo", under: "sotto il preventivo",
     notBudget: "non a preventivo", notSpent: "non spesa",
-    hint: "Trascinate per scorrere · rotella o pizzico per allargare uno spicchio · doppio clic su una stella per avvicinarvi · 0 per la vista d'insieme",
+    hint: "Trascinate per scorrere · rotella o pizzico per allargare uno spicchio · doppio clic su una stella per avvicinarvi · 0 per la vista d'insieme · N e P passano da una stella all'altra, Invio apre la scheda",
     legend: "Luminosità: spesa 2025 (mio CHF)",
-    budget: "Preventivo", actual: "Consuntivo", diff: "Scarto", cant: "cantonale", cantTip: "Importo fissato o calcolato dal Cantone, secondo i documenti citati", cons: "consortile", consTip: "Importo deciso in un consorzio di comuni, nel quale la Città ha una quota dei voti e delle spese", cantSay: "Cosa dicono i documenti", cantNote: "«cantonale»: voci il cui importo, secondo i documenti citati, è fissato o calcolato dal Cantone; «consortile»: voci decise in un consorzio di comuni, nel quale la Città ha una quota dei voti e delle spese (in entrambi i casi i conti citati sono almeno il 90% della voce). Per le altre voci la Città non pubblica la base legale della spesa (dati mancanti #2): una voce senza il segno non è per forza una scelta del Municipio. «Netto»: lo scarto dei costi meno quello dei ricavi.", netSum: (list, star) => `Pesano di più sullo scarto netto: ${list}.${star ? " * ha il suo «Perché?»: aprite la voce." : ""}`, netLine: "Netto: lo scarto dei costi meno quello dei ricavi, cioè quanto è cambiato ciò che la voce costa alla Città, al netto di ciò che incassa.", net: "Netto", netTip: "Scarto netto: lo scarto dei costi meno quello dei ricavi, cioè quanto è cambiato ciò che la voce costa alla Città al netto di ciò che incassa", netNA: "n.d.", mio: "mio CHF", fn: "Funzione", line: "Voce",
+    budget: "Preventivo", actual: "Consuntivo", diff: "Scarto", cant: "cantonale", cantTip: "Importo fissato o calcolato dal Cantone, secondo i documenti citati", cons: "consortile", consTip: "Importo deciso in un consorzio di comuni, nel quale la Città ha una quota dei voti e delle spese", cantSay: "Cosa dicono i documenti", cantNote: "«cantonale»: voci il cui importo, secondo i documenti citati, è fissato o calcolato dal Cantone; «consortile»: voci decise in un consorzio di comuni, nel quale la Città ha una quota dei voti e delle spese (in entrambi i casi i conti citati sono almeno il 90% della voce). Per le altre voci la Città non pubblica la base legale della spesa (dati mancanti #2): una voce senza il segno non è per forza una scelta del Municipio.", netSum: (list, star) => `Pesano di più sullo scarto netto: ${list}.${star ? " Le voci segnate * hanno il loro «Perché?»: apritele." : ""}`, netSplit: (r, rs, net, cost) => `Ricavi ${rs} milioni ${r > 0 ? "sopra" : "sotto"} il preventivo: per questo il netto (${net}) ${r > 0 ? "è sotto" : "è sopra"} lo scarto dei costi (${cost}).`, netLine: "Netto: lo scarto dei costi meno quello dei ricavi, cioè quanto è cambiato ciò che la voce costa alla Città, al netto di ciò che incassa.", net: "Netto", netTip: "Scarto netto: lo scarto dei costi meno quello dei ricavi, cioè quanto è cambiato ciò che la voce costa alla Città al netto di ciò che incassa", netNA: "n.d.", mio: "mio CHF", mioS: "mio", skip: "Salta alla tabella di tutte le voci", offScale: "Fuori scala: oltre il 100%, la stella è in cima al cielo.", fn: "Funzione", line: "Voce",
     neutral: "Sopra o sotto il preventivo non è di per sé un bene o un male: può essere un risparmio, un lavoro non fatto o un bisogno in crescita.",
-    scale: () => mode === "pct" ? "L'altezza segue lo scarto in percentuale su una scala compressa: i cerchi segnano 2, 5, 10, 25, 50 e 100%. Attenzione: una voce piccola può avere uno scarto percentuale grande su pochi franchi." : "L'altezza segue lo scarto in franchi su una scala compressa: i cerchi segnano 0.1, 0.25, 0.5, 1, 2 e 5 milioni.",
+    scale: () => mode === "pct" ? "L'altezza segue lo scarto in percentuale su una scala compressa: i cerchi segnano 2, 5, 10, 25, 50 e 100%. Le voci oltre il 100% sono fuori scala: le segna una freccia ▲ con la loro cifra. Attenzione: una voce piccola può avere uno scarto percentuale grande su pochi franchi." : "L'altezza segue lo scarto in franchi su una scala compressa: i cerchi segnano 0.1, 0.25, 0.5, 1, 2 e 5 milioni.",
     height: "Altezza", view: "Cielo per",
     why: "Perché?", whyNet: "Perché? Ricavi e netto", whyCity: "La Città", whyOnly: "La Città non spiega lo scarto; scrive soltanto", whyNone: "Il messaggio sul consuntivo 2025 non spiega questo scarto.", whyRead: "Pagine lette", whyCalc: "Calcolato qui, non dalla Città", whyTr: "", say: "La Città spiega", sayDiv: "La Città, sulla divisione", sayNone: "Il messaggio non commenta questa unità.", sayMore: "Che cosa dice la Città",
     W: {
@@ -145,18 +145,18 @@ const T = {
     go: "Explore on my own", example: "▶ Take the guided tour",
     controlsH: "Getting around",
     controls: ["<kbd>Drag</kbd> to scroll the sky", "<kbd>Wheel</kbd>, pinch or the <kbd>−</kbd> <kbd>+</kbd> buttons to zoom", "<kbd>Click</kbd> a star: its figures", "<kbd>Click again</kbd> or click the card: open it",
-      "<kbd>Double-click</kbd>: move closer to a star", "<kbd>⤢</kbd> or <kbd>0</kbd>: overview", "<kbd>←</kbd> <kbd>→</kbd> scroll, <kbd>+</kbd> <kbd>−</kbd> zoom", "<kbd>Drag the card</kbd> where it hides nothing; <kbd>↺</kbd> puts it back beside its star", "<kbd>Esc</kbd> closes; <kbd>?</kbd> reopens this page", "<kbd>Big picture</kbd>: revenue, debt, bonds, staff and missing data"],
+      "<kbd>Double-click</kbd>: move closer to a star", "<kbd>⤢</kbd> or <kbd>0</kbd>: overview", "<kbd>←</kbd> <kbd>→</kbd> scroll, <kbd>+</kbd> <kbd>−</kbd> zoom", "<kbd>N</kbd> and <kbd>P</kbd>: the next and previous star, left to right; <kbd>Enter</kbd> opens its card", "<kbd>Drag the card</kbd> where it hides nothing; <kbd>↺</kbd> puts it back beside its star", "<kbd>Esc</kbd> closes; <kbd>?</kbd> reopens this page", "<kbd>Big picture</kbd>: revenue, debt, bonds, staff and missing data"],
     lede: "You stand at the centre of the dome. Every star is one of the City's spending lines in 2025. <b>The horizon is the budget</b>: lines that spent more than planned rise, lines that spent less sink, the further the larger the gap (in francs or in percent). The brighter the star, the larger the spending.",
     legendBtn: "Legend", zoomIn: "Zoom in", zoomOut: "Zoom out",
     moreFail: "Part of the data did not load: reload the page to open the cards and the big picture.",
     method: "Method, sources and checks", show: "Show as", tilesBtn: "Tiles", tilesTip: "The same spending as tiles and bars, instead of the sky",
     table: "Table", sky: "Sky", skyExplore: "Explore the sky", close: "Close", horizon: "2025 budget", horizonFn: "2025 budget · Municipio's proposal", over: "above budget", under: "below budget",
     notBudget: "not in the budget", notSpent: "not spent",
-    hint: "Drag to scroll · wheel or pinch to widen a slice · double-click a star to get closer · 0 for the overview",
+    hint: "Drag to scroll · wheel or pinch to widen a slice · double-click a star to get closer · 0 for the overview · N and P step from star to star, Enter opens its card",
     legend: "Brightness: 2025 spending (CHF million)",
-    budget: "Budget", actual: "Actual", diff: "Gap", cant: "cantonal", cantTip: "Amount set or calculated by the Canton, as the cited documents say", cons: "consortium", consTip: "Amount decided in a consortium of municipalities, in which the City has a share of votes and costs", cantSay: "What the documents say", cantNote: "“cantonal”: lines whose amount, as the cited documents say, the Canton sets or calculates; “consortium”: lines decided in a consortium of municipalities, in which the City has a share of votes and costs (in both cases the cited accounts are at least 90% of the line). For the other lines the City does not publish the legal basis of its spending (missing data #2): a line without the tag is not necessarily a choice of the Municipio. “Net”: the cost gap less the revenue gap.", netSum: (list, star) => `Weighing most on the net gap: ${list}.${star ? " * has its “Why?”: open the line." : ""}`, netLine: "Net: the cost gap less the revenue gap, i.e. how much what the line costs the City changed, net of what it earns.", net: "Net", netTip: "Net gap: the cost gap minus the revenue gap, i.e. how much what the line costs the City changed, net of what it earns", netNA: "n/a", mio: "CHF million", fn: "Function", line: "Line",
+    budget: "Budget", actual: "Actual", diff: "Gap", cant: "cantonal", cantTip: "Amount set or calculated by the Canton, as the cited documents say", cons: "consortium", consTip: "Amount decided in a consortium of municipalities, in which the City has a share of votes and costs", cantSay: "What the documents say", cantNote: "“cantonal”: lines whose amount, as the cited documents say, the Canton sets or calculates; “consortium”: lines decided in a consortium of municipalities, in which the City has a share of votes and costs (in both cases the cited accounts are at least 90% of the line). For the other lines the City does not publish the legal basis of its spending (missing data #2): a line without the tag is not necessarily a choice of the Municipio.", netSum: (list, star) => `Weighing most on the net gap: ${list}.${star ? " Lines marked * have their “Why?”: open them." : ""}`, netSplit: (r, rs, net, cost) => `Revenue ${rs} million ${r > 0 ? "above" : "below"} budget: that is why the net gap (${net}) is ${r > 0 ? "below" : "above"} the cost gap (${cost}).`, netLine: "Net: the cost gap less the revenue gap, i.e. how much what the line costs the City changed, net of what it earns.", net: "Net", netTip: "Net gap: the cost gap minus the revenue gap, i.e. how much what the line costs the City changed, net of what it earns", netNA: "n/a", mio: "CHF million", mioS: "M", skip: "Skip to the table of every line", offScale: "Off the scale: beyond 100%, the star is at the top of the sky.", fn: "Function", line: "Line",
     neutral: "Above or below budget is not good or bad by itself: it can be a saving, work not done, or a growing need.",
-    scale: () => mode === "pct" ? "Height follows the gap in percent on a compressed scale: the circles mark 2, 5, 10, 25, 50 and 100%. Note: a small line can show a large percentage on a few francs." : "Height follows the gap in francs on a compressed scale: the circles mark 0.1, 0.25, 0.5, 1, 2 and 5 million.",
+    scale: () => mode === "pct" ? "Height follows the gap in percent on a compressed scale: the circles mark 2, 5, 10, 25, 50 and 100%. Lines beyond 100% are off the scale: an arrow ▲ marks them, with their figure. Note: a small line can show a large percentage on a few francs." : "Height follows the gap in francs on a compressed scale: the circles mark 0.1, 0.25, 0.5, 1, 2 and 5 million.",
     height: "Height", view: "Sky by",
     why: "Why?", whyNet: "Why? Revenue and net", whyCity: "The City", whyOnly: "The City does not explain the gap; it only writes", whyNone: "The 2025 accounts message does not explain this gap.", whyRead: "Pages read", whyCalc: "Calculated here, not by the City", whyTr: " (translated from Italian)", say: "The City explains", sayDiv: "The City, on the division", sayNone: "The message does not comment on this unit.", sayMore: "What the City says",
     W: {
@@ -218,7 +218,9 @@ const SC = () => SCALES[mode];
 const LIFT = 5;                                   // degrees of clearance between the horizon and the nearest star
 const altOf = (v) => (v ? Math.sign(v) * (LIFT + (80 - LIFT) * Math.abs(v) / (Math.abs(v) + SC().k)) : 0);
 const onBudget = (s) => s.p != null && !s.only && (mode === "pct" ? Math.abs(s.p) < 0.05 : Math.abs(s.c - s.b) < 0.005);
-const ringText = (v) => (mode === "pct" ? `${v}%` : `${n(v, v < 1 ? 2 : 0)} mio`);
+const ringText = (v) => (mode === "pct" ? `${v}%` : `${n(v, v < 1 ? 2 : 0)} ${T[lang].mioS}`);
+// in percent a few small lines run far past the top circle (710: +1404%): they are drawn off the scale, with an arrow and their figure
+const offScale = (s) => mode === "pct" && s.p != null && !s.only && Math.abs(s.p) > SC().rings.at(-1);
 const valOf = (s) => (mode === "pct" ? s.p : s.c - s.b);
 function placeStars() { for (const s of stars) s.alt = mode === "pct" && s.p == null ? 89 : onBudget(s) ? 0 : altOf(valOf(s)); }
 // two skies over the same 2025 spending: by function (the accounts' classification) or by the City's departments,
@@ -350,6 +352,10 @@ function drawStars() {
     if (s.only) { ctx.strokeStyle = "rgba(255,217,160,0.8)"; ctx.setLineDash([2, 2]); ctx.beginPath(); ctx.arc(p.x, p.y, rad + 5, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]); }
     if (s.kind === "fn") { ctx.strokeStyle = `rgba(${r},${g},${b},0.6)`; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(p.x, p.y, rad + 7, 0, Math.PI * 2); ctx.stroke(); }
     if (s === sel || s === hover) { ctx.strokeStyle = "rgba(255,217,160,0.95)"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(p.x, p.y, rad + 10, 0, Math.PI * 2); ctx.stroke(); }
+    if (offScale(s)) {  // a chevron pointing away from the horizon: the star is further than the scale goes
+      const u = s.p > 0 ? -1 : 1, y0 = p.y + u * (rad + 6);
+      ctx.strokeStyle = "rgba(255,226,185,0.95)"; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(p.x - 5, y0); ctx.lineTo(p.x, y0 + u * 6); ctx.lineTo(p.x + 5, y0); ctx.stroke();
+    }
     s._p = p; s._r = rad; ctx.globalAlpha = 1;
   }
   for (const s of stars) if (!visible.some((o) => o.s === s)) s._p = null;
@@ -358,14 +364,14 @@ function drawStars() {
   const order = visible.filter((o) => o.s === sel || o.s === hover).concat(visible.filter((o) => o.s.kind === "fn" && o.s !== sel && o.s !== hover), visible.filter(kin).sort((a, b) => b.s.c - a.s.c),
     visible.filter((o) => o.s.kind === "line" && o.s !== sel && o.s !== hover && !kin(o)).sort((a, b) => b.s.c - a.s.c));
   for (const { s, p } of order) {
-    const forced = s.kind === "fn" || s === sel || s === hover;
+    const forced = s.kind === "fn" || s === sel || s === hover || offScale(s);
     if (!forced && rel(s) !== 2 && (k < 7 || s.c < 1.5 / zoomK || placed.length - fixed > 40)) continue;
     ctx.globalAlpha = rel(s) === -1 ? 0.35 : 1;
     const pct = s.p == null ? t.notBudget : s.only === "budget" ? t.notSpent : `${sgn(s.p, 1)}%`;
     const name = s.kind === "fn" ? `${L(s.label)}` : `${s.code} ${L(s.label)}`;
     ctx.font = s.kind === "fn" ? "600 13px Instrument Sans, sans-serif" : "400 12px Instrument Sans, sans-serif";
     const short = name.length > 30 ? name.slice(0, 29) + "…" : name;
-    const sub = mode === "chf" ? `${sgn(s.c - s.b, 2)} mio · ${pct}` : `${pct} · ${n(s.c, 1)} mio`;
+    const sub = mode === "chf" ? `${sgn(s.c - s.b, 2)} ${t.mioS} · ${pct}` : `${offScale(s) ? (s.p > 0 ? "▲ " : "▼ ") : ""}${pct} · ${n(s.c, 1)} ${t.mioS}`;
     // the label's width is its wider line (a short name can carry a long "−0.68 mio · −0.9%")
     const nameW = ctx.measureText(short).width;
     ctx.font = "500 11.5px Instrument Sans, sans-serif";
@@ -438,7 +444,15 @@ cv.addEventListener("keydown", (e) => {
   if (e.key === "0") overview();
   if (e.key === "Escape") select(null);
   if (e.key === "Enter" && sel) openFocus(sel);
+  // stepping from star to star without a pointer: in the sky's order, slice by slice, the total first and then its lines
+  const dir = { n: 1, N: 1, "]": 1, p: -1, P: -1, "[": -1 }[e.key];
+  if (dir && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); stepStar(dir); }
 });
+function stepStar(dir) {
+  const order = stars.filter((s) => s.b || s.c).sort((a, b) => V.slices.indexOf(a.f) - V.slices.indexOf(b.f) || (b.kind === "fn") - (a.kind === "fn") || a.az - b.az);
+  const i = order.indexOf(sel), s = order[i < 0 ? (dir > 0 ? 0 : order.length - 1) : (i + dir + order.length) % order.length];
+  select(s, false); flyTo(s.az, s.alt, fov >= 300 ? Math.min(fullSpan(), SLICE * 1.8) : null);
+}
 function pickAt(x, y) { let best = null, bd = 18; for (const s of stars) { if (!s._p) continue; const d = Math.hypot(s._p.x - x, s._p.y - y) - s._r; if (d < bd) { bd = d; best = s; } } return best; }
 
 // smooth move to a point of the sky (and optionally a zoom)
@@ -471,7 +485,8 @@ const side = (p) => (p == null || p >= 0 ? "up" : "down");
 const bars = (b, c) => { const m = Math.max(b, c, 1e-9); return `<div class="bars" aria-hidden="true"><span class="bb" style="width:${(b / m) * 100}%"></span><span class="ba" style="width:${(c / m) * 100}%"></span></div>`; };
 // the net gap: the cost gap less the revenue gap (null where the revenue is not known)
 const netOf = (b, c, rb, rc) => (rb == null || rc == null ? null : (c - rc) - (b - rb));
-// the net-gap explanation is printed once per view: on the small card (peek), the phone card, and once in the full card
+// the net-gap explanation is printed once per screen: on the small card (peek), the phone card (which covers the list and
+// its note), once in the full card, and under the table (the table's tag note no longer repeats it)
 const netLineHtml = (rnote) => `<p class="small net-line">${T[lang].netLine}${rnote ? ` ${esc(L(rnote))}` : ""}</p>`;
 const nums = (b, c, rb, rc, rnote, line = false) => { const t = T[lang], net = netOf(b, c, rb, rc); return `<dl class="nums"><div><dt>${t.budget}</dt><dd>${n(b, 2)}</dd></div><div><dt>${t.actual}</dt><dd>${n(c, 2)}</dd></div><div><dt>${t.diff}</dt><dd>${sgn(c - b, 2)}</dd></div><div title="${esc(t.netTip)}"><dt>${t.net}</dt><dd>${net == null ? t.netNA : sgn(net, 2)}</dd></div></dl>${line ? netLineHtml(rnote) : ""}`; };
 // "Perché?": the City's own words on a large gap (src/perche.json), or the pages read where it gives none
@@ -495,14 +510,17 @@ function cantHtml(s, full = false) {
   const pages = [...new Set(c.accounts.map((a) => a.page))].join(", ");
   return `<p class="cant"><b>${c.kind === "consortium" ? t.cons : t.cant}</b> ${esc(L(c.basis))} <span class="small">(p. ${pages})</span></p>${full ? `<div class="sayall">${c.quotes.map((q) => `<p>«${esc(q.it)}» <span class="small">(p. ${q.page})</span></p>`).join("")}</div>` : ""}`;
 }
-// a group's or a function's net gap in one sentence: the lines that weigh most on it, and whether each has a "Perché?"
-function netSummary(s) {
+// a group's or a function's net gap: where revenue moved, how much of the gap it explains; then the lines that weigh
+// most on it, each with its reason in a few words where its "Perché?" has one
+function netSummary(s, b, c, rb, rc) {
   if (s.kind === "line") return "";
   const t = T[lang], kids = stars.filter((x) => x.kind === "line" && x.code.startsWith(s.code)).map((x) => ({ x, v: netOf(x.b, x.c, x.rb, x.rc) }))
     .filter((k) => k.v != null && Math.abs(k.v) >= 0.5).sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).slice(0, 3);
-  if (!kids.length) return "";
-  const list = kids.map((k) => `${k.x.code} ${esc(L(k.x.label))} (${sgn(k.v, 2)})${k.x.why || k.x.whyNet ? " *" : ""}`).join(", ");
-  return `<p class="small net-sum">${t.netSum(list, kids.some((k) => k.x.why || k.x.whyNet))}</p>`;
+  const dr = rb == null || rc == null ? 0 : rc - rb, split = Math.abs(dr) >= 0.5 ? `${t.netSplit(dr, n(Math.abs(dr), 2), sgn(netOf(b, c, rb, rc), 2), sgn(c - b, 2))} ` : "";
+  if (!kids.length && !split) return "";
+  const short = (x) => (x.whyNet ?? x.why)?.short;
+  const list = kids.map((k) => `${k.x.code} ${esc(L(k.x.label))} (${sgn(k.v, 2)}${short(k.x) ? `: ${esc(L(short(k.x)))}` : ""})${k.x.why || k.x.whyNet ? " *" : ""}`).join("; ");
+  return `<p class="small net-sum">${split}${kids.length ? t.netSum(list, kids.some((k) => k.x.why || k.x.whyNet)) : ""}</p>`;
 }
 const titleOf = (s) => (s.kind === "fn" ? L(s.f.name) : L(s.label));
 const groupOf = (code) => V.groups.find((g) => g.code === code.slice(0, 2));
@@ -519,7 +537,7 @@ function select(s, center) {
     <h2>${s.kind === "line" ? `<i>${s.code}</i> ` : ""}${esc(titleOf(s))}${cantTag(s)}</h2>
     <div class="dev ${side(s.p)}">${devText(s)}<small>${s.p == null || s.only ? "" : onBudget(s) ? (mode === "chf" ? t.onLineChf : t.onLine) : s.p >= 0 ? t.over : t.under}</small></div>
     ${bars(s.b, s.c)}${nums(s.b, s.c, s.rb, s.rc, s.rnote, true)}${cantHtml(s)}
-    ${netSummary(s)}
+    ${netSummary(s, s.b, s.c, s.rb, s.rc)}
     ${s.whyNet ? whyHtml(s, 230, true, s.whyNet, t.whyNet) : ""}${s.why ? whyHtml(s, 230) : said ? `<p class="say"><b>${said[0]}:</b> «${esc(said[1].length > 230 ? said[1].slice(0, 228) + "…" : said[1])}»</p>` : ""}
     <div class="open">${s.kind === "fn" ? Wd().open(V.groups.filter((x) => x.code[0] === s.f.code).length) : t.openLine} <span aria-hidden="true">→</span></div>`;
   peek.hidden = false; placePeek();
@@ -596,7 +614,7 @@ function groupCard(g, current) {
   const t = T[lang], kids = stars.filter((x) => x.kind === "line" && x.code.startsWith(g.code)), p = pctOf(g.p25, g.c25), open = focus.open.has(g.code), sayOpen = focus.say?.has(g.code);
   return `<article class="card" data-y="${mode === "pct" ? p ?? 0 : g.c25 - g.p25}" data-key="g${g.code}">
     <header><i>${g.code}</i><h3>${esc(tr(g.label))}</h3><b class="dv ${side(p)}">${p == null ? t.notBudget : `${sgn(p, 1)}%`}</b></header>
-    ${bars(g.p25, g.c25)}${nums(g.p25, g.c25, g.rp25, g.rc25)}${netSummary({ kind: "group", code: g.code })}
+    ${bars(g.p25, g.c25)}${nums(g.p25, g.c25, g.rp25, g.rc25)}${netSummary({ kind: "group", code: g.code }, g.p25, g.c25, g.rp25, g.rc25)}
     <div class="btns"><button class="more" data-group="${g.code}" aria-expanded="${open}">${Wd().units(kids.length)} <span aria-hidden="true">${open ? "▴" : "▾"}</span></button>
     ${g.text?.length ? `<button class="more" data-say="${g.code}" aria-expanded="${!!sayOpen}">${t.say} <span aria-hidden="true">${sayOpen ? "▴" : "▾"}</span></button>` : ""}</div>
     ${sayOpen ? `<div class="sayall">${g.text.map((x) => `<p>${esc(x)}</p>`).join("")}</div>` : ""}
@@ -608,7 +626,7 @@ function fnCard(f) {
   const t = T[lang];
   return `<article class="card" data-y="${mode === "pct" ? f.pct : f.c25 - f.p25}" data-key="f${f.code}">
     <header><i>${f.code}</i><h3>${esc(L(f.name))}</h3><b class="dv ${side(f.pct)}">${sgn(f.pct, 1)}%</b></header>
-    ${bars(f.p25, f.c25)}${nums(f.p25, f.c25, f.rp25, f.rc25, f.rnote)}${netSummary({ kind: "fn", code: f.code })}
+    ${bars(f.p25, f.c25)}${nums(f.p25, f.c25, f.rp25, f.rc25, f.rnote)}${netSummary({ kind: "fn", code: f.code }, f.p25, f.c25, f.rp25, f.rc25)}
     <button class="more" data-fn="${f.code}">${Wd().open(V.groups.filter((x) => x.code[0] === f.code).length)} <span aria-hidden="true">→</span></button>
   </article>`;
 }
@@ -865,7 +883,7 @@ function renderFocus(from) {
     <svg class="f-links" aria-hidden="true"></svg>
     <div class="orb" style="--r:${orbR}px"><div class="ball"></div><div class="orb-text"><div class="eyebrow">${s.kind === "fn" ? esc(L(f.account)) : `${Wd().unit} ${s.code}`}</div>
       <h2>${esc(titleOf(s))}</h2><div class="dev ${side(s.p)}">${devText(s)}</div><div class="small">${t.budget} ${n(s.b, 2)} → ${t.actual} ${n(s.c, 2)} ${t.mio}</div>${netOf(s.b, s.c, s.rb, s.rc) == null ? "" : `<div class="small"><b>${t.net} ${sgn(netOf(s.b, s.c, s.rb, s.rc), 2)}</b></div>`}${netLineHtml(s.rnote)}
-      ${s.only ? `<p class="small">${s.only === "actual" ? t.onlyActual : t.onlyBudget}</p>` : ""}${pagesOf(s)}</div></div>
+      ${s.only ? `<p class="small">${s.only === "actual" ? t.onlyActual : t.onlyBudget}</p>` : ""}${offScale(s) ? `<p class="small">${s.p > 0 ? "▲" : "▼"} ${t.offScale}</p>` : ""}${pagesOf(s)}</div></div>
     <div class="cards">${meaning.join("")}${context.join("")}</div>`;
   focusEl.hidden = false; if (fresh) focusEl.scrollTop = 0;
   // wire
@@ -903,7 +921,12 @@ function layoutFocus(from) {
     return;
   }
   // the context column (trend, figures, sources) is wider: its rows carry long explanations
-  const cw = 272, cwC = W >= 1400 ? 360 : 310, gapX = 54, r = parseFloat(orb.style.getPropertyValue("--r")) || 60, cy = H * 0.53, cx = Math.min(W * 0.46, W - 16 - cwC - 40 - cw - gapX - r);
+  const cw = 272, gapX = W >= 1400 ? 54 : 28, gapC = W >= 1400 ? 40 : 22, r = parseFloat(orb.style.getPropertyValue("--r")) || 60, cy = H * 0.53;
+  let cwC = W >= 1400 ? 360 : 310;
+  // the cards keep clear of the orb's text, which is wider than a small orb; the context column gives up what is missing
+  const half = Math.max(r, focusEl.querySelector(".orb-text").offsetWidth / 2 + 8);
+  const cx = Math.max(16 + cw + gapX + half, Math.min(W * 0.46, W - 16 - cwC - gapC - cw - gapX - half));
+  cwC = Math.min(cwC, W - 16 - (cx + half + gapX + cw + gapC));
   ctxCards.forEach((el) => (el.style.width = `${cwC}px`));
   focusEl.querySelector(".f-line").style.top = `${cy}px`;
   focusEl.querySelectorAll(".f-tag").forEach((el) => (el.style.top = `${el.classList.contains("up") ? cy - 30 : cy + 10}px`));
@@ -912,7 +935,7 @@ function layoutFocus(from) {
   // the open star sits at its own gap, on the same scale as the cards (not on the budget line)
   const fs = focus.s, oy = Math.min(H - 24 - r, Math.max(78 + r + 8, yOf(mode === "pct" ? fs.p ?? 0 : fs.c - fs.b)));
   orb.style.top = `${oy}px`;
-  const colX = { L: cx - r - gapX - cw, R: cx + r + gapX, C: cx + r + gapX + cw + 40 };
+  const colX = { L: cx - half - gapX - cw, R: cx + half + gapX, C: cx + half + gapX + cw + gapC };
   const items = meaning.map((el) => ({ el, h: el.offsetHeight, want: yOf(+el.dataset.y) })).sort((a, b) => a.want - b.want);
   const HEAD = 22;
   items.forEach((it, i) => (it.col = i % 2 ? "R" : "L"));
@@ -953,11 +976,17 @@ function layoutFocus(from) {
     return `<path d="M ${sx} ${sy} C ${mx} ${sy}, ${mx} ${ey}, ${ex} ${ey}" class="${ctx ? "ctx" : ""}" style="--d:${ctx ? 300 : 120}ms"/>`;
   }).join("");
 }
-addEventListener("resize", () => { if (focus) layoutFocus(null); });
+addEventListener("resize", () => { if (focus) layoutFocus(null); writeSectors(); });
 
 function writeSectors() {
   const cur = fov >= 300 ? -1 : Math.floor(((yaw % 360) + 360) % 360 / SLICE);
-  document.getElementById("sectors").innerHTML = V.slices.map((f, i) => `<button data-i="${i}" aria-current="${i === cur}"><i>${f.code}</i>${esc(L(f.name))}</button>`).join("");
+  const el = document.getElementById("sectors");
+  el.innerHTML = V.slices.map((f, i) => `<button data-i="${i}" aria-current="${i === cur}" title="${esc(L(f.name))}"><i>${f.code}</i><span>${esc(L(f.short ?? f.name))}</span></button>`).join("");
+  // where the names do not fit (ten functions beside the tools on a narrower screen): tighter buttons, then a second row;
+  // never a cut name (the sky's height is measured from the row's top, so a second row only lowers the horizon's band)
+  el.classList.remove("tight", "wrap");
+  if (el.scrollWidth > el.clientWidth + 1) el.classList.add("tight");
+  if (el.scrollWidth > el.clientWidth + 1) el.classList.add("wrap");
   document.querySelectorAll("#sectors button").forEach((b) => (b.onclick = () => { const i = +b.dataset.i; flyTo(i * SLICE + SLICE / 2, 0, Math.min(fullSpan(), SLICE * 2.4)); select(stars.find((s) => s.kind === "fn" && s.f === V.slices[i])); }));
 }
 let sortKey = 7, sortDir = -1;
@@ -970,13 +999,19 @@ function writeTable() {
   rows.sort((a, b) => none(a) - none(b) || (() => { const x = val(a), y = val(b); return (typeof x === "string" ? x.localeCompare(y) : x - y) * sortDir; })());
   const el = document.getElementById("table");
   el.innerHTML = `<table><caption class="sr">${t.tableCap}</caption><thead><tr>${cols.map((c, i) => `<th aria-sort="${i === sortKey ? (sortDir > 0 ? "ascending" : "descending") : "none"}"><button data-k="${i}">${c}${i >= 3 && i <= 6 ? ` <small>(${t.mio})</small>` : ""}${i === 6 ? ` <span class="why-mark" title="${esc(t.netTip)}">?</span>` : ""}${i === sortKey ? (sortDir > 0 ? " ↑" : " ↓") : ""}</button></th>`).join("")}</tr></thead><tbody>
-    ${rows.map((s) => `<tr data-code="${s.code}" tabindex="0" class="${none(s) ? "empty" : ""}"><td>${s.code}</td><td>${esc(L(s.f.name))}</td><td>${esc(L(s.label))}${cantTag(s)}${s.why || s.whyNet ? ` <span class="why-mark" title="${t.why}">?</span>` : ""}</td><td>${n(s.b, 2)}</td><td>${n(s.c, 2)}</td><td>${sgn(s.c - s.b, 2)}</td><td>${net(s) == null ? t.netNA : sgn(net(s), 2)}</td><td>${none(s) ? t.noSpend : s.p == null ? t.notBudget : s.only === "budget" ? "−100%" : `${sgn(s.p, 1)}%`}</td></tr>`).join("")}</tbody></table><p class="small tbl-note">${esc(t.cantNote)}</p>`;
+    ${rows.map((s) => `<tr data-code="${s.code}" tabindex="0" class="${none(s) ? "empty" : ""}"><td>${s.code}</td><td>${esc(L(s.f.name))}</td><td>${esc(L(s.label))}${cantTag(s)}${s.why || s.whyNet ? ` <span class="why-mark" title="${t.why}">?</span>` : ""}</td><td>${n(s.b, 2)}</td><td>${n(s.c, 2)}</td><td>${sgn(s.c - s.b, 2)}</td><td>${net(s) == null ? t.netNA : sgn(net(s), 2)}</td><td>${none(s) ? t.noSpend : s.p == null ? t.notBudget : s.only === "budget" ? "−100%" : `${sgn(s.p, 1)}%`}</td></tr>`).join("")}</tbody></table><p class="small tbl-note">${esc(t.cantNote)}</p><p class="small tbl-note">${t.netLine}</p>`;
   el.querySelectorAll("th button").forEach((b) => (b.onclick = () => { const k = +b.dataset.k; sortDir = k === sortKey ? -sortDir : k > 2 ? -1 : 1; sortKey = k; writeTable(); el.querySelector(`th button[data-k="${k}"]`).focus(); }));
   const go = (tr) => { const s = stars.find((x) => x.kind === "line" && x.code === tr.dataset.code); if (!s) return; toggleTable(false); select(s, false); flyTo(s.az, s.alt, Math.min(fov, SLICE * 1.6)); cv.focus(); };
   el.querySelectorAll("tr[data-code]").forEach((tr) => { tr.onclick = () => go(tr); tr.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(tr); } }; });
 }
 function toggleTable(on) { const el = document.getElementById("table"); el.hidden = !on; syncRoute(); document.getElementById("b-table").setAttribute("aria-pressed", String(on)); document.getElementById("v-sky").setAttribute("aria-pressed", String(!on)); if (on) writeTable(); }
 document.getElementById("b-table").onclick = () => toggleTable(true);
+// the skip link: the table is the sky's text alternative, so the link opens it and moves the keyboard there (phones route it themselves)
+document.getElementById("skip").addEventListener("click", (e) => {
+  if (phoneUI?.active()) return;
+  e.preventDefault(); if (focus) closeFocus(); showOverview(false); toggleTable(true);
+  document.querySelector("#table th button")?.focus();
+});
 document.getElementById("v-sky").onclick = () => toggleTable(false);
 document.getElementById("b-tiles").onclick = () => phoneUI?.setTiles(true);
 
@@ -990,7 +1025,7 @@ function writeLegend() {
 function writeText() {
   const t = T[lang]; document.documentElement.lang = lang;
   document.getElementById("h1").textContent = t.h1; document.getElementById("v-l").textContent = t.view; document.getElementById("v-fn").textContent = t.W.fn.tab; document.getElementById("v-org").textContent = t.W.org.tab; document.getElementById("m-l").textContent = t.height; document.getElementById("scale").textContent = t.scale(); document.getElementById("lede").textContent = t.short; document.getElementById("ud").innerHTML = `<span class="u">↑ ${t.overLong}</span> · <span class="d">↓ ${t.underLong}</span> · <span>◇ ${t.onLine}</span>`; document.getElementById("b-over").textContent = `⤢ ${t.overview}`; writeIntro(); document.getElementById("hint").textContent = t.hint;
-  cv.setAttribute("aria-label", `${t.h1}. ${t.hint}`);
+  cv.setAttribute("aria-label", `${t.h1}. ${t.hint}`); document.getElementById("skip").textContent = t.skip;
   document.getElementById("b-leg").textContent = t.legendBtn; document.getElementById("z-in").setAttribute("aria-label", t.zoomIn); document.getElementById("z-in").title = t.zoomIn; document.getElementById("z-out").setAttribute("aria-label", t.zoomOut); document.getElementById("z-out").title = t.zoomOut;
   for (const l of ["it", "en"]) document.getElementById(`l-${l}`).setAttribute("aria-pressed", String(l === lang));
   toggleTable(!document.getElementById("table").hidden); writeSectors(); writeLegend(); if (sel && !focus) select(sel); if (focus) renderFocus(null); redraw();

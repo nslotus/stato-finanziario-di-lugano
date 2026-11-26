@@ -15,7 +15,7 @@ export const needsWhy = (l: { p25: number; c25: number }) => {
 };
 
 export type Quote = { file: string; page: number; it: string };
-export type Why = { status: "quote" | "none_explained" | "not_found"; quotes: Quote[]; en: string; searched: Text; computed?: Text };
+export type Why = { status: "quote" | "none_explained" | "not_found"; quotes: Quote[]; en: string; searched: Text; computed?: Text; short?: Text };
 
 /** The notes, keyed "fn 710" or "org 2023". */
 export const loadWhy = (): Record<string, Why> => JSON.parse(readFileSync("src/perche.json", "utf8")).lines;

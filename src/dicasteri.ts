@@ -211,13 +211,18 @@ export async function dicasteri(src: Src) {
   if (Math.abs(num(yieldRow[1]) - num(yieldRow[2])) > 0.005) fail(`${FILE} p. ${PAGES.deptYield}: the tax yield differs between actual and budget`);
   const c2010 = out[1].divisions.flatMap((v) => v.centres).find((c) => c.code === "2010") ?? fail("centre 2010 (Imposte comunali) missing");
   c2010.rc25 -= gettito;
+  // and out of its division, whose table counts it the same way: otherwise division 20's revenue gap is the whole yield
+  const d20 = out[1].divisions.find((v) => v.centres.includes(c2010)) ?? fail("centre 2010 has no division");
+  if (d20.rc25 == null) fail(`division ${d20.code} has no revenue row`);
+  d20.rc25 -= gettito;
+  close(d20.centres.reduce((t, c) => t + c.rc25, 0), d20.rc25, `division ${d20.code}: centres' revenue without the tax yield (actual)`, 0.0001);
   const units = (d: (typeof out)[number]) => d.divisions.flatMap((v) => (v.centres.length ? v.centres : [v as any]));
   for (const d of out) {
     const us = units(d), a = us.reduce((t, c) => t + (c.rc25 ?? NaN), 0), b = us.reduce((t, c) => t + (c.rp25 ?? NaN), 0);
     close(a, d.rc25, `department ${d.n}: centres' revenue vs department table (actual)`, 0.0001);
     close(b, d.rp25, `department ${d.n}: centres' revenue vs department table (budget)`, 0.0001);
   }
-  notes.push(`centre 2010: the tax yield of CHF ${gettito.toFixed(1)} mio is taken out of its actual revenue, as in the department table (p. ${PAGES.deptYield})`);
+  notes.push(`centre 2010: the tax yield of CHF ${gettito.toFixed(1)} mio is taken out of its actual revenue and its division's, as in the department table (p. ${PAGES.deptYield})`);
   const total = out.reduce((t, d) => t + d.c25, 0);
   console.log(`departments 2025: ${out.map((d) => `${d.n} ${d.c25.toFixed(2)} (${d.divisions.length} div, ${d.divisions.reduce((t, v) => t + v.centres.length, 0)} centres)`).join(" · ")} · total ${total.toFixed(2)}`);
   for (const d of out) { const diff = d.p25 - d.printed.p25; if (Math.abs(diff) > 0.0001) console.log(`  note: department ${d.n}: divisions' budget ${d.p25.toFixed(4)} vs department table ${d.printed.p25.toFixed(4)} (${(diff * 1e6).toFixed(2)} CHF)`); }

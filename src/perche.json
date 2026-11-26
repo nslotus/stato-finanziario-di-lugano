@@ -1,5 +1,5 @@
 {
- "_about": "Perché? For every 2025 spending line whose actual is at least CHF 1 million or 25% away from its budget: what the City says about it, quoted verbatim with its page (checked by npm run verify, check 17), or the pages read where it says nothing. 'computed' is what this repository found itself, never the City's words. Quotes cut with '…'; no personal names. Research drafted with an AI assistant; every quote is matched against its page by check 17, and the computed notes were checked by hand against the cited pages. 'net' holds the same kind of notes for lines whose net gap (cost gap less revenue gap) is large: at least CHF 1 million or 25% of the net budget, where revenue itself moved or the line has no cost note.",
+ "_about": "Perché? For every 2025 spending line whose actual is at least CHF 1 million or 25% away from its budget: what the City says about it, quoted verbatim with its page (checked by npm run verify, check 17), or the pages read where it says nothing. 'computed' is what this repository found itself, never the City's words. Quotes cut with '…'; no personal names. Research drafted with an AI assistant; every quote is matched against its page by check 17, and the computed notes were checked by hand against the cited pages. 'net' holds the same kind of notes for lines whose net gap (cost gap less revenue gap) is large: at least CHF 1 million or 25% of the net budget, where revenue itself moved or the line has no cost note. 'short' is a few words for the group and function cards, summarising the note it sits in.",
  "lines": {
   "fn 710": {
    "status": "quote",
@@ -23,6 +23,10 @@
    "computed": {
     "it": "i 4.44 milioni di questa voce non sono acqua: sono 0.28 milioni di consumo d'acqua degli immobili della Città e 4.16 milioni di delcredere sui crediti d'imposta, entrambi nel centro 2023 (p. 280), al centesimo. Il preventivo 2025 prevedeva solo l'acqua (0.30). Anche il preventivo 2027 mette qui l'acqua (0.28) e un delcredere di 0.50 milioni (p. 240). La Città non dice perché il delcredere è classificato come approvvigionamento idrico.",
     "en": "the CHF 4.44 million on this line is not water: it is CHF 0.28 million of water used by the City's buildings and CHF 4.16 million of allowance for doubtful tax receivables, both in cost centre 2023 (p. 280), to the cent. The 2025 budget planned only the water (0.30). The 2027 budget again puts the water (0.28) and a CHF 0.50 million allowance here (p. 240). The City does not say why the allowance is classed as water supply."
+   },
+   "short": {
+    "it": "un delcredere sui crediti d'imposta (4.16), registrato come acqua",
+    "en": "an allowance for doubtful tax receivables (4.16), booked as water"
    }
   },
   "fn 022": {
@@ -463,6 +467,10 @@
    "computed": {
     "it": "la Divisione Sport spiega +0.51 dei +0.53 milioni di ricavi in più (p. 207); i costi sono stati 0.73 milioni sotto il preventivo, senza un commento che li leghi a questa voce.",
     "en": "the Sport division accounts for +0.51 of the +0.53 million of extra revenue (p. 207); costs were 0.73 million below budget, with no comment tying them to this line."
+   },
+   "short": {
+    "it": "tariffe aggiornate degli impianti sportivi",
+    "en": "updated fees for the sports facilities"
    }
   },
   "fn 632": {
@@ -511,6 +519,10 @@
    "computed": {
     "it": "la tassa d'uso delle canalizzazioni ha reso 2.04 milioni contro 6.49 a preventivo (−4.45, p. 52), quasi tutto lo scarto dei ricavi della voce (−4.52). Per questo la voce, sotto il preventivo nei costi (−1.67), è sopra nel netto (+2.85).",
     "en": "the sewer use charge brought in CHF 2.04 million against 6.49 budgeted (−4.45, p. 52), almost all of the line's revenue gap (−4.52). This is why the line, below budget on cost (−1.67), is above it net (+2.85)."
+   },
+   "short": {
+    "it": "tassa d'uso canalizzazioni: nuovo sistema di riversamento di AIL e acconti versati due volte, restituiti",
+    "en": "the sewer use charge: AIL's new way of passing it on, and advances paid twice, paid back"
    }
   },
   "fn 769": {
@@ -540,6 +552,10 @@
    "computed": {
     "it": "i tre importi spiegano tutto lo scarto dei ricavi (+0.50 milioni): l'attribuzione alla voce è dedotta dagli importi, la Città non la indica.",
     "en": "the three amounts account for the whole revenue gap (+0.50 million): their attribution to this line is inferred from the amounts; the City does not state it."
+   },
+   "short": {
+    "it": "contributo FER e prelievi dal fondo per gli abbonamenti Arcobaleno, attribuiti qui dagli importi",
+    "en": "the FER contribution and fund withdrawals for Arcobaleno passes, placed here by their amounts"
    }
   },
   "fn 850": {
@@ -577,6 +593,10 @@
    "computed": {
     "it": "le voci elencate dalla Città sommano a +27.95 milioni (23.36 + 2.67 + 0.87 − 2.62 + 1.40 + 2.27), contro uno scarto dei ricavi della voce di +27.61: la differenza (−0.34) riguarda voci minori che la Città non elenca. Il gettito (258 milioni) è stato quello previsto.",
     "en": "the items the City lists add up to +27.95 million (23.36 + 2.67 + 0.87 − 2.62 + 1.40 + 2.27), against a revenue gap on this line of +27.61: the difference (−0.34) is smaller items the City does not list. The tax yield (258 million) was as budgeted."
+   },
+   "short": {
+    "it": "sopravvenienze d'imposta (+23.36); per quelle delle imprese la Città cita il trading e lo shipping",
+    "en": "late tax assessments (+23.36); for companies, the City points to trading and shipping"
    }
   },
   "fn 961": {
@@ -601,6 +621,10 @@
    "computed": {
     "it": "le due voci commentate spiegano 1.62 dei 2.02 milioni di ricavi in più; il resto non è commentato.",
     "en": "the two items commented on explain 1.62 of the 2.02 million of extra revenue; the rest is not commented on."
+   },
+   "short": {
+    "it": "più ricavi da liquidità a breve termine e interessi di mora sulle imposte",
+    "en": "more income from short-term cash and default interest on taxes"
    }
   },
   "fn 969": {
@@ -620,6 +644,10 @@
    "computed": {
     "it": "è una rivalutazione contabile, non un incasso: 10.84 dei 10.85 milioni di ricavi della voce.",
     "en": "it is a book revaluation, not cash received: 10.84 of the line's 10.85 million of revenue."
+   },
+   "short": {
+    "it": "rivalutazione contabile dei mappali ex Casa anziani Castagneto, non un incasso",
+    "en": "a book revaluation of the former Castagneto care home plots, not cash"
    }
   },
   "fn 970": {
@@ -689,6 +717,10 @@
    "computed": {
     "it": "le voci elencate (+27.95 milioni), gli interessi di mora (+0.69) e il contributo cantonale (+0.14, p. 127) sommano a +28.78, contro uno scarto dei ricavi del centro di +28.44: la differenza (−0.34) non è commentata. I ricavi qui sono senza il gettito di 258 milioni, come nella tabella per dicastero (p. 40).",
     "en": "the listed items (+27.95 million), default interest (+0.69) and the cantonal contribution (+0.14, p. 127) add up to +28.78, against a revenue gap for the centre of +28.44: the difference (−0.34) is not commented on. Revenue here excludes the 258 million tax yield, as in the department table (p. 40)."
+   },
+   "short": {
+    "it": "sopravvenienze d'imposta (+23.36); per quelle delle imprese la Città cita il trading e lo shipping",
+    "en": "late tax assessments (+23.36); for companies, the City points to trading and shipping"
    }
   },
   "org 2020": {
@@ -708,6 +740,10 @@
    "computed": {
     "it": "la voce commentata spiega 0.94 dei 1.34 milioni di ricavi in più; il resto non è commentato.",
     "en": "the item commented on explains 0.94 of the 1.34 million of extra revenue; the rest is not commented on."
+   },
+   "short": {
+    "it": "più ricavi da liquidità a breve termine",
+    "en": "more income from short-term cash"
    }
   },
   "org 2023": {
@@ -727,6 +763,10 @@
    "computed": {
     "it": "la rivalutazione (10.84 milioni) è contabile, non un incasso; i costi del centro salgono soprattutto per il delcredere di 4.16 milioni (vedi il «Perché?» dei costi).",
     "en": "the revaluation (10.84 million) is a book entry, not cash; the centre's costs rise mainly because of the 4.16 million allowance for doubtful receivables (see the cost \"Why?\")."
+   },
+   "short": {
+    "it": "rivalutazione contabile ex Casa anziani Castagneto (10.84 di ricavi), in parte compensata dal delcredere (4.16 di costi)",
+    "en": "a book revaluation of the former Castagneto care home (10.84 of revenue), partly offset by the allowance for doubtful receivables (4.16 of cost)"
    }
   },
   "org 4011": {
@@ -747,6 +787,10 @@
    "searched": {
     "it": "consuntivo 2025, pp. 52, 153 e 159–163.",
     "en": "2025 accounts, pp. 52, 153 and 159–163."
+   },
+   "short": {
+    "it": "tassa d'uso canalizzazioni: nuovo sistema di riversamento di AIL e acconti versati due volte, restituiti",
+    "en": "the sewer use charge: AIL's new way of passing it on, and advances paid twice, paid back"
    }
   },
   "org 6211": {

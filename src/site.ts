@@ -15,8 +15,8 @@ const ch = (id: string) => cat.chapters.find((c: any) => c.id === id) ?? (() => 
 
 // short names a child reads on a building or a jar; the full accounts label stays in the card
 const NAMES: Record<string, [string, string]> = {
-  f0: ["Amministrazione", "Administration"], f1: ["Sicurezza", "Safety"], f2: ["Scuole", "Schools"], f3: ["Cultura e sport", "Culture and sport"],
-  f4: ["Salute", "Health"], f5: ["Socialità", "Social help"], f6: ["Trasporti", "Transport"], f7: ["Ambiente", "Environment"],
+  f0: ["Amministrazione", "Administration"], f1: ["Sicurezza", "Public order"], f2: ["Scuole", "Schools"], f3: ["Cultura e sport", "Culture and sport"],
+  f4: ["Salute", "Health"], f5: ["Socialità", "Welfare"], f6: ["Trasporti", "Transport"], f7: ["Ambiente", "Environment"],
   f8: ["Economia", "Economy"], f9: ["Finanze", "Finance"],
 };
 const FACTS: Record<string, string[]> = {
@@ -204,9 +204,13 @@ let cupola: any;
   // the same spending by the City's departments: divisions are the groups, cost centres (or divisions without centres) the stars
   const ORG = JSON.parse(readFileSync("catalog/dicasteri.json", "utf8"));
   const DEPT_HUE = ["#e9edff", "#5aab3c", "#d55181", "#4cf8e7", "#9085e9", "#3b5bf0", "#abca84"];
+  // short names for the sector row, where seven full names do not fit; cards and titles keep the full name
+  const DEPT_SHORT: [string, string][] = [["Istituzioni", "Institutions"], ["Consulenza", "Advisory"], ["Immobili", "Property"], ["Sicurezza", "Urban safety"],
+    ["Formazione", "Education"], ["Cultura e sport", "Culture and sport"], ["Territorio", "Planning"]];
+  if (ORG.depts.length !== DEPT_SHORT.length) throw new Error("cupola: a department without a short name");
   const pctOf = (b: number, c: number) => (b ? ((c - b) / b) * 100 : 0);
   const org = {
-    slices: ORG.depts.map((d: any) => ({ key: `d${d.n}`, code: String(d.n), name: { it: d.name, en: d.name }, account: { it: `Dicastero ${d.n} – ${d.name}`, en: `Department ${d.n} – ${d.name}` },
+    slices: ORG.depts.map((d: any) => ({ key: `d${d.n}`, code: String(d.n), name: { it: d.name, en: d.name }, account: { it: `Dicastero ${d.n} – ${d.name}`, en: `Department ${d.n} – ${d.name}` }, short: { it: DEPT_SHORT[d.n - 1][0], en: DEPT_SHORT[d.n - 1][1] },
       hue: DEPT_HUE[d.n - 1], p25: d.p25, c25: d.c25, rp25: d.rp25, rc25: d.rc25, pct: pctOf(d.p25, d.c25), trend: null, facts: [] })),
     groups: ORG.depts.flatMap((d: any) => d.divisions.map((v: any) => ({ code: v.code, label: v.name.replace(/^CONTRIBUTI DEL DICASTERO .*/, "Contributi del dicastero"), p25: v.p25, c25: v.c25, rp25: v.rp25, rc25: v.rc25, text: v.text, page: v.page }))),
     lines: ORG.depts.flatMap((d: any) => d.divisions.flatMap((v: any) => (v.centres.length ? v.centres : [v]).filter((c: any) => c.c25 || c.p25)
@@ -222,7 +226,10 @@ let cupola: any;
     const rnote = { it: `I ricavi a preventivo comprendono il gettito d'imposta di ${g} milioni (consuntivo 2025, p. 40), che la tabella per funzione del preventivo non riporta: il consuntivo lo registra su questa voce.`,
       en: `Budgeted revenue includes the tax yield of CHF ${g} million (2025 accounts, p. 40), which the budget's table by function leaves out: the accounts book it on this line.` };
     const l = lines.find((x: any) => x.code === "910") ?? (() => { throw new Error("cupola: line 910 missing"); })();
-    l.rnote = rnote; fns.find((f: any) => f.code === "9").rnote = rnote;
+    l.rnote = rnote;
+    // on the function's card the note points to the line; the reasons for the tax revenue gap stay on line 910's own card
+    fns.find((f: any) => f.code === "9").rnote = { it: rnote.it.replace("su questa voce.", "sulla voce 910 Imposte, dove sono anche i motivi dello scarto."),
+      en: rnote.en.replace("on this line.", "on line 910 Taxes, which also has the reasons for the gap.") };
   }
   // "Perché?": the City's reason for every large gap, or the pages read where it gives none (src/perche.json)
   const notes = loadWhy();
