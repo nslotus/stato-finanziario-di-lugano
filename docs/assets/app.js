@@ -443,7 +443,8 @@ cv.addEventListener("keydown", (e) => {
   if (e.key === "+" || e.key === "=") zoomAt(W / 2, cy(), fov / 1.3); if (e.key === "-") zoomAt(W / 2, cy(), fov * 1.3);
   if (e.key === "0") overview();
   if (e.key === "Escape") select(null);
-  if (e.key === "Enter" && sel) openFocus(sel);
+  // preventDefault: the open card moves focus to its close button, which the same Enter would otherwise press
+  if (e.key === "Enter" && sel) { e.preventDefault(); openFocus(sel); }
   // stepping from star to star without a pointer: in the sky's order, slice by slice, the total first and then its lines
   const dir = { n: 1, N: 1, "]": 1, p: -1, P: -1, "[": -1 }[e.key];
   if (dir && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); stepStar(dir); }
@@ -492,14 +493,19 @@ const nums = (b, c, rb, rc, rnote, line = false) => { const t = T[lang], net = n
 // "Perché?": the City's own words on a large gap (src/perche.json), or the pages read where it gives none
 function whyHtml(s, max = Infinity, head = true, w = s.why, title = T[lang].why) {
   const t = T[lang]; if (!w) return "";
-  const cut = (x) => (x.length > max ? x.slice(0, max - 2) + "…" : x);
+  // cut at a word, never inside one
+  const cut = (x, m) => { if (x.length <= m) return x; const y = x.slice(0, m - 1), sp = y.lastIndexOf(" "); return (sp > m * 0.6 ? y.slice(0, sp) : y).replace(/[\s,;:.…–-]+$/, "") + "…"; };
   const pages = [...new Set(w.quotes.map((q) => q.page))].join(", ");
   const pp = pages ? ` <span class="small">(p. ${pages})</span>` : "";
-  const quote = lang === "it" ? w.quotes.map((q) => q.it).join(" … ") : w.en;
-  // the Italian is the City's own words, in «»; the English translations carry their own quotation marks
-  const said = lang === "it" ? `«${esc(cut(quote))}»` : esc(cut(quote));
-  const body = w.status === "quote" ? `${t.whyCity}${t.whyTr}: ${said}${pp}`
-    : w.status === "none_explained" ? `${t.whyOnly}${t.whyTr}: ${said}${pp}`
+  // the Italian is the City's own words: each quote in its own «», with its own page; the English translations carry their own quotation marks
+  let said;
+  if (lang === "it") {
+    let left = max; const parts = [];
+    for (const q of w.quotes) { if (left < 40) { parts.push("…"); break; } const x = cut(q.it, left); left -= x.length; parts.push(`«${esc(x)}» <span class="small">(p. ${q.page})</span>`); }
+    said = parts.join(" ");
+  } else said = `${esc(cut(w.en, max))}${pp}`;
+  const body = w.status === "quote" ? `${t.whyCity}${t.whyTr}: ${said}`
+    : w.status === "none_explained" ? `${t.whyOnly}${t.whyTr}: ${said}`
     : `${t.whyNone} <span class="small">${t.whyRead}: ${esc(L(w.searched))}</span>`;
   return `<p class="why">${head ? `<b>${title}</b> ` : ""}${body}${w.computed ? ` <span class="small calc">${t.whyCalc}: ${esc(L(w.computed))}</span>` : ""}</p>`;
 }
@@ -518,7 +524,7 @@ function netSummary(s, b, c, rb, rc) {
     .filter((k) => k.v != null && Math.abs(k.v) >= 0.5).sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).slice(0, 3);
   const dr = rb == null || rc == null ? 0 : rc - rb, split = Math.abs(dr) >= 0.5 ? `${t.netSplit(dr, n(Math.abs(dr), 2), sgn(netOf(b, c, rb, rc), 2), sgn(c - b, 2))} ` : "";
   if (!kids.length && !split) return "";
-  const short = (x) => (x.whyNet ?? x.why)?.short;
+  const short = (x) => (x === focus?.s ? null : (x.whyNet ?? x.why)?.short);
   const list = kids.map((k) => `${k.x.code} ${esc(L(k.x.label))} (${sgn(k.v, 2)}${short(k.x) ? `: ${esc(L(short(k.x)))}` : ""})${k.x.why || k.x.whyNet ? " *" : ""}`).join("; ");
   return `<p class="small net-sum">${split}${kids.length ? t.netSum(list, kids.some((k) => k.x.why || k.x.whyNet)) : ""}</p>`;
 }

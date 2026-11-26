@@ -199,7 +199,7 @@
       <p class="eyebrow">${Wd().slice} ${f.code}</p>
       <h2 class="ph-h">${esc(name)}</h2>
       <p class="ph-sub">${p.spentOf(n(f.c25), n(f.p25))} · ${gapSpan(f.p25, f.c25)}${netOf(f.p25, f.c25, f.rp25, f.rc25) == null ? "" : ` · ${t.net} ${sgn(netOf(f.p25, f.c25, f.rp25, f.rc25), 2)}`}</p>
-      ${netSummary({ kind: "fn", code: f.code }, f.p25, f.c25, f.rp25, f.rc25)}
+      ${netOf(f.p25, f.c25, f.rp25, f.rc25) == null ? "" : netLineHtml(f.rnote)}${netSummary({ kind: "fn", code: f.code }, f.p25, f.c25, f.rp25, f.rc25)}
       ${st ? `<div class="ph-chips"><span class="ph-chip">${esc(L(st.label))}: <b>${p.perRes(val(st.value, st.unit, 0), esc(unitText(st.unit)), st.year)}</b></span>${st.rank ? `<span class="ph-chip">${esc(rankText(st.rank))}</span>` : ""}</div>` : ""}
       ${modeRow(`${p.gapsT}, ${p.gapsUnit[mode]}`)}
       <ol class="ph-gaps">${rows}</ol>

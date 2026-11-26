@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- The social preview card, docs/og.jpg (1200×630): node scripts/og-card.js renders this page with headless Chrome.
+     The figures are line 710's in docs/data/data.js; the build does not check them, so update them with the data. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Instrument Sans"; font-weight: 400 600; src: url("../docs/assets/fonts/instrument-sans-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Instrument Serif"; font-style: normal; src: url("../docs/assets/fonts/instrument-serif-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Instrument Serif"; font-style: italic; src: url("../docs/assets/fonts/instrument-serif-italic-latin.woff2") format("woff2"); }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #04060d; }
+  body { position: relative; color: #eef1fa; font-family: "Instrument Sans", sans-serif; }
+  canvas { position: absolute; inset: 0; }
+  .card { position: absolute; inset: 0; padding: 64px 72px; display: grid; grid-template-rows: auto 1fr auto; }
+  h1 { margin: 0; font: italic 400 64px/1.02 "Instrument Serif", serif; max-width: 22ch; }
+  .fig { align-self: center; display: grid; gap: 10px; }
+  .big { font: 400 148px/0.9 "Instrument Serif", serif; color: #c8d6ff; letter-spacing: -0.01em; }
+  .big small { font-size: 0.5em; vertical-align: 0.6em; margin-right: 6px; color: #ffe2b9; }
+  .what { font-size: 30px; line-height: 1.25; color: #dfe4f3; max-width: 30ch; }
+  .what b { font-weight: 600; color: #fff; }
+  .foot { display: flex; justify-content: space-between; align-items: end; font-size: 21px; color: #9aa3bd; }
+  .foot b { color: #ffd9a0; font-weight: 600; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1200" height="630"></canvas>
+<div class="card">
+  <h1>Lugano 2025: la spesa rispetto al preventivo</h1>
+  <div class="fig">
+    <div class="big"><small>▲</small>+1'403.7%</div>
+    <div class="what">Voce 710 <b>Approvvigionamento idrico</b>: 4.44 milioni spesi su 0.30 previsti</div>
+  </div>
+  <div class="foot"><span>Ogni voce di spesa, ogni cifra con la sua fonte</span><b>nslotus.github.io/stato-finanziario-di-lugano</b></div>
+</div>
+<script>
+  // a dimmed sky: night above the budget line, ground below, a few seeded stars; the text sits on a dark veil on the left
+  const x = document.getElementById("c").getContext("2d"), W = 1200, H = 630, hy = 508;
+  const g = x.createLinearGradient(0, 0, 0, hy); g.addColorStop(0, "#03050b"); g.addColorStop(0.7, "#081026"); g.addColorStop(1, "#13203d");
+  x.fillStyle = g; x.fillRect(0, 0, W, hy);
+  const gg = x.createLinearGradient(0, hy, 0, H); gg.addColorStop(0, "#1a140f"); gg.addColorStop(1, "#070606"); x.fillStyle = gg; x.fillRect(0, hy, W, H - hy);
+  let s = 7; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < 500; i++) { x.globalAlpha = 0.1 + r() * 0.35; x.fillStyle = "#dce4ff"; x.fillRect(r() * W, r() * hy, 1, 1); }
+  const hues = ["#e9edff", "#4cf8e7", "#9085e9", "#3b5bf0", "#0e97ab", "#f3f0a0", "#f2b6c6", "#d8efc0", "#c0c8ff", "#bfe3c0"];
+  for (let i = 0; i < 70; i++) { const px = 560 + r() * 620, below = r() < 0.55, py = below ? hy + 10 + r() * 110 : hy - 14 - r() * 300, rad = 1.5 + r() * 4.5;
+    const c = x.createRadialGradient(px, py, 0, px, py, rad * 5); c.addColorStop(0, hues[i % 10] + "55"); c.addColorStop(1, hues[i % 10] + "00");
+    x.globalAlpha = 0.55; x.fillStyle = c; x.beginPath(); x.arc(px, py, rad * 5, 0, 7); x.fill(); x.fillStyle = hues[i % 10]; x.beginPath(); x.arc(px, py, rad, 0, 7); x.fill(); }
+  // 710 itself: high above the line, with the off-scale chevron the page draws
+  x.globalAlpha = 1; const sx = 1010, sy = 92;
+  const h = x.createRadialGradient(sx, sy, 0, sx, sy, 60); h.addColorStop(0, "rgba(216,239,192,0.6)"); h.addColorStop(1, "rgba(216,239,192,0)"); x.fillStyle = h; x.beginPath(); x.arc(sx, sy, 60, 0, 7); x.fill();
+  x.fillStyle = "#e4f3d2"; x.beginPath(); x.arc(sx, sy, 11, 0, 7); x.fill();
+  x.strokeStyle = "rgba(255,226,185,0.95)"; x.lineWidth = 2.4; x.beginPath(); x.moveTo(sx - 9, sy - 20); x.lineTo(sx, sy - 30); x.lineTo(sx + 9, sy - 20); x.stroke();
+  // the budget line
+  for (const [w, a] of [[26, 0.05], [10, 0.09], [3, 0.22]]) { x.strokeStyle = `rgba(255,217,160,${a})`; x.lineWidth = w; x.beginPath(); x.moveTo(0, hy); x.lineTo(W, hy); x.stroke(); }
+  x.strokeStyle = "rgba(255,226,185,0.8)"; x.lineWidth = 1; x.beginPath(); x.moveTo(0, hy); x.lineTo(W, hy); x.stroke();
+  // the veil that keeps the text legible as a thumbnail
+  const v = x.createLinearGradient(0, 0, W, 0); v.addColorStop(0, "rgba(3,5,11,0.88)"); v.addColorStop(0.55, "rgba(3,5,11,0.6)"); v.addColorStop(1, "rgba(3,5,11,0.1)");
+  x.fillStyle = v; x.fillRect(0, 0, W, H);
+</script>
+</body>
+</html>
