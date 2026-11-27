@@ -70,6 +70,7 @@
 
   // ---------- drawing ----------
   let drawn = "", drawnTab = "", sheetCode = null, sheetFrom = null, amount = 1000, query = "", sortBy = 0;
+  let txRaw = "", txLevel = "functions", txBasis = null;
   const scrolls = new Map();
   function render() {
     if (!shown) return;
@@ -208,9 +209,89 @@
     </section>`;
   }
 
-  // "Le mie imposte": a placeholder until the screen is built (BUILD.md step 7)
+  // ---------- "Le mie imposte": the municipal tax a visitor paid, split like the City's 2025 net costs (data/tax.js) ----------
+  // State lives only here, in memory: never in the URL, localStorage or cookies. txBasis waits for TAX to know its default.
   function imposte() {
-    return `<section class="ph-screen"><h1 class="ph-h">${esc(T[lang].tax.title)}</h1></section>`;
+    const x = T[lang].tax;
+    return `<section class="ph-screen tx">
+      <p class="eyebrow">${esc(x.eyebrow)}</p>
+      <h1 class="ph-h">${esc(x.title)}</h1>
+      <p class="ph-sub">${esc(x.lede)}</p>
+      <label class="ph-sub" for="tx-amt">${esc(x.amountLabel)}</label>
+      <div class="ph-amt"><span>CHF</span><input id="tx-amt" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="${esc(x.amountPlaceholder)}" aria-describedby="tx-help tx-msg" value="${esc(txRaw)}"></div>
+      <p class="small">${esc(x.privacy)}</p>
+      <p class="small" id="tx-help">${esc(x.amountHelp)}</p>
+      <div class="ph-presets">${x.presets.map((v) => `<button data-txamt="${v}" aria-pressed="false">${n(v, 0)}</button>`).join("")}<button data-txclear>${esc(x.clear)}</button></div>
+      <p class="small" id="tx-msg"></p>
+      <p class="tx-disc">${esc(x.disclaimer)}</p>
+      <div class="tx-body" id="tx-body"></div>
+      <details class="ph-how" id="tx-how"></details>
+    </section>`;
+  }
+  // what the field says: a value to split, or the message to show instead
+  function txRead() {
+    const r = TaxCalc.parseAmount(txRaw), e = T[lang].tax.errors;
+    if (r.error === "empty") return { hint: e.empty };
+    if (r.error) return { alert: r.error === "invalid" ? e.invalid(txRaw.trim()) : e[r.error] };
+    if (r.value === 0) return { alert: e.zero };
+    return { value: r.value, big: r.value > 1e7 };
+  }
+  function drawImposte() {
+    const body = document.getElementById("tx-body"); if (!body) return;
+    // the echo or the error first: it needs nothing from data/tax.js
+    const got = txRead(), x = T[lang].tax, msg = document.getElementById("tx-msg"), inp = document.getElementById("tx-amt");
+    msg.className = got.alert ? "small tx-err" : "small";
+    if (got.alert) msg.setAttribute("role", "alert"); else msg.removeAttribute("role");
+    msg.textContent = got.alert ?? got.hint ?? x.echo(n(got.value, 2));
+    if (got.alert) inp.setAttribute("aria-invalid", "true"); else inp.removeAttribute("aria-invalid");
+    for (const b of main.querySelectorAll("[data-txamt]")) b.setAttribute("aria-pressed", String(got.value === +b.dataset.txamt));
+    // the split needs data/tax.js, loaded the first time this screen is drawn; if it cannot load, the result slot says so
+    whenTax(() => { if (document.getElementById("tx-body") === body) fillImposte(got); },
+      () => { if (document.getElementById("tx-body") === body) body.innerHTML = `<p class="tx-err" role="alert">${esc(T[lang].moreFailTax)}</p>`; });
+  }
+  function fillImposte(got) {
+    const TAX = window.TAX, x = T[lang].tax, body = document.getElementById("tx-body");
+    txBasis ??= TAX.allocation.default;
+    const seg = (key, opts, cur, label) => `<div class="seg ph-seg" role="group" aria-label="${esc(label)}">${Object.keys(opts).map((k) => `<button data-${key}="${k}" aria-pressed="${k === cur}">${esc(opts[k])}</button>`).join("")}</div>`;
+    const toggles = `<div class="tx-toggles">${seg("txlevel", x.levels, txLevel, x.cols.name)}${seg("txbasis", x.bases, txBasis, x.howT)}<p class="small">${esc(x.basisHelp[txBasis])}</p></div>`;
+    if (got.value == null) { body.innerHTML = toggles; fillHow(null); return; }
+    const res = TaxCalc.allocate(got.value, TAX, { basis: txBasis, level: txLevel }), d = res.unit < 1 ? 2 : 0;
+    const items = txLevel === "lines" ? TAX.lines : TAX.functions, byCode = new Map(items.map((it) => [it.code, it]));
+    const nameOf = (it) => (txLevel === "lines" ? `${it.code} ${L(it.label)}` : L(it.name));
+    const pct = (share) => (share < 0.0005 ? "<0.1%" : x.share(n(share * 100, 1)));
+    const top = res.rows[0].share;
+    const rows = res.rows.map((r) => {
+      const it = byCode.get(r.code);
+      return `<div class="tx-row"><div class="fr-h"><span>${esc(nameOf(it))}${it.mandate ? cantTag({ cant: it.mandate }) : ""}<small>${pct(r.share)} · <button class="tx-see" data-go="${esc(it.hash)}">${esc(x.seeLine)}</button></small></span><b>CHF ${n(r.chf, d)}</b></div>
+        <div class="tx-bar" aria-hidden="true"><i style="--w:${((r.share / top) * 100).toFixed(1)}%"></i></div></div>`;
+    }).join("");
+    const [a, b] = res.rows.map((r) => ({ v: n(r.chf, d), n: nameOf(byCode.get(r.code)) }));
+    // the part set by the Canton or a consortium: by line, from the rows; by function, from the mandated lines' shares on the same basis
+    const mandatedChf = txLevel === "lines" ? res.mandatedChf
+      : got.value * (txBasis === "net" ? TAX.functions.reduce((t, f) => t + f.shareNetMandated, 0) : TAX.lines.reduce((t, l) => t + (l.mandate ? l.shareGross : 0), 0));
+    // lines that earn more than they cost get no share only on the net basis
+    const notes = [mandatedChf > 0 ? x.mandated(n(mandatedChf, d), n((mandatedChf / got.value) * 100, 0)) : "", x.mandatedNone, txBasis === "net" ? x.offsets : ""].filter(Boolean);
+    body.innerHTML = `${toggles}${got.big ? `<p class="tx-err" role="alert">${esc(x.errors.big)}</p>` : ""}<p class="ph-sub">${esc(b ? x.lede2(n(got.value, d), a, b) : "")}</p>
+      <div class="tx-rows">${rows}</div>${notes.map((t) => `<p class="small">${esc(t)}</p>`).join("")}`;
+    fillHow(got.value);
+  }
+  // the method, with the first row of the net split worked out: the sentence describes the net method, whatever the toggle says
+  function fillHow(amt) {
+    const TAX = window.TAX, x = T[lang].tax, how = document.getElementById("tx-how"), open = how.open, ex = amt ?? 1000;
+    const res = TaxCalc.allocate(ex, TAX, { basis: "net", level: txLevel }), r = res.rows[0], d = res.unit < 1 ? 2 : 0;
+    const it = (txLevel === "lines" ? TAX.lines : TAX.functions).find((i) => i.code === r.code);
+    // a function's cost and revenue are its lines' with a positive net cost, the ones that make up its share
+    const ls = txLevel === "lines" ? [it] : TAX.lines.filter((l) => l.fn === r.code && l.netMio > 0);
+    const c = ls.reduce((t, l) => t + l.costMio, 0), rv = ls.reduce((t, l) => t + l.revenueMio, 0), m = TAX.multiplier;
+    const filled = { year: m.year, pf: m.pf, pg: m.pg, pool: n(TAX.allocation.bases.net.poolMio, 1),
+      ex: { n: txLevel === "lines" ? `${it.code} ${L(it.label)}` : L(it.name), c: n(c, 1), r: n(rv, 1), net: n(c - rv, 1), p: n(r.share * 100, 2), amt: n(ex, d), chf: n(r.exact, d) } };
+    const src = Object.values(TAX.sources).map((s) => `<div>${esc(s.publisher)} · ${esc(s.title)}${s.pages ? ` · p. ${esc(s.pages)}` : ""}${s.url ? ` · <a href="${esc(s.url)}" target="_blank" rel="noopener">${T[lang].doc} ↗</a>` : ""}</div>`).join("");
+    how.innerHTML = `<summary>${esc(x.howT)}</summary><p>${esc(x.howText(filled))}</p>
+      <p class="small">${esc(x.limitsT)}</p><ul class="tx-limits">${x.limits.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
+      <p>${esc(x.multiplierNote(m))}</p>
+      <p class="small">${esc(x.sourcesT)}</p><div class="src">${src}</div>
+      <p class="small">${esc(x.version(TAX.dataVersion))}</p>`;
+    how.open = open;
   }
   function franco() {
     const p = P();
@@ -271,10 +352,16 @@
     if (main.querySelector(".ph-tm")) fitTiles();
     if (screen === "franco") drawFranco();
     if (screen === "tabella") drawList();
+    if (screen === "imposte") drawImposte();
     const amt = document.getElementById("ph-amt");
     if (amt) amt.oninput = () => { amount = Math.max(0, Math.min(1e8, Math.round(+amt.value || 0))); drawFranco(); };
     const q = document.getElementById("ph-q");
     if (q) q.oninput = () => { query = q.value; drawList(); };
+    const tx = document.getElementById("tx-amt");
+    if (tx) {
+      tx.oninput = () => { txRaw = tx.value; drawImposte(); };
+      tx.onkeydown = (e) => { if (e.key === "Enter") e.preventDefault(); };   // nothing to submit (no form: CSP form-action 'none')
+    }
   }
   main.addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
@@ -284,6 +371,10 @@
     else if (b.dataset.mode) { setMode(b.dataset.mode); render(); }
     else if (b.dataset.amt) { amount = +b.dataset.amt; document.getElementById("ph-amt").value = amount; drawFranco(); }
     else if (b.dataset.sort) { sortBy = +b.dataset.sort; drawList(); }
+    else if (b.dataset.txamt) { txRaw = b.dataset.txamt; document.getElementById("tx-amt").value = txRaw; drawImposte(); }
+    else if (b.dataset.txclear != null) { txRaw = ""; const i = document.getElementById("tx-amt"); i.value = ""; i.focus(); drawImposte(); }
+    else if (b.dataset.txlevel) { txLevel = b.dataset.txlevel; drawImposte(); }
+    else if (b.dataset.txbasis) { txBasis = b.dataset.txbasis; drawImposte(); }
   });
 
   // ---------- a line's card, sliding up from the bottom ----------

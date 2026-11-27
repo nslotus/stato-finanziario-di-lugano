@@ -50,20 +50,26 @@ let moreReady = false;
 const morePending = [];
 const whenMore = (fn) => { if (moreReady) fn(); else morePending.push(fn); };
 // Tax shares (data/tax.js, window.TAX) stay off the first screen. whenTax starts the same script load as data-more, and only when something asks.
-let taxReady = false;
-const taxPending = [];
+// fail (optional) runs if the file cannot load, so a screen waiting for it can say so where the reader is looking
+let taxReady = false, taxFailed = false;
+const taxPending = [], taxFails = [];
 let taxStarted = false;
-const whenTax = (fn) => {
+const whenTax = (fn, fail) => {
   if (taxReady) { fn(); return; }
-  taxPending.push(fn);
+  if (taxFailed) { fail?.(); return; }
+  taxPending.push(fn); if (fail) taxFails.push(fail);
   if (taxStarted) return;
   taxStarted = true;
-  const joinTax = () => { taxReady = true; for (const f of taxPending.splice(0)) f(); };
+  const joinTax = () => { taxReady = true; taxFails.length = 0; for (const f of taxPending.splice(0)) f(); };
   if (window.TAX) { joinTax(); return; }
   const tax = document.createElement("script");
   tax.src = "data/tax.js";
   tax.onload = () => joinTax();
-  tax.onerror = () => document.body.insertAdjacentHTML("beforeend", `<p class="noscript" role="alert">${T[lang].moreFailTax}</p>`);
+  tax.onerror = () => {
+    taxFailed = true; taxPending.length = 0;
+    document.body.insertAdjacentHTML("beforeend", `<p class="noscript" role="alert">${T[lang].moreFailTax}</p>`);
+    for (const f of taxFails.splice(0)) f();
+  };
   document.body.append(tax);
 };
 // English names for the accounts' groups, lines and the City's departments (the sources give them in Italian only)

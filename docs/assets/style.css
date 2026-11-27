@@ -437,6 +437,18 @@ body.phone #focus { background: var(--night); }
 .fr-h small { display: block; font-size: 12px; color: var(--muted); }
 .fr-sq { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 6px; }
 .fr-sq i { width: 9px; height: 9px; border-radius: 2px; background: var(--accent); }
+/* Le mie imposte */
+.tx-disc { padding: 10px 12px; border-left: 2px solid var(--accent); background: rgba(255, 217, 160, 0.06); font-size: 14px; color: #dfe4f3; }
+.tx-err { color: #ffb3a1; font-size: 13.5px; }
+.tx-body { display: grid; gap: 12px; }
+.tx-body > * { margin: 0; }
+.tx-toggles { display: grid; gap: 8px; justify-items: start; }
+.tx-toggles .seg { flex-wrap: wrap; border-radius: 18px; }
+.tx-rows { display: grid; gap: 12px; }
+.tx-bar { height: 4px; margin-top: 6px; border-radius: 2px; background: rgba(255, 255, 255, 0.06); }
+.tx-bar i { display: block; width: var(--w); height: 100%; border-radius: 2px; background: var(--accent); }
+.tx-see { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.tx-limits { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; }
 .ph-search { width: 100%; padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px; background: #0d1122; color: var(--ink); font: 15px var(--sans); }
 .ph-li { display: grid; grid-template-columns: 2.4em minmax(0, 1fr) auto; gap: 8px; align-items: baseline; }
 .ph-li small { display: block; font-size: 12px; color: var(--muted); }
