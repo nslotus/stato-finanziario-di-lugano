@@ -1,10 +1,10 @@
 // Run: node --test tests/tax-calc.test.mjs   (Node >= 18, no dependencies)
-// TAX comes from docs/data/tax.json, written by `npm run tax` and not committed.
+// TAX comes from docs/data/tax.js (window.TAX). The sibling tax.json is generated and not committed.
 import test from "node:test"; import assert from "node:assert/strict";
-import fs from "node:fs"; import { createRequire } from "node:module";
+import fs from "node:fs"; import vm from "node:vm"; import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const { parseAmount, allocate, estimate, shareHash, amountFromHash } = require("../docs/assets/tax-calc.js");
-const TAX = JSON.parse(fs.readFileSync(new URL("../docs/data/tax.json", import.meta.url), "utf8"));
+const TAX = (() => { const c = { window: {} }; vm.createContext(c); vm.runInContext(fs.readFileSync(new URL("../docs/data/tax.js", import.meta.url), "utf8"), c); return c.window.TAX; })();
 const V = JSON.parse(fs.readFileSync(new URL("./tax-vectors.json", import.meta.url), "utf8"));
 
 test("parseAmount: accepted formats", () => { for (const [raw, want] of V.parse.ok) assert.equal(parseAmount(raw).value, want, raw); });
