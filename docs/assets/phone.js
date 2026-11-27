@@ -70,7 +70,7 @@
 
   // ---------- drawing ----------
   let drawn = "", drawnTab = "", sheetCode = null, sheetFrom = null, amount = 1000, query = "", sortBy = 0;
-  let txRaw = "", txLevel = "functions", txBasis = null;
+  let txRaw = "", txLevel = "functions", txBasis = null, txLiveTimer = 0;
   const scrolls = new Map();
   function render() {
     if (!shown) return;
@@ -223,6 +223,7 @@
       <p class="small" id="tx-help">${esc(x.amountHelp)}</p>
       <div class="ph-presets">${x.presets.map((v) => `<button data-txamt="${v}" aria-pressed="false">${n(v, 0)}</button>`).join("")}<button data-txclear>${esc(x.clear)}</button></div>
       <p class="small" id="tx-msg"></p>
+      <p id="tx-live" class="sr-only" aria-live="polite" aria-atomic="true"></p>
       <p class="tx-disc">${esc(x.disclaimer)}</p>
       <div class="tx-body" id="tx-body"></div>
       <details class="ph-how" id="tx-how"></details>
@@ -236,25 +237,36 @@
     if (r.value === 0) return { alert: e.zero };
     return { value: r.value, big: r.value > 1e7 };
   }
-  function drawImposte() {
+  // the result summary, spoken once after a pause. Errors stay on the error element (role=alert) and never land here.
+  const txQuiet = () => { clearTimeout(txLiveTimer); const live = document.getElementById("tx-live"); if (live) live.textContent = ""; };
+  const txSay = (text, wait) => {
+    clearTimeout(txLiveTimer);
+    txLiveTimer = setTimeout(() => {
+      const live = document.getElementById("tx-live"), now = txRead();
+      if (!live || now.value == null) { if (live) live.textContent = ""; return; }
+      if (live.textContent !== text) live.textContent = text;
+    }, wait);
+  };
+  function drawImposte(wait = 600) {
     const body = document.getElementById("tx-body"); if (!body) return;
-    // the echo or the error first: it needs nothing from data/tax.js
+    // the echo or the error first: it needs nothing from data/tax.js. The echo is not a live region.
     const got = txRead(), x = T[lang].tax, msg = document.getElementById("tx-msg"), inp = document.getElementById("tx-amt");
     msg.className = got.alert ? "small tx-err" : "small";
     if (got.alert) msg.setAttribute("role", "alert"); else msg.removeAttribute("role");
     msg.textContent = got.alert ?? got.hint ?? x.echo(n(got.value, 2));
     if (got.alert) inp.setAttribute("aria-invalid", "true"); else inp.removeAttribute("aria-invalid");
     for (const b of main.querySelectorAll("[data-txamt]")) b.setAttribute("aria-pressed", String(got.value === +b.dataset.txamt));
+    if (got.value == null) txQuiet();
     // the split needs data/tax.js, loaded the first time this screen is drawn; if it cannot load, the result slot says so
-    whenTax(() => { if (document.getElementById("tx-body") === body) fillImposte(got); },
-      () => { if (document.getElementById("tx-body") === body) body.innerHTML = `<p class="tx-err" role="alert">${esc(T[lang].moreFailTax)}</p>`; });
+    whenTax(() => { if (document.getElementById("tx-body") === body) fillImposte(got, wait); },
+      () => { if (document.getElementById("tx-body") === body) { txQuiet(); body.innerHTML = `<p class="tx-err" role="alert">${esc(T[lang].moreFailTax)}</p>`; } });
   }
-  function fillImposte(got) {
+  function fillImposte(got, wait = 600) {
     const TAX = window.TAX, x = T[lang].tax, body = document.getElementById("tx-body");
     txBasis ??= TAX.allocation.default;
-    const seg = (key, opts, cur, label) => `<div class="seg ph-seg" role="group" aria-label="${esc(label)}">${Object.keys(opts).map((k) => `<button data-${key}="${k}" aria-pressed="${k === cur}">${esc(opts[k])}</button>`).join("")}</div>`;
-    const toggles = `<div class="tx-toggles">${seg("txlevel", x.levels, txLevel, x.cols.name)}${seg("txbasis", x.bases, txBasis, x.howT)}<p class="small">${esc(x.basisHelp[txBasis])}</p></div>`;
-    if (got.value == null) { body.innerHTML = toggles; fillHow(null); return; }
+    const seg = (key, id, opts, cur, label) => `<div class="seg ph-seg" role="group" aria-labelledby="${id}"><span id="${id}" class="sr-only">${esc(label)}</span>${Object.keys(opts).map((k) => `<button data-${key}="${k}" aria-pressed="${k === cur}">${esc(opts[k])}</button>`).join("")}</div>`;
+    const toggles = `<div class="tx-toggles">${seg("txlevel", "tx-level-l", x.levels, txLevel, x.groups.level)}${seg("txbasis", "tx-basis-l", x.bases, txBasis, x.groups.basis)}<p class="small">${esc(x.basisHelp[txBasis])}</p></div>`;
+    if (got.value == null) { txQuiet(); body.innerHTML = toggles; fillHow(null); return; }
     const res = TaxCalc.allocate(got.value, TAX, { basis: txBasis, level: txLevel }), d = res.unit < 1 ? 2 : 0;
     const items = txLevel === "lines" ? TAX.lines : TAX.functions, byCode = new Map(items.map((it) => [it.code, it]));
     const nameOf = (it) => (txLevel === "lines" ? `${it.code} ${L(it.label)}` : L(it.name));
@@ -262,9 +274,19 @@
     const top = res.rows[0].share;
     const rows = res.rows.map((r) => {
       const it = byCode.get(r.code);
-      return `<div class="tx-row"><div class="fr-h"><span>${esc(nameOf(it))}${it.mandate ? cantTag({ cant: it.mandate }) : ""}<small>${pct(r.share)} · <button class="tx-see" data-go="${esc(it.hash)}">${esc(x.seeLine)}</button></small></span><b>CHF ${n(r.chf, d)}</b></div>
-        <div class="tx-bar" aria-hidden="true"><i style="--w:${((r.share / top) * 100).toFixed(1)}%"></i></div></div>`;
+      // the tag's text is in the name cell; the bar repeats the share and stays out of the reading order
+      return `<tr>
+        <td>${esc(nameOf(it))}${it.mandate ? cantTag({ cant: it.mandate }) : ""}</td>
+        <td>${pct(r.share)}</td>
+        <td>CHF ${n(r.chf, d)}</td>
+        <td><button class="tx-see" data-go="${esc(it.hash)}">${esc(x.seeLine)}</button></td>
+      </tr>
+      <tr class="tx-bar-row" aria-hidden="true"><td colspan="4"><div class="tx-bar" aria-hidden="true"><i style="--w:${((r.share / top) * 100).toFixed(1)}%"></i></div></td></tr>`;
     }).join("");
+    const table = `<table class="tx-table"><caption class="sr-only">${esc(x.title)}</caption>
+      <colgroup><col class="tx-c-name"><col class="tx-c-share"><col class="tx-c-chf"><col class="tx-c-more"></colgroup>
+      <thead><tr><th scope="col">${esc(x.cols.name)}</th><th scope="col">${esc(x.cols.share)}</th><th scope="col">${esc(x.cols.chf)}</th><th scope="col">${esc(x.cols.more)}</th></tr></thead>
+      <tbody>${rows}</tbody></table>`;
     const [a, b] = res.rows.map((r) => ({ v: n(r.chf, d), n: nameOf(byCode.get(r.code)) }));
     // the part set by the Canton or a consortium: by line, from the rows; by function, from the mandated lines' shares on the same basis
     const mandatedChf = txLevel === "lines" ? res.mandatedChf
@@ -272,8 +294,10 @@
     // lines that earn more than they cost get no share only on the net basis
     const notes = [mandatedChf > 0 ? x.mandated(n(mandatedChf, d), n((mandatedChf / got.value) * 100, 0)) : "", x.mandatedNone, txBasis === "net" ? x.offsets : ""].filter(Boolean);
     body.innerHTML = `${toggles}${got.big ? `<p class="tx-err" role="alert">${esc(x.errors.big)}</p>` : ""}<p class="ph-sub">${esc(b ? x.lede2(n(got.value, d), a, b) : "")}</p>
-      <div class="tx-rows">${rows}</div>${notes.map((t) => `<p class="small">${esc(t)}</p>`).join("")}`;
+      ${table}${notes.map((t) => `<p class="small">${esc(t)}</p>`).join("")}`;
     fillHow(got.value);
+    const topIt = byCode.get(res.rows[0].code);
+    txSay(x.live(n(got.value, d), res.rows.length, { n: nameOf(topIt), v: n(res.rows[0].chf, d) }), wait);
   }
   // the method, with the first row of the net split worked out: the sentence describes the net method, whatever the toggle says
   function fillHow(amt) {
@@ -359,8 +383,14 @@
     if (q) q.oninput = () => { query = q.value; drawList(); };
     const tx = document.getElementById("tx-amt");
     if (tx) {
-      tx.oninput = () => { txRaw = tx.value; drawImposte(); };
-      tx.onkeydown = (e) => { if (e.key === "Enter") e.preventDefault(); };   // nothing to submit (no form: CSP form-action 'none')
+      tx.oninput = () => {
+        const start = tx.selectionStart, end = tx.selectionEnd;
+        txRaw = tx.value;
+        drawImposte();
+        // redrawing the result must not pull focus out of the field mid-typing
+        if (document.activeElement !== tx) { tx.focus({ preventScroll: true }); try { tx.setSelectionRange(start, end); } catch { /* type=text always allows it */ } }
+      };
+      tx.onkeydown = (e) => { if (e.key === "Enter") e.preventDefault(); };   // Enter does not submit (no form: CSP form-action 'none'); Escape does not clear
     }
   }
   main.addEventListener("click", (e) => {
@@ -371,10 +401,10 @@
     else if (b.dataset.mode) { setMode(b.dataset.mode); render(); }
     else if (b.dataset.amt) { amount = +b.dataset.amt; document.getElementById("ph-amt").value = amount; drawFranco(); }
     else if (b.dataset.sort) { sortBy = +b.dataset.sort; drawList(); }
-    else if (b.dataset.txamt) { txRaw = b.dataset.txamt; document.getElementById("tx-amt").value = txRaw; drawImposte(); }
-    else if (b.dataset.txclear != null) { txRaw = ""; const i = document.getElementById("tx-amt"); i.value = ""; i.focus(); drawImposte(); }
-    else if (b.dataset.txlevel) { txLevel = b.dataset.txlevel; drawImposte(); }
-    else if (b.dataset.txbasis) { txBasis = b.dataset.txbasis; drawImposte(); }
+    else if (b.dataset.txamt) { txRaw = b.dataset.txamt; document.getElementById("tx-amt").value = txRaw; drawImposte(0); }
+    else if (b.dataset.txclear != null) { txRaw = ""; const i = document.getElementById("tx-amt"); i.value = ""; drawImposte(); i.focus(); }
+    else if (b.dataset.txlevel) { const k = b.dataset.txlevel; txLevel = k; drawImposte(0); main.querySelector(`[data-txlevel="${k}"]`)?.focus({ preventScroll: true }); }
+    else if (b.dataset.txbasis) { const k = b.dataset.txbasis; txBasis = k; drawImposte(0); main.querySelector(`[data-txbasis="${k}"]`)?.focus({ preventScroll: true }); }
   });
 
   // ---------- a line's card, sliding up from the bottom ----------

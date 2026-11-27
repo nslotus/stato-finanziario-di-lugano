@@ -175,6 +175,7 @@ const T = {
       lede2: (amt, a, b) => `Dei vostri CHF ${amt} di imposta comunale, CHF ${a.v} corrispondono a «${a.n}» e CHF ${b.v} a «${b.n}».`,
       live: (amt, k, top) => `Aggiornato: CHF ${amt} ripartiti su ${k} voci. La più grande: ${top.n}, CHF ${top.v}.`,
       levels: { functions: "Per funzione", lines: "Per voce" },
+      groups: { level: "Ripartizione", basis: "Metodo di calcolo" },
       bases: { net: "Costo netto (consigliato)", gross: "Spesa lorda (come «Il tuo franco»)" },
       basisHelp: {
         net: "Ogni voce pesa quanto costa alla Città dopo i propri ricavi (tasse di utilizzo, rimborsi del Cantone, sussidi).",
@@ -321,6 +322,7 @@ const T = {
       lede2: (amt, a, b) => `Of your CHF ${amt} of municipal tax, CHF ${a.v} corresponds to “${a.n}” and CHF ${b.v} to “${b.n}”.`,
       live: (amt, k, top) => `Updated: CHF ${amt} split across ${k} lines. Largest: ${top.n}, CHF ${top.v}.`,
       levels: { functions: "By function", lines: "By line" },
+      groups: { level: "Breakdown", basis: "Calculation method" },
       bases: { net: "Net cost (recommended)", gross: "Gross spending (as in “Your franc”)" },
       basisHelp: {
         net: "Each line weighs what it costs the City after its own revenue (user fees, canton refunds, grants).",
