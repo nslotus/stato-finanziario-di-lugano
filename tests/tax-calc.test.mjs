@@ -45,9 +45,15 @@ test("estimate: below the exempt minimum is zero; rounding down to 100/1000", ()
 });
 test("estimate: municipal = cantonal base x 77%", () => { const r = estimate({ taxableIncome: 91400 }, TAX); assert.equal(r.municipal, Math.round(r.cantonalBase * 77) / 100); });
 
-test("share link: no amount by default; opt-in carries it; bad segments are ignored", () => {
-  assert.equal(shareHash(null), "#imposte");
-  assert.equal(shareHash(4200.5), "#imposte/4200.5");
-  assert.equal(amountFromHash("4200.5"), 4200.5);
-  for (const bad of ["", "abc", "-5", "1e3", "4200.555", "1'000", undefined, "1000000001"]) assert.equal(amountFromHash(bad), null, String(bad));
+test("share link: whole francs 1..10'000'000, /lordo on gross; anything else gives no link or is ignored", () => {
+  assert.equal(shareHash(4200, "net"), "#imposte/4200");
+  assert.equal(shareHash(4200.5, "net"), "#imposte/4201");
+  assert.equal(shareHash(4200.49, "gross"), "#imposte/4200/lordo");
+  assert.equal(shareHash(1, "net"), "#imposte/1");
+  assert.equal(shareHash(10000000, "gross"), "#imposte/10000000/lordo");
+  for (const none of [0, 0.05, 0.49, 10000000.5, 1e9, -5, NaN, Infinity, null]) assert.equal(shareHash(none, "net"), null, String(none));
+  assert.equal(amountFromHash("4200"), 4200);
+  assert.equal(amountFromHash("1"), 1);
+  assert.equal(amountFromHash("10000000"), 10000000);
+  for (const bad of ["", "abc", "0", "-5", "1e9", "1e3", "4200.5", "04200", "10000001", "1000000000", "1'000", " 42", undefined]) assert.equal(amountFromHash(bad), null, String(bad));
 });

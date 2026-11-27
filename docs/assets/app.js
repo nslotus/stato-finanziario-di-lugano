@@ -203,13 +203,9 @@ const T = {
       sourcesT: "Fonti",
       version: (v) => `Dati: conti 2025, versione ${v}`,
       seeLine: "Vedi la voce",
-      share_: {
-        copy: "Copia il link",
-        copied: "Link copiato",
-        withAmount: "Includi il mio importo nel link",
-        warn: "Chi apre il link vedrà questa cifra.",
-        plain: "Il link non contiene il vostro importo."
-      },
+      shareBtn: "Condividi il calcolo",
+      copied: "Link copiato negli appunti.",
+      shareNote: "Il link contiene il vostro importo: chi lo apre lo vede.",
       est: {
         title: "Stima dall'imponibile (sperimentale)",
         warn: "È una stima grezza. Applica le aliquote cantonali 2025 al reddito e alla sostanza imponibili, quelli della notifica di tassazione, non lo stipendio. Non tiene conto del freno fiscale, dell'imposta personale né di quella immobiliare comunale. Per una cifra esatta usate il calcolatore del Cantone.",
@@ -350,13 +346,9 @@ const T = {
       sourcesT: "Sources",
       version: (v) => `Data: 2025 accounts, version ${v}`,
       seeLine: "See the line",
-      share_: {
-        copy: "Copy link",
-        copied: "Link copied",
-        withAmount: "Include my amount in the link",
-        warn: "Anyone who opens the link will see this figure.",
-        plain: "The link does not contain your amount."
-      },
+      shareBtn: "Share this calculation",
+      copied: "Link copied to the clipboard.",
+      shareNote: "The link contains your amount: anyone who opens it will see it.",
       est: {
         title: "Estimate from taxable amounts (experimental)",
         warn: "This is a rough estimate. It applies the 2025 cantonal rates to taxable income and taxable wealth, the figures on your assessment notice, not your salary. It ignores the tax brake, the personal tax and the municipal property tax. For an exact figure use the Canton's calculator.",

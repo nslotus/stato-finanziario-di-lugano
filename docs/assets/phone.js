@@ -73,8 +73,18 @@
   let drawn = "", drawnTab = "", sheetCode = null, sheetFrom = null, amount = 1000, query = "", sortBy = 0;
   let txRaw = "", txLevel = "functions", txBasis = null, txLiveTimer = 0;
   const scrolls = new Map();
+  // a shared link, #imposte/<francs>[/lordo]: read once, then the address goes back to plain #imposte, so the amount stays
+  // neither in the address bar nor in the history. Anything that is not such a link falls back to #imposte, unfilled.
+  function takeShared() {
+    const r = here(); if (!r.startsWith("imposte/")) return;
+    const [, a, b, ...rest] = r.split("/"), v = TaxCalc.amountFromHash(a);
+    if (v != null && !rest.length && (b === undefined || b === "lordo")) { txRaw = String(v); txBasis = b === "lordo" ? "gross" : null; drawn = ""; }
+    history.replaceState(history.state, "", urlOf("imposte"));
+    stack[stack.length - 1] = "imposte";
+  }
   function render() {
     if (!shown) return;
+    takeShared();
     const wide = !mq.matches;
     const { k, a, deep } = parse(here());
     if (isSky(k)) { const v = k === "dicastero" ? "org" : "fn"; if (view !== v) setView(v); }
@@ -262,6 +272,17 @@
     whenTax(() => { if (document.getElementById("tx-body") === body) fillImposte(got, wait); },
       () => { if (document.getElementById("tx-body") === body) { txQuiet(); body.innerHTML = `<p class="tx-err" role="alert">${esc(T[lang].moreFailTax)}</p>`; } });
   }
+  // copy the link and say so in the live region; if the clipboard refuses, show the link selected in a read-only field
+  function shareTx(btn) {
+    const url = location.origin + location.pathname + btn.dataset.txshare, x = T[lang].tax;
+    const said = () => { const live = document.getElementById("tx-live"); if (!live) return; clearTimeout(txLiveTimer); live.textContent = ""; txLiveTimer = setTimeout(() => { live.textContent = x.copied; }, 50); };
+    const show = () => {
+      let f = document.getElementById("tx-link");
+      if (!f) { btn.insertAdjacentHTML("afterend", `<input id="tx-link" class="tx-link" type="text" readonly aria-label="${esc(x.shareBtn)}">`); f = document.getElementById("tx-link"); }
+      f.value = url; f.focus(); f.select();
+    };
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url).then(said, show); else show();
+  }
   function fillImposte(got, wait = 600) {
     const TAX = window.TAX, x = T[lang].tax, body = document.getElementById("tx-body");
     txBasis ??= TAX.allocation.default;
@@ -294,8 +315,11 @@
       : got.value * (txBasis === "net" ? TAX.functions.reduce((t, f) => t + f.shareNetMandated, 0) : TAX.lines.reduce((t, l) => t + (l.mandate ? l.shareGross : 0), 0));
     // lines that earn more than they cost get no share only on the net basis
     const notes = [mandatedChf > 0 ? x.mandated(n(mandatedChf, d), n((mandatedChf / got.value) * 100, 0)) : "", x.mandatedNone, txBasis === "net" ? x.offsets : ""].filter(Boolean);
+    // the share button only for an amount a link can carry (whole francs 1..10'000'000); the link is made on click
+    const link = TaxCalc.shareHash(got.value, txBasis);
+    const share = link ? `<div class="tx-share"><button class="tx-share-btn" data-txshare="${esc(link)}">${esc(x.shareBtn)}</button><p class="small">${esc(x.shareNote)}</p></div>` : "";
     body.innerHTML = `${toggles}${got.big ? `<p class="tx-err" role="alert">${esc(x.errors.big)}</p>` : ""}<p class="ph-sub">${esc(b ? x.lede2(n(got.value, d), a, b) : "")}</p>
-      ${table}${notes.map((t) => `<p class="small">${esc(t)}</p>`).join("")}`;
+      ${table}${notes.map((t) => `<p class="small">${esc(t)}</p>`).join("")}${share}`;
     fillHow(got.value);
     const topIt = byCode.get(res.rows[0].code);
     txSay(x.live(n(got.value, d), res.rows.length, { n: nameOf(topIt), v: n(res.rows[0].chf, d) }), wait);
@@ -405,6 +429,7 @@
     else if (b.dataset.txamt) { txRaw = b.dataset.txamt; document.getElementById("tx-amt").value = txRaw; drawImposte(0); }
     else if (b.dataset.txclear != null) { txRaw = ""; const i = document.getElementById("tx-amt"); i.value = ""; drawImposte(); i.focus(); }
     else if (b.dataset.txlevel) { const k = b.dataset.txlevel; txLevel = k; drawImposte(0); main.querySelector(`[data-txlevel="${k}"]`)?.focus({ preventScroll: true }); }
+    else if (b.dataset.txshare) shareTx(b);
     else if (b.dataset.txbasis) { const k = b.dataset.txbasis; txBasis = k; drawImposte(0); main.querySelector(`[data-txbasis="${k}"]`)?.focus({ preventScroll: true }); }
   });
 

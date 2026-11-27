@@ -89,11 +89,17 @@
     return { category: cat, income, wealth, incomeTax: r2(incomeTax), wealthTax: r2(wealthTax), cantonalBase: r2(cantonalBase), multiplier: TAX.multiplier.pf, municipal: r2(municipal) };
   }
 
-  // Share link helpers: "#imposte" by default (no amount); "#imposte/4200.5" only when the visitor opts in.
-  const shareHash = (amount) => (amount == null ? "#imposte" : "#imposte/" + String(Math.round(amount * 100) / 100));
+  // Share link, made only when the visitor asks: "#imposte/<whole francs>", plus "/lordo" on the gross basis.
+  // Amounts that round outside 1..SHARE_MAX get no link (null); a segment is read back only if it is such an integer.
+  const SHARE_MAX = 1e7;
+  function shareHash(amount, basis) {
+    const v = Math.round(amount);
+    if (!Number.isFinite(v) || v < 1 || v > SHARE_MAX) return null;
+    return "#imposte/" + v + (basis === "gross" ? "/lordo" : "");
+  }
   function amountFromHash(segment) {
-    if (typeof segment !== "string" || !/^\d+(\.\d{1,2})?$/.test(segment)) return null;
-    const p = parseAmount(segment); return p.error ? null : p.value;
+    if (typeof segment !== "string" || !/^[1-9][0-9]{0,7}$/.test(segment)) return null;
+    const v = Number(segment); return v <= SHARE_MAX ? v : null;
   }
 
   return { parseAmount, allocate, estimate, roundParts, shareHash, amountFromHash, MAX };
