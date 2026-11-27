@@ -466,6 +466,7 @@ body.phone #focus { background: var(--night); }
 .tx .ph-how summary { display: flex; align-items: center; min-height: 44px; }
 .tx .src a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 .tx-limits { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; }
+.tx-sheet { margin: 0; padding: 8px 12px; border-left: 2px solid var(--accent); background: rgba(255, 217, 160, 0.06); font-size: 14px; color: #dfe4f3; }
 @media (prefers-reduced-motion: reduce) { .tx-bar, .tx-bar i { animation: none; transition: none; } }
 .ph-search { width: 100%; padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px; background: #0d1122; color: var(--ink); font: 15px var(--sans); }
 .ph-li { display: grid; grid-template-columns: 2.4em minmax(0, 1fr) auto; gap: 8px; align-items: baseline; }

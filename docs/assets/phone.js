@@ -409,8 +409,23 @@
   });
 
   // ---------- a line's card, sliding up from the bottom ----------
+  // with an amount entered on Le mie imposte: this line's part of it, on the basis chosen there (lines level). Nothing when
+  // no amount is set, when data/tax.js has not loaded, or in the departments' view, whose cost centres are not TAX lines.
+  // On the gross basis a line without a share gets no sentence: noShare ("earns more than it costs") is about net costs.
+  function txSheetLine(s) {
+    const TAX = window.TAX; if (!taxReady || !TAX || view !== "fn") return "";
+    const got = txRead(), x = T[lang].tax, line = TAX.lines.find((l) => l.code === s.code);
+    if (got.value == null || !line) return "";
+    const basis = txBasis ?? TAX.allocation.default;
+    if (basis === "net" && !(line.shareNet > 0)) return `<p class="tx-sheet">${esc(x.noShare)}</p>`;
+    const res = TaxCalc.allocate(got.value, TAX, { basis, level: "lines" }), r = res.rows.find((row) => row.code === s.code), d = res.unit < 1 ? 2 : 0;
+    if (!r) return "";
+    return `<p class="tx-sheet">${esc(x.sheetLine(n(got.value, d), n(r.chf, d), r.share < 0.0005 ? "<0.1" : n(r.share * 100, 1)))}</p>`;
+  }
+  // the card is redrawn when the language, the height mode, the line, or the amount or basis behind its tax sentence change
+  const sheetKey = (s) => `${lang}|${mode}|${s.code}|${txRaw}|${txBasis}`;
   function openSheet(s) {
-    if (sheetCode === `${lang}|${mode}|${s.code}` && !sheet.hidden) return;
+    if (sheetCode === sheetKey(s) && !sheet.hidden) return;
     const t = T[lang], g = groupOf(s.code), own = s.text?.length ? [t.say, s.text[0]] : g && g.code !== s.code && g.text?.length ? [t.sayDiv, g.text[0]] : null;
     const fresh = sheet.hidden;
     sheet.style.setProperty("--hue", s.f.hue);
@@ -420,13 +435,13 @@
         <p class="eyebrow">${Wd().slice} ${s.f.code} · ${esc(L(s.f.name))}${g && g.code !== s.code ? ` · ${g.code} ${esc(tr(g.label))}` : ""}</p>
         <h2 id="sh-h"><i>${s.code}</i>${esc(L(s.label))}${cantTag(s)}</h2>
         <div class="dev ${side(s.p)}">${devText(s)}<small>${s.p == null || s.only ? "" : onBudget(s) ? (mode === "chf" ? t.onLineChf : t.onLine) : s.p >= 0 ? t.over : t.under}</small></div>
-        ${bars(s.b, s.c)}${nums(s.b, s.c, s.rb, s.rc, s.rnote, true)}${cantHtml(s)}
+        ${bars(s.b, s.c)}${nums(s.b, s.c, s.rb, s.rc, s.rnote, true)}${txSheetLine(s)}${cantHtml(s)}
         ${s.whyNet ? whyHtml(s, 420, true, s.whyNet, T[lang].whyNet) : ""}${s.why ? whyHtml(s, 420) : own ? `<p class="say"><b>${own[0]}</b>«${esc(own[1].length > 420 ? own[1].slice(0, 418) + "…" : own[1])}»</p>` : ""}
         ${pagesOf(s)}
         <details class="mini"><summary>${t.sources}</summary>${srcHtml(V.source, view === "fn" ? s.code : null)}</details>
         <button class="ph-cta" data-full>${P().full} →</button>
       </div>`;
-    sheet.hidden = false; sheetCode = `${lang}|${mode}|${s.code}`;
+    sheet.hidden = false; sheetCode = sheetKey(s);
     if (fresh) sheet.querySelector(".sh-card").focus({ preventScroll: true });
   }
   function closeSheet() {
