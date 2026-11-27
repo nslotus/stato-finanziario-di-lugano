@@ -49,6 +49,23 @@ const L = (o) => (o ? o[lang] ?? o.it : "");
 let moreReady = false;
 const morePending = [];
 const whenMore = (fn) => { if (moreReady) fn(); else morePending.push(fn); };
+// Tax shares (data/tax.js, window.TAX) stay off the first screen. whenTax starts the same script load as data-more, and only when something asks.
+let taxReady = false;
+const taxPending = [];
+let taxStarted = false;
+const whenTax = (fn) => {
+  if (taxReady) { fn(); return; }
+  taxPending.push(fn);
+  if (taxStarted) return;
+  taxStarted = true;
+  const joinTax = () => { taxReady = true; for (const f of taxPending.splice(0)) f(); };
+  if (window.TAX) { joinTax(); return; }
+  const tax = document.createElement("script");
+  tax.src = "data/tax.js";
+  tax.onload = () => joinTax();
+  tax.onerror = () => document.body.insertAdjacentHTML("beforeend", `<p class="noscript" role="alert">${T[lang].moreFailTax}</p>`);
+  document.body.append(tax);
+};
 // English names for the accounts' groups, lines and the City's departments (the sources give them in Italian only)
 const EN = window.CIELO.EN;
 const tr = (it) => (lang === "en" ? EN[it] ?? it : it);
@@ -75,6 +92,7 @@ const T = {
     lede: "Siete al centro della cupola. Ogni stella è una voce di spesa della Città nel 2025. <b>L'orizzonte è il preventivo</b>: le voci che hanno speso più del previsto salgono, quelle che hanno speso meno scendono, tanto più quanto più grande è lo scarto (in franchi o in percentuale). Più è luminosa, più è grande la spesa.",
     legendBtn: "Legenda", zoomIn: "Ingrandisci", zoomOut: "Rimpicciolisci",
     moreFail: "Una parte dei dati non si è caricata: ricaricate la pagina per aprire le schede e il quadro.",
+    moreFailTax: "I dati delle imposte non si sono caricati: ricaricate la pagina per aprire Le mie imposte.",
     method: "Metodo, fonti e controlli (in italiano)", show: "Mostra come", tilesBtn: "Riquadri", tilesTip: "La stessa spesa in riquadri e barre, al posto del cielo",
     table: "Tabella", sky: "Cielo", skyExplore: "Esplora il cielo", close: "Chiudi", horizon: "preventivo 2025", horizonFn: "preventivo 2025 · proposta del Municipio", over: "sopra il preventivo", under: "sotto il preventivo",
     notBudget: "non a preventivo", notSpent: "non spesa",
@@ -149,6 +167,7 @@ const T = {
     lede: "You stand at the centre of the dome. Every star is one of the City's spending lines in 2025. <b>The horizon is the budget</b>: lines that spent more than planned rise, lines that spent less sink, the further the larger the gap (in francs or in percent). The brighter the star, the larger the spending.",
     legendBtn: "Legend", zoomIn: "Zoom in", zoomOut: "Zoom out",
     moreFail: "Part of the data did not load: reload the page to open the cards and the big picture.",
+    moreFailTax: "The tax data did not load: reload the page to open My taxes.",
     method: "Method, sources and checks", show: "Show as", tilesBtn: "Tiles", tilesTip: "The same spending as tiles and bars, instead of the sky",
     table: "Table", sky: "Sky", skyExplore: "Explore the sky", close: "Close", horizon: "2025 budget", horizonFn: "2025 budget · Municipio's proposal", over: "above budget", under: "below budget",
     notBudget: "not in the budget", notSpent: "not spent",
