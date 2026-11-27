@@ -41,11 +41,12 @@
   const kOf = () => (view === "org" ? "dicastero" : "settore");
   const urlOf = (r) => (r ? "#" + r : location.pathname + location.search);
   let stack = [here()];                                  // the history entries this page made, oldest first
-  function go(r) {
+  // push: always a new history entry, even at the same depth (a link out of Le mie imposte, so Back returns to the result)
+  function go(r, push = false) {
     const cur = stack[stack.length - 1];
     if (r === cur) return render();
     if (stack.length > 1 && stack[stack.length - 2] === r) { history.back(); return; }   // the step back is Back
-    if (depth(r) > depth(cur)) { stack.push(r); history.pushState({ cielo: 1 }, "", urlOf(r)); }
+    if (push || depth(r) > depth(cur)) { stack.push(r); history.pushState({ cielo: 1 }, "", urlOf(r)); }
     else { stack[stack.length - 1] = r; history.replaceState(history.state, "", urlOf(r)); }
     render();
   }
@@ -279,7 +280,7 @@
         <td>${esc(nameOf(it))}${it.mandate ? cantTag({ cant: it.mandate }) : ""}</td>
         <td>${pct(r.share)}</td>
         <td>CHF ${n(r.chf, d)}</td>
-        <td><button class="tx-see" data-go="${esc(it.hash)}">${esc(x.seeLine)}</button></td>
+        <td><button class="tx-see" data-go="${esc(it.hash)}" data-push>${esc(x.seeLine)}</button></td>
       </tr>
       <tr class="tx-bar-row" aria-hidden="true"><td colspan="4"><div class="tx-bar" aria-hidden="true"><i style="--w:${((r.share / top) * 100).toFixed(1)}%"></i></div></td></tr>`;
     }).join("");
@@ -395,7 +396,7 @@
   }
   main.addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.go) { sheetFrom = b; go(b.dataset.go); }
+    if (b.dataset.go) { sheetFrom = b; go(b.dataset.go, b.dataset.push != null); }
     else if (b.dataset.back != null) back("");
     else if (b.dataset.view) { if (view !== b.dataset.view) { setView(b.dataset.view); if (isSky(parse(here()).k)) go(""); else render(); } }
     else if (b.dataset.mode) { setMode(b.dataset.mode); render(); }
