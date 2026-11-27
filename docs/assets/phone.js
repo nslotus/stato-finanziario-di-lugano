@@ -64,7 +64,7 @@
   }
   function title() {
     const t = T[lang], { k, a } = parse(here()), s = isSky(k) ? stars.find((x) => x.code === a) : null;
-    const name = s ? titleOf(s) : k === "quadro" ? t.ovTitle : k === "tabella" ? t.table : k === "franco" ? P().tabs.franco : "";
+    const name = s ? titleOf(s) : k === "quadro" ? t.ovTitle : k === "tabella" ? t.table : k === "franco" ? P().frTitle : k === "imposte" ? T[lang].tax.title : "";
     document.title = name ? `${name} · ${t.h1}` : t.h1;
   }
 
@@ -82,7 +82,7 @@
     if (deep && s) { if (!focus) openFocus(s); else if (focus.s !== s) { focus = { s, open: new Set(s.kind === "line" ? [s.code.slice(0, 2)] : []) }; renderFocus(null); } }
     else if (focus) closeFocus();
 
-    const tab = k === "franco" || k === "tabella" || k === "quadro" ? k : "settori";
+    const tab = k === "franco" || k === "tabella" || k === "quadro" || k === "imposte" ? k : "settori";
     const line = s?.kind === "line" ? s : null;
     // a line opened from the table keeps the table behind its card
     const behind = line && drawnTab === "tabella" ? "tabella" : tab;
@@ -90,7 +90,7 @@
     if (tab !== "quadro" && key !== drawn) {
       if (drawn) scrolls.set(drawn, root.scrollTop);
       // on a wide screen the tiles stay on the left and the chosen sector (or all sectors) is listed on the right
-      main.innerHTML = behind === "franco" ? franco() : behind === "tabella" ? table()
+      main.innerHTML = behind === "franco" ? franco() : behind === "imposte" ? imposte() : behind === "tabella" ? table()
         : wide ? `<div class="ph-cols">${home(s?.f.code)}${s ? sector(s.f) : sectors()}</div>` : s ? sector(s.f) : home();
       wire(behind);
       root.scrollTop = scrolls.get(key) ?? 0;
@@ -208,10 +208,14 @@
     </section>`;
   }
 
+  // "Le mie imposte": a placeholder until the screen is built (BUILD.md step 7)
+  function imposte() {
+    return `<section class="ph-screen"><h1 class="ph-h">${esc(T[lang].tax.title)}</h1></section>`;
+  }
   function franco() {
     const p = P();
     return `<section class="ph-screen">
-      <p class="eyebrow">${p.tabs.franco}</p>
+      <p class="eyebrow">${p.frTitle}</p>
       ${viewSeg()}
       <label class="ph-sub" for="ph-amt">${p.frLabel}</label>
       <div class="ph-amt"><span>CHF</span><input id="ph-amt" type="number" inputmode="numeric" min="0" max="100000000" step="1" value="${amount}"></div>
@@ -327,6 +331,7 @@
     franco: '<circle cx="12" cy="12" r="8.5"/><path d="M9.5 16V8h5M9.5 12h4"/>',
     quadro: '<path d="M4 20V10M9.5 20V4M15 20v-7M20.5 20V8"/>',
     tabella: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+    imposte: '<circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/><path d="M18 6L6 18"/>',
   };
   function writeTabs(tab) {
     const p = P(), names = { ...p.tabs, quadro: T[lang].ovBtn };
@@ -412,7 +417,8 @@
   document.fonts?.ready.then(() => { if (shown && main.querySelector(".ph-tm")) fitTiles(); });
   addEventListener("resize", swap);
   function setTiles(on) { tiles = on; try { localStorage.setItem("cielo-layout", on ? "tiles" : "sky"); } catch {} swap(); }
-  document.getElementById("ph-sky").onclick = () => setTiles(false);
+  // the sky has no #imposte screen: leaving it for the sky clears the address first, or the sky would hand it straight back
+  document.getElementById("ph-sky").onclick = () => { if (parse(here()).k === "imposte") history.replaceState(history.state, "", location.pathname + location.search); setTiles(false); };
   // when the second data file arrives, a line's card open on screen gets the City's explanation
   const refresh = () => { sheetCode = null; drawn = ""; render(); };
   phoneUI = { active: () => shown, start, sync, route, setTiles, refresh };

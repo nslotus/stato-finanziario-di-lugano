@@ -130,7 +130,7 @@ const T = {
       howText: ["Il preventivo è quanto la Città prevedeva di spendere nel 2025; il consuntivo è quanto ha speso davvero.", "Ogni voce è letta dai messaggi municipali, con la pagina: toccatela per vedere le cifre e le fonti."],
       spentOf: (c, b) => `${c} mio spesi su ${b} previsti`, gapsT: "Scarto per voce", gapsUnit: { chf: "milioni di franchi", pct: "in percentuale" },
       tapLine: "Toccate una voce per la sua scheda.", all: (x) => `Tutte le cifre: ${x}`, full: "Apri la scheda completa", perRes: (v, u, y) => `${v} ${u} (${y})`,
-      tabs: { settori: "Spesa", franco: "Il tuo franco", quadro: "Il quadro", tabella: "Tabella", imposte: "Imposte" },
+      tabs: { settori: "Spesa", franco: "Franco", quadro: "Il quadro", tabella: "Tabella", imposte: "Imposte" }, frTitle: "Il tuo franco",
       frLabel: "Un importo in franchi", frLede: (amt, a, b) => `Divisi come la spesa 2025, CHF ${amt} andrebbero per ${a.v} a ${a.n} e per ${b.v} a ${b.n}.`,
       frNote: "Ogni quadratino è un franco su cento. È un esempio di proporzioni: la spesa della Città non è pagata solo dalle imposte. I quadratini sono arrotondati, la somma può scostarsi di poco da 100.",
       calcT: "Come è calcolato", calcText: (w) => `Per ogni ${w} si divide la spesa 2025 (consuntivo) per la spesa totale della Città; l'importo viene poi moltiplicato per questa quota.`,
@@ -276,7 +276,7 @@ const T = {
       howText: ["The budget is what the City planned to spend in 2025; the accounts are what it actually spent.", "Every line is read from the municipal messages, with its page: tap it to see the figures and the sources."],
       spentOf: (c, b) => `${c} million spent of ${b} budgeted`, gapsT: "Gap by line", gapsUnit: { chf: "million francs", pct: "per cent" },
       tapLine: "Tap a line to open its card.", all: (x) => `All figures: ${x}`, full: "Open the full card", perRes: (v, u, y) => `${v} ${u} (${y})`,
-      tabs: { settori: "Spending", franco: "Your franc", quadro: "Big picture", tabella: "Table", imposte: "Taxes" },
+      tabs: { settori: "Spending", franco: "Your franc", quadro: "Big picture", tabella: "Table", imposte: "Taxes" }, frTitle: "Your franc",
       frLabel: "An amount in francs", frLede: (amt, a, b) => `Split like 2025 spending, CHF ${amt} would give ${a.v} to ${a.n} and ${b.v} to ${b.n}.`,
       frNote: "Each square is one franc in a hundred. It shows proportions only: the City's spending is not paid for by taxes alone. Squares are rounded, so they may not add up to exactly 100.",
       calcT: "How it is calculated", calcText: (w) => `For each ${w}, its 2025 spending (actual) is divided by the City's total spending; the amount is then multiplied by that share.`,
@@ -1305,6 +1305,8 @@ function doSync() {
 function applyRoute() {
   if (phoneUI?.active()) return phoneUI.route();
   const [k, a] = decodeURIComponent(location.hash.slice(1)).split("/");
+  // "Le mie imposte" exists only in the tiles: an #imposte address opened on the sky switches to them (#franco does not)
+  if (k === "imposte") { phoneUI?.setTiles(true); return; }
   routing = true;
   try {
     if (k === "quadro") { if (focus) closeFocus(); toggleTable(false); if (ovEl.hidden) showOverview(true); if (a) ovEl.querySelector(`#ov-${a}`)?.scrollIntoView({ block: "start" }); }

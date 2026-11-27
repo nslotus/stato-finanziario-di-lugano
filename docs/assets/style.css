@@ -458,7 +458,7 @@ body.phone #focus { background: var(--night); }
 .sh-card h2 i { margin-right: 6px; font: 500 13px/1 var(--sans); font-style: normal; color: var(--muted); vertical-align: 5px; }
 .sh-card .say { font: italic 400 15px/1.45 var(--serif); color: #dfe4f3; border-left: 2px solid color-mix(in srgb, var(--hue) 55%, transparent); padding-left: 10px; }
 .sh-card .say b { display: block; margin-bottom: 4px; font: 500 11px/1 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.ph-tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: grid; grid-template-columns: repeat(4, 1fr);
+.ph-tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: grid; grid-template-columns: repeat(5, 1fr);
   padding: 6px 6px calc(env(safe-area-inset-bottom, 0px) + 8px); background: rgba(6, 9, 18, 0.97); border-top: 1px solid var(--line); }
 .ph-tabs button { display: grid; justify-items: center; gap: 4px; padding: 6px 2px; border: 0; border-radius: 10px; background: none; color: var(--faint); font: 500 11px/1.1 var(--sans); }
 .ph-tabs button[aria-current="page"] { color: var(--accent); }
