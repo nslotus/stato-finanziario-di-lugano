@@ -224,7 +224,7 @@
       <p class="small" id="tx-help">${esc(x.amountHelp)}</p>
       <div class="ph-presets">${x.presets.map((v) => `<button data-txamt="${v}" aria-pressed="false">${n(v, 0)}</button>`).join("")}<button data-txclear>${esc(x.clear)}</button></div>
       <p class="small" id="tx-msg"></p>
-      <p id="tx-live" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+      <p id="tx-live" class="sr" aria-live="polite" aria-atomic="true"></p>
       <p class="tx-disc">${esc(x.disclaimer)}</p>
       <div class="tx-body" id="tx-body"></div>
       <details class="ph-how" id="tx-how"></details>
@@ -265,7 +265,7 @@
   function fillImposte(got, wait = 600) {
     const TAX = window.TAX, x = T[lang].tax, body = document.getElementById("tx-body");
     txBasis ??= TAX.allocation.default;
-    const seg = (key, id, opts, cur, label) => `<div class="seg ph-seg" role="group" aria-labelledby="${id}"><span id="${id}" class="sr-only">${esc(label)}</span>${Object.keys(opts).map((k) => `<button data-${key}="${k}" aria-pressed="${k === cur}">${esc(opts[k])}</button>`).join("")}</div>`;
+    const seg = (key, id, opts, cur, label) => `<div class="seg ph-seg" role="group" aria-labelledby="${id}"><span id="${id}" class="sr">${esc(label)}</span>${Object.keys(opts).map((k) => `<button data-${key}="${k}" aria-pressed="${k === cur}">${esc(opts[k])}</button>`).join("")}</div>`;
     const toggles = `<div class="tx-toggles">${seg("txlevel", "tx-level-l", x.levels, txLevel, x.groups.level)}${seg("txbasis", "tx-basis-l", x.bases, txBasis, x.groups.basis)}<p class="small">${esc(x.basisHelp[txBasis])}</p></div>`;
     if (got.value == null) { txQuiet(); body.innerHTML = toggles; fillHow(null); return; }
     const res = TaxCalc.allocate(got.value, TAX, { basis: txBasis, level: txLevel }), d = res.unit < 1 ? 2 : 0;
@@ -284,7 +284,7 @@
       </tr>
       <tr class="tx-bar-row" aria-hidden="true"><td colspan="4"><div class="tx-bar" aria-hidden="true"><i style="--w:${((r.share / top) * 100).toFixed(1)}%"></i></div></td></tr>`;
     }).join("");
-    const table = `<table class="tx-table"><caption class="sr-only">${esc(x.title)}</caption>
+    const table = `<table class="tx-table"><caption class="sr">${esc(x.title)}</caption>
       <colgroup><col class="tx-c-name"><col class="tx-c-share"><col class="tx-c-chf"><col class="tx-c-more"></colgroup>
       <thead><tr><th scope="col">${esc(x.cols.name)}</th><th scope="col">${esc(x.cols.share)}</th><th scope="col">${esc(x.cols.chf)}</th><th scope="col">${esc(x.cols.more)}</th></tr></thead>
       <tbody>${rows}</tbody></table>`;

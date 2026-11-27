@@ -176,7 +176,7 @@ img { max-width: 100%; }
   .fact-more .src { font-size: 11.5px; gap: 5px; }
   .facts-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .facts-head .more { padding: 5px 9px; font-size: 11.5px; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .facts-tip { margin: -2px 0 0; font-size: 11.5px; color: var(--muted); }
   .facts b { font-weight: 500; white-space: nowrap; color: var(--ink); }
   .facts small { color: var(--muted); font-weight: 400; margin-left: 5px; }
@@ -438,14 +438,13 @@ body.phone #focus { background: var(--night); }
 .fr-sq { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 6px; }
 .fr-sq i { width: 9px; height: 9px; border-radius: 2px; background: var(--accent); }
 /* Le mie imposte */
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .tx { position: relative; min-width: 0; }
 .tx :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tx .ph-amt { min-height: 44px; }
 .tx .ph-amt input { font-size: max(16px, 2.1rem); min-height: 44px; }
 .tx .ph-amt input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tx .ph-presets button { min-width: 44px; min-height: 44px; padding: 10px 14px; }
-.tx .seg > .sr-only { display: block; }
+.tx .seg > .sr { display: block; }
 .tx-disc { padding: 10px 12px; border-left: 2px solid var(--accent); background: rgba(255, 217, 160, 0.06); font-size: 14px; color: #dfe4f3; }
 .tx-err { color: #ffb3a1; font-size: 13.5px; }
 .tx-body { display: grid; gap: 12px; min-width: 0; }
