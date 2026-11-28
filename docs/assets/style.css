@@ -466,6 +466,8 @@ body.phone #focus { background: var(--night); }
 .tx .ph-how summary { display: flex; align-items: center; min-height: 44px; }
 .tx .src a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 .tx-limits { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; }
+/* a link inside a sentence (WCAG 2.5.8 exempts inline targets from the 44px size) */
+.tx-inline { display: inline; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .tx-src { display: grid; gap: 4px; }
 .tx-src p { margin: 0; }
 .tx-share { display: grid; gap: 6px; justify-items: start; }

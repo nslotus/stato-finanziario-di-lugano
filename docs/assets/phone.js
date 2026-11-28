@@ -237,6 +237,7 @@
       <p id="tx-live" class="sr" aria-live="polite" aria-atomic="true"></p>
       <p class="tx-disc">${esc(x.disclaimer)}</p>
       <div class="tx-body" id="tx-body"></div>
+      <p class="small">${x.toFranco(`<button class="tx-inline" data-go="franco">${esc(P().frTitle)}</button>`)}</p>
       <details class="ph-how" id="tx-how"></details>
     </section>`;
   }
@@ -305,7 +306,7 @@
       // are one <tbody>, so print keeps them on one page without per-row break rules (which made Chrome overlap the notes)
       return `<tbody><tr>
         <td>${esc(nameOf(it))}${it.mandate ? cantTag({ cant: it.mandate }) : ""}</td>
-        <td>${pct(r.share)}</td>
+        <td>${esc(pct(r.share))}</td>
         <td>CHF ${n(r.chf, d)}</td>
         <td><button class="tx-see" data-go="${esc(it.hash)}" data-push>${esc(x.seeLine)}</button></td>
       </tr>
@@ -366,6 +367,7 @@
       <p class="ph-sub" id="fr-lede" aria-live="polite"></p>
       <div class="fr-rows" id="fr-rows"></div>
       <p class="small">${p.frNote}</p>
+      <p class="small">${p.frToTax(`<button class="tx-inline" data-go="imposte">${esc(T[lang].tax.title)}</button>`)}</p>
       <details class="ph-how" id="fr-calc" open></details>
     </section>`;
   }

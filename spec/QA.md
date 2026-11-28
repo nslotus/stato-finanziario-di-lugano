@@ -30,7 +30,7 @@ Serve the site with `npm run serve` and open http://127.0.0.1:8080/. Kaspersky's
 - [ ] Language switch keeps amount, level and basis; every string exists in both languages.
 - [ ] Reload: the amount is gone (nothing persisted), the screen is empty and sane.
 - [ ] The disclaimer is visible above the result; the sources block under the result names the accounts year, data version, basis and multiplier (2025: 77% / 82%), links the City's two documents, and ends with the disclaimer.
-- [ ] "Il tuo franco" and "Le mie imposte" link to each other and explain why their numbers differ (gross by function vs net by line).
+- [x] "Il tuo franco" and "Le mie imposte" link to each other and explain why their numbers differ (gross by function vs net by line).
 - [ ] Print (Ctrl+P) with 4200, in all four views: no tabs, buttons, field or share button; black on white; the table header repeats on each page; no row split across pages; nothing printed over anything else; "Come è calcolato" printed open; the sources block once.
 
 **Accessibility**

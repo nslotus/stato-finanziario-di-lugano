@@ -15,6 +15,7 @@ Come ogni cifra della pagina viene trovata, letta, calcolata e controllata, e co
 - [7. Dove è stato usato un assistente informatico](#7-dove-è-stato-usato-un-assistente-informatico)
 - [8. Scelte, limiti e differenze note](#8-scelte-limiti-e-differenze-note)
 - [9. Controllare da sé](#9-controllare-da-sé)
+- [10. Le mie imposte](#10-le-mie-imposte)
 
 File di accompagnamento: [`FONTI.md`](FONTI.md) (ogni documento, con la sua impronta), [`CIFRE.md`](CIFRE.md) (ogni cifra,
 con valore e posizione), [`PROVENANCE.md`](PROVENANCE.md) (da dove vengono il codice e i dati, in inglese) e le mappe delle
@@ -320,3 +321,46 @@ nella posizione indicata e confrontate. Per controllare che un file sia quello p
 e confrontatela con [`FONTI.md`](FONTI.md); lì c'è anche il collegamento originale.
 
 Se una cifra è sbagliata, aprite una issue con la cifra, ciò che vi aspettavate e dove l'avete letta.
+
+## 10. Le mie imposte
+
+La scheda «Imposte» ripartisce un importo di imposta comunale, inserito dal visitatore, tra le funzioni e le voci della
+Città. È una stima, non una tassazione. Tutto è calcolato nel browser: nulla di ciò che viene inserito è inviato o
+salvato, e nulla finisce nell'indirizzo, a meno che il visitatore non condivida un link, che allora contiene l'importo in
+franchi interi. I dati sono in `docs/data/tax.js`, generato da `npm run tax` (`tools/build-tax.mjs`, controllato da
+`tools/check-tax.mjs` e da `tests/tax-calc.test.mjs`); le note di progetto sono in [`spec/`](spec/) (in inglese).
+
+**L'imposta.** Imposta comunale = imposta cantonale base × moltiplicatore comunale. Il moltiplicatore di Lugano è 77% per
+le persone fisiche e 82% per le giuridiche nel 2025: Preventivo 2025 (messaggio n. 12068), §5.2 p. 47 e risoluzione del
+Consiglio comunale p. 205; Consuntivo 2025 (messaggio n. 12700), pp. 13 e 57; tabella dei moltiplicatori comunali del
+Cantone. Nel 2026 è 80% e 85% (la stessa tabella; comunicato stampa della Città del 23.10.2025). L'imposta finisce nella
+cassa unica della Città: i conti non dicono quale franco ha pagato quale servizio, quindi la pagina mostra proporzioni dei
+conti 2025, non dove è andato un franco.
+
+**La ripartizione.** Due basi, netta per impostazione:
+
+- netta: quota di una voce = (il suo costo − i suoi ricavi propri) / la somma dei costi netti positivi. I ricavi propri
+  sono ciò che la voce incassa da sé (tasse di utilizzo, rimborsi del Cantone, sussidi). 62 delle 72 voci hanno un costo
+  netto positivo e si dividono una somma di CHF 384.63 milioni. 9 voci incassano più di quanto costano (tra cui 910 Imposte
+  senza il gettito, 961 Interessi e 969 Beni patrimoniali) e la voce 970 non ha cifre: non ricevono quota.
+- lorda: quota di una voce = il suo costo / il costo totale di CHF 490.69 milioni, come fa «Il tuo franco» per funzione.
+
+I franchi sono arrotondati in modo che le righe diano esattamente l'importo: in centesimi sotto CHF 100, in franchi interi
+da CHF 100.
+
+**L'identità che lega i dati ai conti** (Consuntivo 2025, p. 40; `npm run tax` la controlla al centesimo): costi
+490'690'409.88 − ricavi senza il gettito 256'425'326.79 = fabbisogno (ciò che resta da coprire con le imposte)
+234'265'083.08. I costi netti positivi (384.63 milioni) meno le compensazioni delle voci che incassano più di quanto
+costano (−150.37 milioni) danno gli stessi 234.27 milioni. Il gettito di 258.0 milioni (pp. 12 e 57) meno il fabbisogno è
+l'avanzo di 23.7 milioni (p. 12).
+
+**Voci fissate dal Cantone o da un consorzio.** Le voci che la pagina segna «cantonale» o «consortile» ricevono il 35.3%
+della ripartizione netta (come stampa `npm run tax`). Una voce senza il segno non è per forza una scelta del Municipio: la
+Città non pubblica la base legale di ogni spesa.
+
+**Che cosa non è modellato.** Quale franco ha pagato quale servizio. L'imposta cantonale, quella federale, la tassa di
+culto e i contributi sociali, che finanziano altro. Le deduzioni, il freno fiscale, l'imposta personale e l'imposta
+immobiliare comunale, che determinano una fattura ma non la sua ripartizione. Le entrate non legate a un servizio (imposte
+alla fonte, sopravvenienze d'imposta), che non sono assegnate a nessuna voce e abbassano tutte le quote nella stessa
+misura. Una stima dell'imposta dal reddito e dalla sostanza imponibili, che non è costruita. Una fattura 2026
+(moltiplicatore 80%) è ripartita con le proporzioni del 2025, perché i conti 2026 non esistono ancora.
