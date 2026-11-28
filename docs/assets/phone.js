@@ -272,6 +272,11 @@
     whenTax(() => { if (document.getElementById("tx-body") === body) fillImposte(got, wait); },
       () => { if (document.getElementById("tx-body") === body) { txQuiet(); body.innerHTML = `<p class="tx-err" role="alert">${esc(T[lang].moreFailTax)}</p>`; } });
   }
+  // printing: "Come è calcolato" prints open, then goes back to how the reader left it (style.css also shows it in print,
+  // with ::details-content; this covers browsers without it)
+  let txHowWasOpen = null;
+  addEventListener("beforeprint", () => { const how = document.getElementById("tx-how"); if (!how) return; txHowWasOpen = how.open; how.open = true; });
+  addEventListener("afterprint", () => { const how = document.getElementById("tx-how"); if (how && txHowWasOpen !== null) how.open = txHowWasOpen; txHowWasOpen = null; });
   // copy the link and say so in the live region; if the clipboard refuses, show the link selected in a read-only field
   function shareTx(btn) {
     const url = location.origin + location.pathname + btn.dataset.txshare, x = T[lang].tax;
@@ -296,19 +301,20 @@
     const top = res.rows[0].share;
     const rows = res.rows.map((r) => {
       const it = byCode.get(r.code);
-      // the tag's text is in the name cell; the bar repeats the share and stays out of the reading order
-      return `<tr>
+      // the tag's text is in the name cell; the bar repeats the share and stays out of the reading order. Each row and its bar
+      // are one <tbody>, so print keeps them on one page without per-row break rules (which made Chrome overlap the notes)
+      return `<tbody><tr>
         <td>${esc(nameOf(it))}${it.mandate ? cantTag({ cant: it.mandate }) : ""}</td>
         <td>${pct(r.share)}</td>
         <td>CHF ${n(r.chf, d)}</td>
         <td><button class="tx-see" data-go="${esc(it.hash)}" data-push>${esc(x.seeLine)}</button></td>
       </tr>
-      <tr class="tx-bar-row" aria-hidden="true"><td colspan="4"><div class="tx-bar" aria-hidden="true"><i style="--w:${((r.share / top) * 100).toFixed(1)}%"></i></div></td></tr>`;
+      <tr class="tx-bar-row" aria-hidden="true"><td colspan="4"><div class="tx-bar" aria-hidden="true"><i style="--w:${((r.share / top) * 100).toFixed(1)}%"></i></div></td></tr></tbody>`;
     }).join("");
     const table = `<table class="tx-table"><caption class="sr">${esc(x.title)}</caption>
       <colgroup><col class="tx-c-name"><col class="tx-c-share"><col class="tx-c-chf"><col class="tx-c-more"></colgroup>
       <thead><tr><th scope="col">${esc(x.cols.name)}</th><th scope="col">${esc(x.cols.share)}</th><th scope="col">${esc(x.cols.chf)}</th><th scope="col">${esc(x.cols.more)}</th></tr></thead>
-      <tbody>${rows}</tbody></table>`;
+      ${rows}</table>`;
     const [a, b] = res.rows.map((r) => ({ v: n(r.chf, d), n: nameOf(byCode.get(r.code)) }));
     // the part set by the Canton or a consortium: by line, from the rows; by function, from the mandated lines' shares on the same basis
     const mandatedChf = txLevel === "lines" ? res.mandatedChf
@@ -318,8 +324,14 @@
     // the share button only for an amount a link can carry (whole francs 1..10'000'000); the link is made on click
     const link = TaxCalc.shareHash(got.value, txBasis);
     const share = link ? `<div class="tx-share"><button class="tx-share-btn" data-txshare="${esc(link)}">${esc(x.shareBtn)}</button><p class="small">${esc(x.shareNote)}</p></div>` : "";
+    // what this result rests on, in one place that also prints: accounts year, data version, basis, multiplier, the City's
+    // two documents (from TAX.sources), and that it is an estimate
+    const docs = ["consuntivo2025", "preventivo2025"].map((k) => TAX.sources[k]).filter((s) => s?.url)
+      .map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(" · ");
+    const srcBlock = `<div class="tx-src"><p class="small"><b>${esc(x.srcT)}</b> ${esc(x.srcLine(TAX.year, x.basisName[txBasis], TAX.multiplier, TAX.dataVersion))}</p>
+      ${docs ? `<p class="small">${docs}</p>` : ""}<p class="small">${esc(x.disclaimer)}</p></div>`;
     body.innerHTML = `${toggles}${got.big ? `<p class="tx-err" role="alert">${esc(x.errors.big)}</p>` : ""}<p class="ph-sub">${esc(b ? x.lede2(n(got.value, d), a, b) : "")}</p>
-      ${table}${notes.map((t) => `<p class="small">${esc(t)}</p>`).join("")}${share}`;
+      ${table}${notes.map((t) => `<p class="small">${esc(t)}</p>`).join("")}${srcBlock}${share}`;
     fillHow(got.value);
     const topIt = byCode.get(res.rows[0].code);
     txSay(x.live(n(got.value, d), res.rows.length, { n: nameOf(topIt), v: n(res.rows[0].chf, d) }), wait);

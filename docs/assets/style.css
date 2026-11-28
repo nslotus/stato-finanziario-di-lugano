@@ -458,7 +458,7 @@ body.phone #focus { background: var(--night); }
 .tx-table thead th { padding: 0 6px 6px 0; font: 500 11px/1.2 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); text-align: left; }
 .tx-table thead th:nth-child(n+2), .tx-table td:nth-child(n+2) { text-align: right; }
 .tx-table tbody td { padding: 8px 6px 2px 0; border-top: 1px solid var(--line); font-size: 14px; }
-.tx-table tbody tr:first-child td { border-top: 0; }
+.tx-table tbody:first-of-type tr:first-child td { border-top: 0; }
 .tx-table tbody tr.tx-bar-row td { padding: 4px 0 12px; border-top: 0; }
 .tx-bar { height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.06); }
 .tx-bar i { display: block; width: var(--w); height: 100%; border-radius: 2px; background: var(--accent); }
@@ -466,6 +466,8 @@ body.phone #focus { background: var(--night); }
 .tx .ph-how summary { display: flex; align-items: center; min-height: 44px; }
 .tx .src a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 .tx-limits { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; }
+.tx-src { display: grid; gap: 4px; }
+.tx-src p { margin: 0; }
 .tx-share { display: grid; gap: 6px; justify-items: start; }
 .tx-share-btn { min-width: 44px; min-height: 44px; padding: 10px 16px; }
 .tx-link { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #0d1122; color: var(--ink); font: 14px var(--sans); }
@@ -540,3 +542,38 @@ body.wide #ph-tourbox.at-left { right: auto; left: 24px; }
 /* the first-visit offer sits at the right end of the tabs row, clear of the tiles */
 body.wide #ph-hint { z-index: 11; left: auto; right: 16px; transform: none; bottom: auto; top: calc(env(safe-area-inset-top, 0px) + 52px); }
 @media (prefers-reduced-motion: reduce) { .sh-card.in { animation: none; } .sh-card { transition: none; } #ph-ring { transition: none; } }
+
+/* Printing (the tiles layout; Le mie imposte in black on white): no navigation, no controls, the result in full */
+@media print {
+  @page { margin: 14mm 12mm; }
+  html, body { height: auto !important; overflow: visible !important; background: #fff !important; }
+  #sky, .top, .bottom, #peek, #tour, #intro, #focus, #ov, .ph-tabs, #ph-sheet, #ph-hint, #ph-ring, #ph-tourbox, .ph-lang, .noscript, .skip { display: none !important; }
+  #phone { position: static !important; inset: auto !important; overflow: visible !important; height: auto !important; padding: 0 !important; background: #fff !important; color: #000; }
+  .ph-top { position: static; margin: 0 0 4mm; padding: 0; border: 0; background: none; color: #000; }
+  .ph-screen, body.wide .ph-screen { max-width: none; padding: 0; }
+  /* plain blocks on paper: a long table inside a grid item made Chrome print the next paragraphs over its last rows */
+  .ph-screen.tx, .tx-body, .tx-src { display: block; }
+  .ph-screen.tx > *, .tx-body > *, .tx-src > * { margin: 0 0 3mm; }
+  /* Le mie imposte: what was entered stays as the "read as" line; the field, presets, toggles, privacy and help lines, the
+     share button and the on-screen disclaimer go (the disclaimer prints once, in the sources block) */
+  .tx label[for="tx-amt"], .tx .ph-amt, .tx #tx-help, .tx #tx-help ~ .ph-presets, .tx .ph-amt + .small, .tx .tx-toggles, .tx-share, .tx-link, .tx .tx-disc { display: none !important; }
+  .tx, .tx * { color: #000 !important; background: transparent !important; box-shadow: none !important; text-shadow: none !important; }
+  .tx .tag-cant { border-color: #000 !important; }
+  .tx-table { width: 100%; }
+  .tx-table thead { display: table-header-group; }
+  .tx-table tbody { break-inside: avoid; page-break-inside: avoid; }
+  .tx-table tbody td { border-top-color: #bbb !important; }
+  /* the link column is for the screen: on paper the three figures take the width */
+  .tx-table th:nth-child(4), .tx-table td:nth-child(4):not([colspan]) { display: none; }
+  .tx-c-name { width: 56%; } .tx-c-share { width: 18%; } .tx-c-chf { width: 26%; } .tx-c-more { width: 0; }
+  .tx .tx-bar { background: #e6e6e6 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tx .tx-bar i { background: #555 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tx-src { break-inside: avoid; padding-top: 3mm; border-top: 1px solid #000; }
+  .tx-src a { text-decoration: none; }
+  .tx-src a::after { content: " (" attr(href) ")"; overflow-wrap: anywhere; font-size: 10px; }
+  .tx .ph-how { border-color: #000 !important; }
+  /* "Come è calcolato" prints open: Chrome draws an opened <details> lazily, so opening it on beforeprint alone can lose the
+     race with the print snapshot; this shows its content directly (beforeprint in phone.js covers browsers without ::details-content) */
+  .tx .ph-how::details-content { content-visibility: visible; display: block; }
+  .tx .src a::after { content: " " attr(href); overflow-wrap: anywhere; font-size: 10px; }
+}

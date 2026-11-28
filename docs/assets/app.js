@@ -206,6 +206,9 @@ const T = {
       shareBtn: "Condividi il calcolo",
       copied: "Link copiato negli appunti.",
       shareNote: "Il link contiene il vostro importo: chi lo apre lo vede.",
+      srcT: "Fonti di questo calcolo",
+      basisName: { net: "costo netto", gross: "spesa lorda" },
+      srcLine: (year, basis, m, v) => `Consuntivo ${year} della Città di Lugano (dati versione ${v}), ripartito per ${basis}. Moltiplicatore ${m.year}: ${m.pf}% per le persone fisiche, ${m.pg}% per le giuridiche.`,
       est: {
         title: "Stima dall'imponibile (sperimentale)",
         warn: "È una stima grezza. Applica le aliquote cantonali 2025 al reddito e alla sostanza imponibili, quelli della notifica di tassazione, non lo stipendio. Non tiene conto del freno fiscale, dell'imposta personale né di quella immobiliare comunale. Per una cifra esatta usate il calcolatore del Cantone.",
@@ -349,6 +352,9 @@ const T = {
       shareBtn: "Share this calculation",
       copied: "Link copied to the clipboard.",
       shareNote: "The link contains your amount: anyone who opens it will see it.",
+      srcT: "Sources of this calculation",
+      basisName: { net: "net cost", gross: "gross spending" },
+      srcLine: (year, basis, m, v) => `City of Lugano ${year} accounts (data version ${v}), split by ${basis}. Multiplier ${m.year}: ${m.pf}% for individuals, ${m.pg}% for companies.`,
       est: {
         title: "Estimate from taxable amounts (experimental)",
         warn: "This is a rough estimate. It applies the 2025 cantonal rates to taxable income and taxable wealth, the figures on your assessment notice, not your salary. It ignores the tax brake, the personal tax and the municipal property tax. For an exact figure use the Canton's calculator.",
