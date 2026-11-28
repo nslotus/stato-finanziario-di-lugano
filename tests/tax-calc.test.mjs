@@ -57,3 +57,27 @@ test("share link: whole francs 1..10'000'000, /lordo on gross; anything else giv
   assert.equal(amountFromHash("10000000"), 10000000);
   for (const bad of ["", "abc", "0", "-5", "1e9", "1e3", "4200.5", "04200", "10000001", "1000000000", "1'000", " 42", undefined]) assert.equal(amountFromHash(bad), null, String(bad));
 });
+
+// Step 11: the formats and edge cases a visitor can type or paste (the UI cases are in spec/QA.md)
+test("edge cases: every format and limit reads as expected", () => {
+  const ok = [["0", 0], ["0.00", 0], ["0.05", 0.05], ["99.99", 99.99], ["100", 100], ["1'234.50", 1234.5], ["1’234.50", 1234.5], ["1 234,50", 1234.5],
+    ["1.234,50", 1234.5], ["1,234.50", 1234.5], ["1.234", 1234], ["CHF 4200", 4200], ["4200 CHF", 4200], ["999'999'999", 999999999],
+    ["1'000'000'000", 1e9], ["4200\n", 4200], ["\t4'200\t", 4200], ["4 200", 4200], ["4'200\r\n", 4200]];
+  for (const [raw, want] of ok) assert.deepEqual(parseAmount(raw), { value: want }, JSON.stringify(raw));
+  const bad = [["", "empty"], ["   ", "empty"], ["−5", "negative"], ["-5", "negative"], ["abc", "invalid"], ["1e9", "invalid"], ["NaN", "invalid"],
+    ["Infinity", "invalid"], ["1'000'000'001", "toolarge"], ["4200.555", "invalid"]];
+  for (const [raw, want] of bad) assert.deepEqual(parseAmount(raw), { error: want }, JSON.stringify(raw));
+});
+test("edge cases: cents below CHF 100, francs from 100; rows add up to the rounded amount, never NaN", () => {
+  for (const [v, unit, total] of [[0.05, 0.01, 0.05], [99.99, 0.01, 99.99], [100, 1, 100], [1234.5, 1, 1235], [1234, 1, 1234], [999999999, 1, 999999999], [1e9, 1, 1e9]])
+    for (const level of ["functions", "lines"]) for (const basis of ["net", "gross"]) {
+      const a = allocate(v, TAX, { level, basis }), where = `${v} ${level}/${basis}`;
+      assert.equal(a.unit, unit, where);
+      assert.equal(Math.round(a.rows.reduce((t, r) => t + r.chf, 0) * 100) / 100, total, where);
+      assert.ok(a.rows.every((r) => Number.isFinite(r.chf) && Number.isFinite(r.share) && r.chf >= 0), where);
+    }
+});
+test("edge cases: some lines are under 0.05% (shown as <0.1%), none on the functions level", () => {
+  assert.ok(allocate(4200, TAX, { level: "lines", basis: "net" }).rows.some((r) => r.share < 0.0005));
+  assert.ok(allocate(4200, TAX, { level: "functions", basis: "net" }).rows.every((r) => r.share >= 0.0005));
+});

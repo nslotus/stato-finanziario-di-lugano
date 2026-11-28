@@ -172,7 +172,7 @@ const T = {
         zero: "Con CHF 0 non c'è nulla da ripartire.",
         big: "Importo molto alto: controllate di aver inserito franchi, non centesimi."
       },
-      lede2: (amt, a, b) => `Dei vostri CHF ${amt} di imposta comunale, CHF ${a.v} corrispondono a «${a.n}» e CHF ${b.v} a «${b.n}».`,
+      lede2: (amt, a, b, approx) => `Dei vostri ${approx ? "circa " : ""}CHF ${amt} di imposta comunale, CHF ${a.v} corrispondono a «${a.n}» e CHF ${b.v} a «${b.n}».`,
       live: (amt, k, top) => `Aggiornato: CHF ${amt} ripartiti su ${k} voci. La più grande: ${top.n}, CHF ${top.v}.`,
       levels: { functions: "Per funzione", lines: "Per voce" },
       groups: { level: "Ripartizione", basis: "Metodo di calcolo" },
@@ -318,7 +318,7 @@ const T = {
         zero: "With CHF 0 there is nothing to split.",
         big: "Very large amount: check that you entered francs, not centimes."
       },
-      lede2: (amt, a, b) => `Of your CHF ${amt} of municipal tax, CHF ${a.v} corresponds to “${a.n}” and CHF ${b.v} to “${b.n}”.`,
+      lede2: (amt, a, b, approx) => (approx ? `Of your municipal tax of about CHF ${amt}, CHF ${a.v} corresponds to “${a.n}” and CHF ${b.v} to “${b.n}”.` : `Of your CHF ${amt} of municipal tax, CHF ${a.v} corresponds to “${a.n}” and CHF ${b.v} to “${b.n}”.`),
       live: (amt, k, top) => `Updated: CHF ${amt} split across ${k} lines. Largest: ${top.n}, CHF ${top.v}.`,
       levels: { functions: "By function", lines: "By line" },
       groups: { level: "Breakdown", basis: "Calculation method" },

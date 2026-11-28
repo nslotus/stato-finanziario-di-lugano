@@ -315,6 +315,7 @@
       <colgroup><col class="tx-c-name"><col class="tx-c-share"><col class="tx-c-chf"><col class="tx-c-more"></colgroup>
       <thead><tr><th scope="col">${esc(x.cols.name)}</th><th scope="col">${esc(x.cols.share)}</th><th scope="col">${esc(x.cols.chf)}</th><th scope="col">${esc(x.cols.more)}</th></tr></thead>
       ${rows}</table>`;
+    // from CHF 100 the rows are whole francs and add up to the rounded amount: an amount with cents is then "circa" in the lede
     const [a, b] = res.rows.map((r) => ({ v: n(r.chf, d), n: nameOf(byCode.get(r.code)) }));
     // the part set by the Canton or a consortium: by line, from the rows; by function, from the mandated lines' shares on the same basis
     const mandatedChf = txLevel === "lines" ? res.mandatedChf
@@ -330,7 +331,7 @@
       .map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(" · ");
     const srcBlock = `<div class="tx-src"><p class="small"><b>${esc(x.srcT)}</b> ${esc(x.srcLine(TAX.year, x.basisName[txBasis], TAX.multiplier, TAX.dataVersion))}</p>
       ${docs ? `<p class="small">${docs}</p>` : ""}<p class="small">${esc(x.disclaimer)}</p></div>`;
-    body.innerHTML = `${toggles}${got.big ? `<p class="tx-err" role="alert">${esc(x.errors.big)}</p>` : ""}<p class="ph-sub">${esc(b ? x.lede2(n(got.value, d), a, b) : "")}</p>
+    body.innerHTML = `${toggles}${got.big ? `<p class="tx-err" role="alert">${esc(x.errors.big)}</p>` : ""}<p class="ph-sub">${esc(b ? x.lede2(n(got.value, d), a, b, d === 0 && got.value % 1 !== 0) : "")}</p>
       ${table}${notes.map((t) => `<p class="small">${esc(t)}</p>`).join("")}${srcBlock}${share}`;
     fillHow(got.value);
     const topIt = byCode.get(res.rows[0].code);
