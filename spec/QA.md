@@ -34,7 +34,7 @@ Serve the site with `npm run serve` and open http://127.0.0.1:8080/. Kaspersky's
 - [ ] Print (Ctrl+P) with 4200, in all four views: no tabs, buttons, field or share button; black on white; the table header repeats on each page; no row split across pages; nothing printed over anything else; "Come è calcolato" printed open; the sources block once.
 
 **Accessibility**
-- [ ] Keyboard only: Tab goes field → presets → Cancella → level → basis → each "Vedi la voce" → "Condividi il calcolo" → "Come è calcolato"; no trap; visible amber focus ring; Enter and Escape in the field do nothing.
+- [ ] Keyboard only: Tab goes field → presets → Cancella → level → basis → each "Vedi la voce" → the two City documents in the sources block → "Condividi il calcolo" → «Il tuo franco» → "Come è calcolato"; no trap; visible amber focus ring; Enter and Escape in the field do nothing.
 - [ ] NVDA (Windows) or VoiceOver: label, help and error are read; the result is announced once after a pause; the table is read row by row; the toggle groups are named "Ripartizione" and "Metodo di calcolo".
 - [ ] 200% zoom and 320 px width: no horizontal scroll, nothing clipped, five tabs on one row.
 - [ ] `prefers-reduced-motion`: no animation.
