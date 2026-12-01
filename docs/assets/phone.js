@@ -224,7 +224,10 @@
   // State lives only here, in memory: never in the URL, localStorage or cookies. txBasis waits for TAX to know its default.
   function imposte() {
     const x = T[lang].tax;
+    // on a wide screen, two columns: the input on the left, the result (#tx-body) on the right; #tx-more (notes, sources,
+    // share) and what follows run under both. On a phone the same elements follow each other in this order.
     return `<section class="ph-screen tx">
+      <div class="tx-cols"><div class="tx-left">
       <p class="eyebrow">${esc(x.eyebrow)}</p>
       <h1 class="ph-h">${esc(x.title)}</h1>
       <p class="ph-sub">${esc(x.lede)}</p>
@@ -237,7 +240,8 @@
       <p class="small" id="tx-msg"></p>
       <p id="tx-live" class="sr" aria-live="polite" aria-atomic="true"></p>
       <p class="tx-disc">${esc(x.disclaimer)}</p>
-      <div class="tx-body" id="tx-body"></div>
+      </div><div class="tx-body" id="tx-body"></div></div>
+      <div class="tx-more" id="tx-more"></div>
       <p class="small">${x.toFranco(`<button class="tx-inline" data-go="franco">${esc(P().frTitle)}</button>`)}</p>
       <details class="ph-how" id="tx-how"></details>
     </section>`;
@@ -273,7 +277,7 @@
     if (got.value == null) txQuiet();
     // the split needs data/tax.js, loaded the first time this screen is drawn; if it cannot load, the result slot says so
     whenTax(() => { if (document.getElementById("tx-body") === body) fillImposte(got, wait); },
-      () => { if (document.getElementById("tx-body") === body) { txQuiet(); body.innerHTML = `<p class="tx-err" role="alert">${esc(T[lang].moreFailTax)}</p>`; } });
+      () => { if (document.getElementById("tx-body") === body) { txQuiet(); body.innerHTML = `<p class="tx-err" role="alert">${esc(T[lang].moreFailTax)}</p>`; document.getElementById("tx-more").innerHTML = ""; } });
   }
   // printing: "Come è calcolato" prints open, then goes back to how the reader left it (style.css also shows it in print,
   // with ::details-content; this covers browsers without it)
@@ -292,11 +296,11 @@
     if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url).then(said, show); else show();
   }
   function fillImposte(got, wait = 600) {
-    const TAX = window.TAX, x = T[lang].tax, body = document.getElementById("tx-body");
+    const TAX = window.TAX, x = T[lang].tax, body = document.getElementById("tx-body"), more = document.getElementById("tx-more");
     txBasis ??= TAX.allocation.default;
     const seg = (key, id, opts, cur, label) => `<div class="seg ph-seg" role="group" aria-labelledby="${id}"><span id="${id}" class="sr">${esc(label)}</span>${Object.keys(opts).map((k) => `<button data-${key}="${k}" aria-pressed="${k === cur}">${esc(opts[k])}</button>`).join("")}</div>`;
     const toggles = `<div class="tx-toggles">${seg("txlevel", "tx-level-l", x.levels, txLevel, x.groups.level)}${seg("txbasis", "tx-basis-l", x.bases, txBasis, x.groups.basis)}<p class="small">${esc(x.basisHelp[txBasis])}</p></div>`;
-    if (got.value == null) { txQuiet(); body.innerHTML = toggles; fillHow(null); return; }
+    if (got.value == null) { txQuiet(); body.innerHTML = toggles; more.innerHTML = ""; fillHow(null); return; }
     const res = TaxCalc.allocate(got.value, TAX, { basis: txBasis, level: txLevel }), d = res.unit < 1 ? 2 : 0;
     const items = txLevel === "lines" ? TAX.lines : TAX.functions, byCode = new Map(items.map((it) => [it.code, it]));
     const nameOf = (it) => (txLevel === "lines" ? `${it.code} ${L(it.label)}` : L(it.name));
@@ -335,7 +339,8 @@
     const srcBlock = `<div class="tx-src"><p class="small"><b>${esc(x.srcT)}</b> ${esc(x.srcLine(TAX.year, x.basisName[txBasis], TAX.multiplier, TAX.dataVersion))}</p>
       ${docs ? `<p class="small">${docs}</p>` : ""}<p class="small">${esc(x.disclaimer)}</p></div>`;
     body.innerHTML = `${toggles}${got.big ? `<p class="tx-err" role="alert">${esc(x.errors.big)}</p>` : ""}<p class="ph-sub">${esc(b ? x.lede2(n(got.value, d), a, b, d === 0 && got.value % 1 !== 0) : "")}</p>
-      ${table}${notes.map((t) => `<p class="small">${esc(t)}</p>`).join("")}${srcBlock}${share}`;
+      ${table}`;
+    more.innerHTML = `${notes.map((t) => `<p class="small">${esc(t)}</p>`).join("")}${srcBlock}${share}`;
     fillHow(got.value);
     const topIt = byCode.get(res.rows[0].code);
     txSay(x.live(n(got.value, d), res.rows.length, { n: nameOf(topIt), v: n(res.rows[0].chf, d) }), wait);
