@@ -410,7 +410,7 @@ V.slices.forEach((f, i) => {
   lines.forEach((l, j) => {
     const p = l.p25 ? ((l.c25 - l.p25) / l.p25) * 100 : null;
     stars.push({ kind: "line", f, code: l.code, label: { it: l.label, en: EN[l.label] ?? l.label }, p, c: l.c25, b: l.p25, rb: l.rp25, rc: l.rc25, rnote: l.rnote ?? null, az: a0 + SLICE * (0.1 + (0.8 * (j + 0.5)) / lines.length),
-      alt: p == null ? 89 : altOf(p), only: p == null ? "actual" : l.c25 === 0 ? "budget" : null, text: l.text ?? [], unitKind: l.kind ?? null, why: l.why ?? null, whyNet: l.whyNet ?? null, cant: l.cant ?? null });
+      alt: p == null ? 89 : altOf(p), only: p == null ? "actual" : l.c25 === 0 ? "budget" : null, text: l.text ?? [], textPages: l.textPages ?? [], unitKind: l.kind ?? null, why: l.why ?? null, whyNet: l.whyNet ?? null, cant: l.cant ?? null });
   });
 });
 }
@@ -654,6 +654,9 @@ const peek = document.getElementById("peek"), focusEl = document.getElementById(
 let focus = null, lastPos = new Map();
 const devText = (s) => (s.p == null ? T[lang].notBudget : s.only === "budget" ? T[lang].notSpent : `${sgn(s.p, 1)}%`);
 const side = (p) => (p == null || p >= 0 ? "up" : "down");
+// the City's departments text: the page of the 2025 accounts message it is on, and a cut at a word for the short cards
+const pageOf = (p) => (p ? ` <span class="small">(p. ${p})</span>` : "");
+const cutWords = (x, m) => { if (x.length <= m) return x; const y = x.slice(0, m - 1), sp = y.lastIndexOf(" "); return (sp > m * 0.6 ? y.slice(0, sp) : y).replace(/[\s,;:.…–-]+$/, "") + "…"; };
 const bars = (b, c) => { const m = Math.max(b, c, 1e-9); return `<div class="bars" aria-hidden="true"><span class="bb" style="width:${(b / m) * 100}%"></span><span class="ba" style="width:${(c / m) * 100}%"></span></div>`; };
 // the net gap: the cost gap less the revenue gap (null where the revenue is not known)
 const netOf = (b, c, rb, rc) => (rb == null || rc == null ? null : (c - rc) - (b - rb));
@@ -711,13 +714,13 @@ function select(s, center) {
   if (!s) { peek.hidden = true; return; }
   const t = T[lang], g = s.kind === "line" ? groupOf(s.code) : null;
   peek.style.setProperty("--hue", s.f.hue);
-  const said = s.kind === "line" ? (s.text?.length ? [t.say, s.text[0]] : g?.text?.length ? [t.sayDiv, g.text[0]] : null) : null;
+  const said = s.kind === "line" ? (s.text?.length ? [t.say, s.text[0], s.textPages?.[0]] : g?.text?.length ? [t.sayDiv, g.text[0], g.textPages?.[0]] : null) : null;
   peek.innerHTML = `<button class="p-x" aria-label="${t.close}">×</button><button class="p-back" aria-label="${t.peekBack}" title="${t.peekBack}"${peekPinned ? "" : " hidden"}>↺</button><div class="eyebrow">${Wd().slice} ${s.f.code} · ${esc(L(s.f.name))}${g && g.code !== s.code ? ` · ${g.code} ${esc(tr(g.label))}` : ""}</div>
     <h2>${s.kind === "line" ? `<i>${s.code}</i> ` : ""}${esc(titleOf(s))}${cantTag(s)}</h2>
     <div class="dev ${side(s.p)}">${devText(s)}<small>${s.p == null || s.only ? "" : onBudget(s) ? (mode === "chf" ? t.onLineChf : t.onLine) : s.p >= 0 ? t.over : t.under}</small></div>
     ${bars(s.b, s.c)}${nums(s.b, s.c, s.rb, s.rc, s.rnote, true)}${cantHtml(s)}
     ${netSummary(s, s.b, s.c, s.rb, s.rc)}
-    ${s.whyNet ? whyHtml(s, 230, true, s.whyNet, t.whyNet) : ""}${s.why ? whyHtml(s, 230) : said ? `<p class="say"><b>${said[0]}:</b> «${esc(said[1].length > 230 ? said[1].slice(0, 228) + "…" : said[1])}»</p>` : ""}
+    ${s.whyNet ? whyHtml(s, 230, true, s.whyNet, t.whyNet) : ""}${s.why ? whyHtml(s, 230) : said ? `<p class="say"><b>${said[0]}:</b> «${esc(cutWords(said[1], 230))}»${pageOf(said[2])}</p>` : ""}
     <div class="open">${s.kind === "fn" ? Wd().open(V.groups.filter((x) => x.code[0] === s.f.code).length) : t.openLine} <span aria-hidden="true">→</span></div>`;
   peek.hidden = false; placePeek();
 }
@@ -796,7 +799,7 @@ function groupCard(g, current) {
     ${bars(g.p25, g.c25)}${nums(g.p25, g.c25, g.rp25, g.rc25)}${netSummary({ kind: "group", code: g.code }, g.p25, g.c25, g.rp25, g.rc25)}
     <div class="btns"><button class="more" data-group="${g.code}" aria-expanded="${open}">${Wd().units(kids.length)} <span aria-hidden="true">${open ? "▴" : "▾"}</span></button>
     ${g.text?.length ? `<button class="more" data-say="${g.code}" aria-expanded="${!!sayOpen}">${t.say} <span aria-hidden="true">${sayOpen ? "▴" : "▾"}</span></button>` : ""}</div>
-    ${sayOpen ? `<div class="sayall">${g.text.map((x) => `<p>${esc(x)}</p>`).join("")}</div>` : ""}
+    ${sayOpen ? `<div class="sayall">${g.text.map((x, i) => `<p>${esc(x)}${pageOf(g.textPages?.[i])}</p>`).join("")}</div>` : ""}
     ${open ? `<ul class="lines">${kids.map((l) => `<li><button data-line="${l.code}" class="${current === l.code ? "cur" : ""}"><code>${l.code}</code><span>${esc(L(l.label))}</span>
       <s class="${side(l.p)}" style="--w:${Math.min(1, Math.abs(l.p ?? 100) / 25) * 50}%"></s><em>${devText(l)}</em></button></li>`).join("")}</ul>` : ""}
   </article>`;
@@ -1038,8 +1041,8 @@ function sayCard(s) {
   const t = T[lang], g = groupOf(s.code), own = s.text ?? [], div = g && g.code !== s.code ? g.text ?? [] : [];
   if (view !== "org") return "";
   return `<article class="card ctx say-card" data-key="say"><header><h3>${t.sayMore}</h3></header>
-    ${own.length ? `<div class="sayall">${own.map((x) => `<p>${esc(x)}</p>`).join("")}</div>` : `<p class="small">${t.sayNone}</p>`}
-    ${div.length ? `<p class="small"><b>${t.sayDiv} ${g.code}:</b></p><div class="sayall">${div.map((x) => `<p>${esc(x)}</p>`).join("")}</div>` : ""}</article>`;
+    ${own.length ? `<div class="sayall">${own.map((x, i) => `<p>${esc(x)}${pageOf(s.textPages?.[i])}</p>`).join("")}</div>` : `<p class="small">${t.sayNone}</p>`}
+    ${div.length ? `<p class="small"><b>${t.sayDiv} ${g.code}:</b></p><div class="sayall">${div.map((x, i) => `<p>${esc(x)}${pageOf(g.textPages?.[i])}</p>`).join("")}</div>` : ""}</article>`;
 }
 
 function pagesOf(s) {
@@ -1372,7 +1375,7 @@ function joinMore(M) {
   const by = (list, v) => { for (const o of list) if (v[o.code]) Object.assign(o, v[o.code]); };
   by(D.fns, M.fns); by(D.org.slices, M.slices); by(D.org.groups, M.orgGroups); by(D.org.lines, M.orgLines);
   X.srcIt = M.srcIt;
-  for (const s of stars) if (s.kind === "line") s.text = V.lines.find((l) => l.code === s.code)?.text ?? [];   // stars kept the empty lists
+  for (const s of stars) if (s.kind === "line") { const l = V.lines.find((x) => x.code === s.code); s.text = l?.text ?? []; s.textPages = l?.textPages ?? []; }   // stars kept the empty lists
   moreReady = true;
   for (const fn of morePending.splice(0)) fn();
   if (sel && !focus && !peek.hidden) select(sel);

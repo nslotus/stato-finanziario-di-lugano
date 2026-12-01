@@ -25,6 +25,9 @@
      "text": [
       "Nessun aspetto rilevante da segnalare. Spese e ricavi rimangono in linea con gli esercizi precedenti. Le minori spese rispetto a quanto preventivato confermano l’azione di contenimento della spesa."
      ],
+     "textPages": [
+      87
+     ],
      "centres": []
     },
     {
@@ -51,6 +54,22 @@
       "• pubblicazione della seconda edizione del rapporto di sostenibilità della Città di Lugano allestito sugli standard di rendicontazione non finanziaria Global Reporting Initiative;",
       "• in collaborazione con la divisione Affari giuridici, si è promossa l’attività di formazione continua al personale dell’Amministrazione cittadina in materia LCPubb. Si segnala che ad agosto 2025 la Conferenza svizzera dei controlli delle finanze (CCOFI), raggruppante il Controllo federale delle finanze, i Controlli cantonali delle finanze e i Controlli delle finanze delle principali Città svizzere, ha proposto e approvato l'adesione del Controllo finanze Città di Lugano. Ciò permetterà di approfittare delle conoscenze di entità simili tramite la condivisione delle migliori pratiche all’interno del settore della revisione di enti pubblici.",
       "Il principale minor costo (CHF -10'662.22) rispetto a quanto esposto nel preventivo 2025, è quello riguardante gli onorari per consulenze, riferiti nel nostro caso a progetti informatici interni svolti solo in parte."
+     ],
+     "textPages": [
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      88,
+      89
      ],
      "centres": []
     },
@@ -185,6 +204,128 @@
       "In collaborazione con il settore Risorse umane, ha curato la gestione e lo sviluppo della piattaforma intranet, rafforzando la comunicazione interna e garantendo ai collaboratori un accesso tempestivo e strutturato alle informazioni. L’Ufficio ha inoltre coordinato l’organizzazione e la comunicazione di numerosi incontri istituzionali con autorità svizzere ed estere, nonché eventi ufficiali di rilievo, tra cui: la cerimonia di Capodanno, il ricevimento dei diciottenni, i festeggiamenti per l’elezione alla Presidenza del Gran Consiglio ticinese, la visita della Commissione di politica estera del Consiglio degli Stati, inaugurazioni di infrastrutture e spazi pubblici (es: spazi SPIN) e visite di delegazioni internazionali. In ambito informativo, ha curato la comunicazione relativa al referendum sulle zone a traffico limitato, garantendo una diffusione chiara e accessibile della documentazione. Infine, l’Ufficio è responsabile del coordinamento finanziario e della gestione degli spazi della rete di affissione SGA, assicurando una distribuzione efficace del budget annuale destinato alle campagne di informazione e sensibilizzazione della Città.",
       "La divisione 13 “Comunicazione e relazioni istituzionali* è stata trasferita alla divisione 12 “Amministrazione generale” – area “Comunicazione e innovazione digitale” e, conseguentemente, è stata assegnata una nuova numerazione (vedi CDR 1231 e 1232). Le tabelle presentate di seguito presentano i dati del consuntivo 2024 al solo fine della riconciliazione dei dati."
      ],
+     "textPages": [
+      90,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      92,
+      92,
+      93,
+      94,
+      94,
+      95,
+      95,
+      95,
+      96,
+      96,
+      97,
+      97,
+      97,
+      97,
+      97,
+      97,
+      97,
+      97,
+      97,
+      97,
+      97,
+      97,
+      97,
+      97,
+      97,
+      97,
+      97,
+      98,
+      98,
+      98,
+      98,
+      98,
+      98,
+      98,
+      98,
+      98,
+      99,
+      99,
+      99,
+      100,
+      100,
+      101,
+      101,
+      101,
+      101,
+      101,
+      101,
+      102,
+      102,
+      103,
+      103,
+      103,
+      103,
+      103,
+      103,
+      103,
+      104,
+      104,
+      104,
+      105,
+      105,
+      105,
+      105,
+      105,
+      105,
+      105,
+      105,
+      105,
+      106,
+      106,
+      106,
+      106,
+      106,
+      107,
+      107,
+      107,
+      108,
+      109,
+      110,
+      111,
+      111,
+      112,
+      112,
+      113,
+      113,
+      113,
+      113,
+      113,
+      113,
+      113,
+      113,
+      114,
+      114,
+      114,
+      114,
+      115,
+      115,
+      116,
+      116,
+      116,
+      116,
+      116,
+      116,
+      116,
+      116,
+      117,
+      117,
+      117,
+      117,
+      118,
+      118
+     ],
      "centres": [
       {
        "code": "1200",
@@ -195,7 +336,8 @@
        "p25": 3.24135,
        "rc25": 0.02232475,
        "rp25": 0.0435,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "1201",
@@ -206,7 +348,8 @@
        "p25": 0.26529,
        "rc25": 0.0166748,
        "rp25": 0.0162,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "1202",
@@ -217,7 +360,8 @@
        "p25": 0,
        "rc25": 0,
        "rp25": 0,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "1210",
@@ -228,7 +372,8 @@
        "p25": 1.02428,
        "rc25": 0.50940025,
        "rp25": 0.3185,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "1213",
@@ -239,7 +384,8 @@
        "p25": 0.6902,
        "rc25": 0.010405329999999999,
        "rp25": 0.012,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "1220",
@@ -250,7 +396,8 @@
        "p25": 0,
        "rc25": 0,
        "rp25": 0,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "1214",
@@ -261,7 +408,8 @@
        "p25": 2.52864,
        "rc25": 2.38606582,
        "rp25": 2.0416,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "1230",
@@ -272,7 +420,8 @@
        "p25": 0.95687,
        "rc25": 0.06305945,
        "rp25": 0,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "1231",
@@ -283,7 +432,8 @@
        "p25": 2.68953,
        "rc25": 1.90473239,
        "rp25": 1.605,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "1232",
@@ -294,7 +444,8 @@
        "p25": 1.06821,
        "rc25": 0.0204,
        "rp25": 0.02,
-       "text": []
+       "text": [],
+       "textPages": []
       }
      ]
     },
@@ -308,6 +459,7 @@
      "rc25": 0,
      "rp25": 0,
      "text": [],
+     "textPages": [],
      "centres": [
       {
        "code": "1300",
@@ -318,7 +470,8 @@
        "p25": 0,
        "rc25": 0,
        "rp25": 0,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "1301",
@@ -329,7 +482,8 @@
        "p25": 0,
        "rc25": 0,
        "rp25": 0,
-       "text": []
+       "text": [],
+       "textPages": []
       }
      ]
     },
@@ -348,6 +502,12 @@
       "4130 Servizio sicurezza e salute (CENTRO DI RESPONSABILITA)",
       "L’andamento generale dei costi del consuntivo 2025 rispetto al preventivo 2025 per il gruppo 30 presentauna maggior spesa motivata da variazioni nell’ambito dei costi per il personale, per i quali si rimanda al commento delle Risorse umane, e per il gruppo 31 presenta una minor spesa riconducibile principalmente a interventi di risanamento finanziario. L’andamento generale dei costi del consuntivo 2025 rispetto al consuntivo 2024 per il gruppo 30 presenta una maggior spesa motivata da variazioni nell’ambito dei costi per il personale, per i quali si rimanda al commento delle Risorse umane."
      ],
+     "textPages": [
+      120,
+      121,
+      122,
+      122
+     ],
      "centres": [
       {
        "code": "1400",
@@ -358,7 +518,8 @@
        "p25": 4.33933,
        "rc25": 0.1651955,
        "rp25": 0.1506,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "1401",
@@ -369,7 +530,8 @@
        "p25": 0.70569,
        "rc25": 0.0222,
        "rp25": 0.02,
-       "text": []
+       "text": [],
+       "textPages": []
       }
      ]
     },
@@ -386,6 +548,10 @@
       "Nel corso del 2025, l’Ufficio Sviluppo economico ha pianificato, organizzato, coordinato e sostenuto diverse attività di promozione economica finalizzate alla crescita della Città. Sfruttando in particolare la visibilità generata da Lugano Plan B, gli sforzi si sono concentrati sull’attrazione di imprese nei settori dell’innovazione digitale e della tecnologia finanziaria, contribuendo così a rafforzare il posizionamento di Lugano quale polo dell’innovazione tra il Nord e il Sud delle Alpi. Particolare attenzione è stata inoltre dedicata alla promozione di Lugano presso soggetti in grado di generare un elevato indotto economico, attraverso la partecipazione a eventi mirati, con l’obiettivo di accrescere la visibilità della Città quale destinazione ideale e di ampliare la rete di contatti con consulenti attivi in diversi Paesi. Nel 2025 il circuito di fidelizzazione MyLugano e l’utilizzo del token di pagamento “LVGA” hanno registrato un’ulteriore crescita, ampliando progressivamente lo spettro delle attività coinvolte. Questo sviluppo ha generato benefici per le PMI locali e ha rappresentato, più in generale, un efficace volano per evidenziare l’apertura di Lugano verso le nuove tecnologie. A seguito della riorganizzazione intervenuta nel corso dell’anno, i rapporti tra la Città e i Patriziati – così come, ad esempio, l’organizzazione di eventi che coinvolgono gli enti patriziali – sono ora di competenza dell’Ufficio Quartieri. Nella seconda parte dell’anno, l’Ufficio Sviluppo economico ha partecipato, insieme al Servizio verde pubblico e alla Divisione Pianificazione, ambiente e energia, mobilità ai lavori preliminari finalizzati all’avvio della fase di preparazione del dossier di candidatura del parco naturale regionale del Camoghé.",
       "Rispetto al P25 si registra una diminuzione delle spese per il personale pari a circa CHF 100'000.--. Tale riduzione è riconducibile, da un lato, al posticipo della copertura di una posizione vacante, avvenuta soltanto nella seconda metà dell’anno e, dall’altro, alla ricollocazione di un collaboratore amministrativo (0.5 FTE), ora assegnato all’Ufficio Quartieri e incaricato delle relazioni con i Patriziati. Anche il gruppo 31 chiude il 2025 con una minor spesa rispetto al preventivo, in linea con l’anno precedente, dovuta principalmente a minori spese sostenute nell’ambito dei nuovi progetti e a minori spese per consulenti esterni, periti, esperti."
      ],
+     "textPages": [
+      123,
+      123
+     ],
      "centres": []
     },
     {
@@ -398,10 +564,12 @@
      "rc25": null,
      "rp25": null,
      "text": [
-      "21900 Contributi di legge 355’195.65 356’630.00 -1’434.35 -0.40% 352’823.45 2’372.20 0.67% 31306000 Gestione e amministrazione giudicature di pace 40’570.65 42’000.00 -1’429.35 -3.40% 40’429.45 141.20 0.35% 36360000 Finanziamento ai partiti 314’625.00 314’630.00 -5.00 312’394.00 2’231.00 0.71%",
       "Nessuna osservazione particolare da segnalare.",
-      "21910 Altri contributi 486’400.20 557’420.00 -71’019.80 -12.74% 528’836.39 -42’436.19 -8.02% 31200010 Consumo energia elettrica immobili BA 734.60 300.00 434.60 144.87% 359.90 374.70 104.11% 31309900 Tasse sociali 19’370.00 22’320.00 -2’950.00 -13.22% 18’400.00 970.00 5.27% 31600000 Affitto immobili BA 250’000.02 250’000.00 0.02 208’333.35 41’666.67 20.00% 36321400 Contributo per attività Commissioni di quartiere 62’899.38 63’000.00 -100.62 -0.16% 56’461.59 6’437.79 11.40% 36363010 Contributo Corpo Volontari Luganesi 10’000.00 10’000.00 10’000.00 36363200 Attività e associazioni di tempo libero 47’750.00 50’000.00 -2’250.00 -4.50% 47’550.00 200.00 0.42% 36368001 Enti di promozione economica 32’244.95 45’000.00 -12’755.05 -28.34% 32’647.50 -402.55 -1.23% 36374000 Altri contributi o sovvenzioni a privati 6’601.25 60’000.00 -53’398.75 -89.00% 97’084.05 -90’482.80 -93.20% 36374001 Pass cultura per 18.enni di Lugano 56’800.00 56’800.00 58’000.00 -1’200.00 -2.07%",
       "363 74000 Altri contributi o sovvenzioni a privati Minori del previsto le richieste di sostegno formulate da terzi sia rispetto al P2025 (CHF -53'398.75) sia rispetto al C2024 (CHF -90'482.80)."
+     ],
+     "textPages": [
+      124,
+      124
      ],
      "centres": [
       {
@@ -413,7 +581,8 @@
        "p25": 0.35663,
        "rc25": 0,
        "rp25": 0,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "1910",
@@ -424,7 +593,8 @@
        "p25": 0.55742,
        "rc25": 0,
        "rp25": 0,
-       "text": []
+       "text": [],
+       "textPages": []
       }
      ]
     }
@@ -491,6 +661,45 @@
       "- Tasse di sosta CHF +97'532.20 CHF +83'462.00",
       "- Sussidio UFAC per costi Skyguide CHF +1'138'074.08 CHF +1'537'596.18"
      ],
+     "textPages": [
+      125,
+      126,
+      126,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      127,
+      128,
+      128,
+      128,
+      129,
+      129,
+      129,
+      129,
+      129,
+      130,
+      130,
+      130,
+      130,
+      130,
+      130,
+      131,
+      131,
+      131,
+      131,
+      131,
+      131,
+      131,
+      131,
+      131,
+      131,
+      131,
+      131
+     ],
      "centres": [
       {
        "code": "2000",
@@ -501,7 +710,8 @@
        "p25": 3.37946,
        "rc25": 0.25483036,
        "rp25": 0.2315,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "2001",
@@ -512,7 +722,8 @@
        "p25": 1.87152,
        "rc25": 0.38242151,
        "rp25": 0.367,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "2010",
@@ -523,7 +734,8 @@
        "p25": 4.9,
        "rc25": 128.11900046,
        "rp25": 99.68,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "2011",
@@ -534,7 +746,8 @@
        "p25": 0,
        "rc25": 0,
        "rp25": 0,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "2020",
@@ -545,7 +758,8 @@
        "p25": 11.97588,
        "rc25": 17.91567589,
        "rp25": 16.57897,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "2021",
@@ -556,7 +770,8 @@
        "p25": 23.1251,
        "rc25": 0.779869,
        "rp25": 0.8514,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "2022",
@@ -567,7 +782,8 @@
        "p25": 2.31919,
        "rc25": 8.922465970000001,
        "rp25": 8.88279,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "2023",
@@ -578,7 +794,8 @@
        "p25": 5.90745,
        "rc25": 12.641569789999998,
        "rp25": 1.6294,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "2024",
@@ -589,7 +806,8 @@
        "p25": 0.82981,
        "rc25": 0.12273555,
        "rp25": 0.126,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "2030",
@@ -600,7 +818,8 @@
        "p25": 13.53441,
        "rc25": 14.915073900000001,
        "rp25": 13.3503,
-       "text": []
+       "text": [],
+       "textPages": []
       }
      ]
     },
@@ -616,6 +835,10 @@
      "text": [
       "L’attività della Divisione affari giuridici si conferma costante e regolare, mantenendo un ruolo centraledi supporto trasversale all’interno dell’amministrazione. In particolare, essa continua a garantire una consulenza legale di carattere generalista, rivolta a tutti i servizi dell’amministrazione cittadina, al Municipio, al Consiglio comunale e agli enti autonomi di diritto comunale, intervenendo nei settori più strettamente connessi all’operato dell’ente pubblico. Parallelamente a questa funzione tradizionale, la Divisione è sempre più impegnata nell’ampliamento delle proprie competenze specialistiche, reso necessario dall’evoluzione e dalla crescente complessità del contesto normativo. In tale ambito, assume un rilievo particolare il rafforzamento delle conoscenze nel campo del diritto della protezione dei dati, così come, più in generale, l’adeguamento continuo al quadro giuridico, caratterizzato da un numero crescente di disposizioni e da esigenze interpretative sempre più articolate. Rimangono inoltre centrali le attività legate alla gestione del contenzioso derivante dall’operatività delle altre divisioni e alla revisione della legislazione comunale, contribuendo così a garantire coerenza e aggiornamento dell’ordinamento giuridico locale. Anche nel 2025 sono continuate le attività formative destinate ai collaboratori della Città di Lugano, con l’obiettivo di consolidare le principali competenze giuridiche richieste al personale amministrativo. Tali iniziative hanno continuato a focalizzarsi, in particolare, sui fondamenti in materia di commesse pubbliche, sulla legge sull’informazione e la trasparenza dello Stato, includendo inoltre moduli specifici recentemente introdotti, come quelli dedicati alla videosorveglianza pubblica.",
       "I c onti della Divisione affari giuridici si mantengono nel tempo sostanzialmente costanti, riflettendo una gestione attenta e coerente con le misure di risparmio adottate dall’amministrazione. L’andamento finanziario evidenzia infatti una buona stabilità complessiva, senza scostamenti significativi, a conferma di un’attività svolta in modo regolare e pianificato. In particolare, le spese per il personale risultano stabili, rappresentando la componente principale del budget della Divisione. Le minori spese per beni e servizi e per altre spese d’esercizio (–20% rispetto al preventivo) sono riconducibili in particolare ai risparmi conseguiti in diversi ambiti, tra cui il materiale d’ufficio, l’acquisto di letteratura specialistica, gli onorari per consulenti esterni e i rimborsi delle spese di viaggio. Tali riduzioni sono il risultato di una gestione volta a dare concreta attuazione alle misure di contenimento dei costi, limitando le uscite allo stretto indispensabile."
+     ],
+     "textPages": [
+      132,
+      132
      ],
      "centres": []
     },
@@ -665,6 +888,43 @@
       "• “31610010 Fibra ottica, WiFi e altri collegamenti”: la diminuzione della spesa rispetto al P2025 (CHF -13'470.23, -2.43%) è dovuta all’ottimizzazione dell’uso delle fibre ottiche;",
       "• Gruppo 42 “Tasse e retribuzioni”: il maggiore ricavo rispetto al P2025 (CHF +180'051.61, +21.93%) e rispetto al C2024 (CHF +127'320.94, +14.57%) è dovuto principalmente all’aumento del volume dei servizi erogati a favore di enti terzi."
      ],
+     "textPages": [
+      133,
+      133,
+      133,
+      133,
+      133,
+      133,
+      133,
+      133,
+      133,
+      133,
+      133,
+      133,
+      133,
+      133,
+      134,
+      134,
+      134,
+      134,
+      134,
+      134,
+      134,
+      134,
+      134,
+      135,
+      135,
+      135,
+      135,
+      135,
+      135,
+      135,
+      135,
+      135,
+      135,
+      135,
+      135
+     ],
      "centres": []
     },
     {
@@ -679,14 +939,20 @@
      "text": [
       "Nei centri di costo per i contributi del Dicastero Consulenza e Gestione figurano le importanti spese ditrasferimento (contributi al Cantone e a Consorzi) che non trovano una collocazione specifica nei centri di responsabilità “Contributi di legge” o “Altri contributi” di altre divisioni, per i quali è attribuita la competenza alla Divisione Finanze.",
       "Il dettaglio di questi contributi si presenta come segue:",
-      "22900 Contributi di legge 40’023’376.28 37’950’140.00 2’073’236.28 5.46% 39’088’424.01 934’952.27 2.39% 36121300 Consorzio Protezione Civile Lugano Città 1’962’062.43 2’180’000.00 -217’937.57 -10.00% 2’105’355.00 -143’292.57 -6.81% 36121500 Consorzio Piazza di tiro Grancia 5’394.50 -5’394.50 -100.00% 36227000 Contributo al fondo di livellam. potenz. fiscale 31’584’086.00 29’200’000.00 2’384’086.00 8.16% 30’570’272.00 1’013’814.00 3.32% 36228000 Contributo al fondo di perequazione 405’877.00 400’000.00 5’877.00 1.47% 410’360.00 -4’483.00 -1.09% 36319000 Cantone: Partecipazione risanamento finanziario 5’640’136.00 5’640’140.00 -4.00 0.00% 5’626’506.00 13’630.00 0.24% 36319001 Cantone: spese progetto Ticino 2020 30’000.00 -30’000.00 -100.00% 13’876.00 -13’876.00 -100.00% 36361000 Rimborso spese di manutenzione piazze di tiro 208’982.35 280’000.00 -71’017.65 -25.36% 138’036.51 70’945.84 51.40% 36368000 Ente regionale per lo sviluppo del Luganese - ERSL 222’232.50 220’000.00 2’232.50 1.01% 218’624.00 3’608.50 1.65%",
-      "42609994 Cantone: spese progetto Ticino 2020 331.90 331.90 563.80 -231.90 -41.13% 46216000 Contributo di localizzazione geografica 388’000.00 388’000.00 388’000.00",
       "36227000 Cantone: livellamento potenzialità fiscale Il contributo al fondo di livellamento ammonta a CHF 31.5 mio. L’importante aumento sia rispetto al P2025 che al C2024, non riguarda solo il contributo ricalcolato dalla SEL in base ai nuovi dati (C2025 CHF +884'086.--); concretamente in sede di consuntivo 2025 (come già avvenuto nel 2024), non si è ritenuto necessario effettuare nessun prelievo dal fondo di stabilizzazione, come invece era stato previsto in sede di Preventivo 2025 per un importo di",
       "36361000 Rimborso spese di manutenzione piazze di tiro L’importante minor costo registrato rispetto sia al P2025 di circa CHF 71'000.--, riguarda il dimezzamento del contributo della Città al fondo di rinnovamento per lo stand della Civici Carabinieri di Lugano di originali CHF 120'000.--, nell’ambito del piano di risanamento adottato. Mentre il maggior costo rispetto al 2024 di CHF 70'945.84 (come già indicato nel messaggio al consuntivo 2024) è relativo allo scioglimento di quanto era stato accantonato per i conguagli 2022 e 2023, che si sono di fatto dimostrati inferiori a quanto stimato.",
       "36319001 Cantone: spese progetto Ticino 2020 Tenuto conto delle ridotte attività legate alla riforma Ticino 2020, il Dipartimento delle istituzioni ha deciso di non applicare gli accordi vigenti e, nello specifico, di non sollecitare la partecipazione dei Comuni alla copertura dei costi della riforma di loro competenza per l'anno",
       "Il cui dettaglio è presentato nella tabella che segue:",
-      "22910 Altri contributi 970’196.22 997’720.00 -27’523.78 -2.76% 990’364.77 -20’168.55 -2.04% 30100010 Stipendi al personale: non di ruolo 38’504.70 37’710.00 794.70 2.11% 38’252.50 252.20 0.66% 30500010 Contributi AVS, AI, IPG e AD: non di ruolo 1’185.25 1’150.00 35.25 3.07% 1’171.05 14.20 1.21% 30540010 Contributi alla cassa assegni figli: non di ruolo 433.45 790.00 -356.55 -45.13% 449.25 -15.80 -3.52% 31309900 Tasse sociali 87’987.00 89’960.00 -1’973.00 -2.19% 87’468.40 518.60 0.59% 36321300 Culto e religioni 381’384.60 385’110.00 -3’725.40 -0.97% 378’970.15 2’414.45 0.64% 36350000 Contrib. a impr. priv. di trasp. e imp.di risalita 405’000.00 405’000.00 405’000.00 36363200 Attività e associazioni di tempo libero 15’776.45 25’000.00 -9’223.55 -36.89% 20’712.70 -4’936.25 -23.83% 36368001 Enti di promozione economica 6’712.32 28’000.00 -21’287.68 -76.03% 28’756.62 -22’044.30 -76.66% 36374000 Altri contributi o sovvenzioni a privati 33’212.45 25’000.00 8’212.45 32.85% 29’584.10 3’628.35 12.26%",
       "36368001 Enti di promozione economica Minori sia rispetto al P2025 che al C2024 i contributi riconosciuti al MATI."
+     ],
+     "textPages": [
+      136,
+      136,
+      136,
+      136,
+      137,
+      137,
+      137
      ],
      "centres": [
       {
@@ -698,7 +964,8 @@
        "p25": 37.95014,
        "rc25": 0.3883319,
        "rp25": 0.388,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "2910",
@@ -709,7 +976,8 @@
        "p25": 0.99772,
        "rc25": 0,
        "rp25": 0,
-       "text": []
+       "text": [],
+       "textPages": []
       }
      ]
     }
@@ -758,6 +1026,27 @@
       "Pregassona - Parco Viarno e nuovi edifici Investimento concesso CHF 23'165'000.- (costruzione) e CHF 2'700'000.-- (acquisizione fondo) relativi al MM 11192. Progetto nel complesso sospeso. Nel maggio 2025, a seguito dell’accordo trovato con il proprietario privato, è stato acquistato il fondo 1382 RFD Lugano – Pregassona. La sezione è ancora stata impegnata con l’accompagnamento di opere finanziate da terzi, quali ad esempio la Casa Anziani di Canobbio e la Casa Anziani di Loreto, due opere in gran parte entrate in fase di liquidazione e gestione dei difetti.",
       "Opere di realizzazione in sospeso: Viganello – Centro scolastico/amministrativo Nel marzo 2023 il Consiglio comunale ha concesso il credito per la fase di costruzione dell’opera ed a fine luglio dello stesso anno è stata ottenuta la licenza edilizia. L’esecuzione dell’opera è stata sospesa fino a nuovo avviso dal Municipio al fine di valutare attentamente l’evoluzione dei bisogni scolastici. Investimento concesso CHF 27'850'000.-- (MM 10804)."
      ],
+     "textPages": [
+      139,
+      139,
+      140,
+      140,
+      140,
+      141,
+      141,
+      141,
+      141,
+      141,
+      141,
+      141,
+      141,
+      142,
+      142,
+      142,
+      143,
+      144,
+      144
+     ],
      "centres": [
       {
        "code": "3000",
@@ -768,7 +1057,8 @@
        "p25": 1.332371,
        "rc25": 0.030069,
        "rp25": 0.026,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "3001",
@@ -779,7 +1069,8 @@
        "p25": 1.2607,
        "rc25": 0.1013,
        "rp25": 0.102,
-       "text": []
+       "text": [],
+       "textPages": []
       }
      ]
     },
@@ -817,6 +1108,31 @@
       "Il Servizio cimiteri si occupa della cura e della manutenzione dei 23 cimiteri ubicati sul territorio di Lugano: Lugano, Barbengo, Bogno, Brè, Breganzona, Cadro, Carabbia, Carona, Castagnola, Certara, Cimadera, Colla, Curtina, Davesco, Dino, Gandria, Insone, Piandera, Pregassona, Scareglia, Signôra, Sonvico, Villa Luganese e la cappella Caccia (lascito) sita nel cimitero di Morcote. Oltre alla gestione e manutenzione dei cimiteri comunali, nelle cui attività si iscrivono anche la cura del verde e la manutenzione dei viali e dei manufatti, il Servizio si occupa dell’assistenza al famedio, delle domande di costruzione di tombe e monumenti. Il Servizio gestisce anche la cartoteca di tutti i defunti dal 1900 a oggi, memoria storica non solo dei cimiteri ma dell’intera Città. Il servizio cimiteri gestisce, inoltre, il flusso delle cerimonie nei diversi camposanti, con una ovvia concentrazione presso il Cimitero monumentale di Lugano dovuta alla presenza del tempio crematorio. Infine, il Servizio cimiteri assicura la gestione, anche contabile, delle riservazioni delle 5 camere ardenti di Lugano e dei locali tecnici (lavorazione, celle frigorifere, congelazione e celle destinate ai casi di Polizia). A titolo statistico nel 2025 si registrano 858 cerimonie funebri (802 a Lugano e 56 negli altri cimiteri). Per quanto concerne i gruppi di costo 30 personale si rimanda al commento della Divisione Risorse umane.",
       "Le spese del gruppo 31 (beni e servizi) nel consuntivo 2025 sono inferiori rispetto al preventivo 2025 di oltre 10% (CHF -43’859). Sulla stessa linea sono i ricavi (meno 9% tra consuntivo e preventivo). Le spese del consuntivo 2025 sono per contro in aumento di circa il 4% rispetto al consuntivo 2024, mentre i ricavi crescono di poco meno del 2%. L’onere netto del Servizio è in calo se si confronta il consuntivo e il preventivo nel 2025 (CHF -16'204), mentre è in aumento confrontando consuntivo 2025 e consuntivo 2024 (CHF +36'140). Si segnala che l’importo contabilizzato nel gruppo 36 (spese di trasferimento) corrisponde interamente alla partecipazione della Città per la gestione del cimitero di Pambio-Noranco da parte del Comune di Paradiso, per il quale esiste una convenzione con una suddivisione finanziaria 60% (Paradiso) - 40% (Lugano)."
      ],
+     "textPages": [
+      145,
+      145,
+      146,
+      146,
+      146,
+      146,
+      146,
+      146,
+      146,
+      146,
+      146,
+      146,
+      146,
+      147,
+      147,
+      147,
+      147,
+      147,
+      148,
+      148,
+      148,
+      149,
+      149
+     ],
      "centres": [
       {
        "code": "3100",
@@ -827,7 +1143,8 @@
        "p25": 2.172236,
        "rc25": 0.03229,
        "rp25": 0.0442,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "3101",
@@ -838,7 +1155,8 @@
        "p25": 8.109322,
        "rc25": 0.49824809000000003,
        "rp25": 0.526,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "3102",
@@ -849,7 +1167,8 @@
        "p25": 1.085262,
        "rc25": 0.42141575,
        "rp25": 0.464,
-       "text": []
+       "text": [],
+       "textPages": []
       }
      ]
     },
@@ -864,8 +1183,11 @@
      "rp25": null,
      "text": [
       "Il cui dettaglio è presentato nella tabella che segue:",
-      "23910 Altri contributi 14’850.00 15’000.00 -150.00 -1.00% 15’000.00 -150.00 -1.00% 31309900 Tasse sociali 4’850.00 5’000.00 -150.00 -3.00% 5’000.00 -150.00 -3.00% 36363000 Cultura 10’000.00 10’000.00 10’000.00",
       "Nessuna osservazione particolare da segnalare."
+     ],
+     "textPages": [
+      150,
+      150
      ],
      "centres": [
       {
@@ -877,7 +1199,8 @@
        "p25": 0.015,
        "rc25": 0,
        "rp25": 0,
-       "text": []
+       "text": [],
+       "textPages": []
       }
      ]
     }
@@ -911,7 +1234,6 @@
       "Per quanto riguarda i conti ordinari, il consuntivo 2025 del fabbisogno (ricavi meno spese) ha registrato un risultato positivo di circa CHF 1'942’115.-- rispetto a quanto preventivato (-7%), risultato decisamente positivo se si considera un incasso inferiore rispetto al preventivo per quanto riguarda la tassa di canalizzazione (circa CHF -4’449'653.--).",
       "Entrando maggiormente nel dettaglio, nelle spese per il personale si denota un risparmio di CHF 1'465'986.-- (-6%). Il personale è la voce di maggior spesa con un’incidenza del 52% sul totale delle uscite. Si sono impiegate 231.37 unità di ruolo, a fronte di un preventivo di 240.2 unità. La differenza di 8.5 è dovuta da 2 posizioni alle quali si è rinunciato per il risanamento finanziario, a una posizione vacante e per il resto perlopiù a causa dalla tempistica di avvicendamento.",
       "Anche nei beni e servizi si è registrato un notevole risparmio di CHF 1'728'873.-- (-10%), derivante da risparmi occorsi in diverse Areegrazie in particolare alle strategie messe in atto per il contenimento della spesa. Riguardo alle entrate, queste sono risultate inferiori per CHF 4'668'175.-- (- 23%) rispetto al preventivo. La differenza deriva in buona parte da una minor entrata della tassa d’uso delle canalizzazioni (CHF -4’449'653.--) spiegata in seguito nel dettaglio. Venendo agli investimenti, la DSUha complessivamente operato come segue:",
-      "Uscite 21’574’000.00 26’943’000.00 -5’369’000.00 Entrate 3’012’000.00 4’352’000.00 -1’340’000.00 Netto 18’562’000.00 22’591’000.00 -4’029’000.00 -18%",
       "Nell'anno in esame la DSUha globalmente registrato una spesa inferiore del 18% rispetto a quanto pianificato, principalmente per mancato ottenimento di licenze edilizie e importi minori di spesa rispetto a quanto preventivato. Nel riferire delle attività dei singoli settori, più sotto, si entrerà maggiormente nel dettaglio delle singole opere portate avanti.",
       "Attività In questo ambito sono comprese le attività di direzione e quelle amministrative generali. Anche i capiarea sono conteggiati in questo centro di costo, ritenuto che di fatto operano trasversalmente, a sostegno della DSU. La parte amministrativa comprende le classiche spese ed entrate correlate alle attività di segretariato (telefoni, sportello, corrispondenza), alle contravvenzioni nell'ambito dei rifiuti, alla gestione delle EcoCard, all'acquisto e alla fatturazione del carburante, oltre alle registrazioni relative al personale (presenze, assenze, indennità). Personale Il settore ha occupato 9.22 unità lavorative, contro le 10.40 preventivate, differenza dovuta principalmente a una unità non avvicendata. Conti Calcolando la differenza tra uscite ed entrate, il fabbisogno netto del settore corrisponde a CHF 1’304’710.--, contro CHF 1'486’960.-- preventivati, con un minor onere di CHF 182'250.--, pari a -12%. La minor spesa è dovuta principalmente alla voce “Spese per il personale” (CHF -152'374.--), e in entità minore sul gruppo 31 “Spese per beni e servizi” dove si sono registrate piccole variazioni su diversi conti (“Acquisto e sviluppo software”, “Altre prestazioni o servizi di terzi”, “Manutenzione Hardware”, “Leasing operativo stampanti e fotocopiatrici).",
       "Nulla di particolare da segnalare a riguardo delle entrate.",
@@ -1083,6 +1405,183 @@
       "31620000 \"Leasing operativo veicoli\" – Anche in questo caso, nel 2024 era stato deciso di",
       "Attività Nel corso del 2025 la persona responsabile dell’Unità di Coordinamento della Città di Lugano (UCCL) ha assunto una nuova funzione lavorativa all’esterno dell’Amministrazione comunale. E’stato deciso, per ragioni di efficienza e contenimento della spesa, di impostare una nuova organizzazione dell’UCCL, distribuendo i compiti tra due Divisioni: Risorse umane/ Sicurezza e salute e Spazi urbani. Agli Spazi urbani è stata attribuita la figura di Specialista del Presidio territoriale con un grado di occupazione al 50%. Prima dell’avvicendamento del personale e della riorganizzazione dell’UCCL è stata conclusa la fase di test preliminare gestita dal Presidio Territoriale (PT), l’organo di coordinamento comunale nella gestione dei rischi legati ai pericoli naturali – parte dell’UCCL – e in particolar modo responsabile dei compiti delegati ai Comuni come previsto dalla legge sui territori interessati da pericoli naturali (LTPNat). Questa fase test ha permesso di scegliere il consulente partner esterno (uno studio d’ingegneria di Lugano che ha prevalso su altri due sulla base del confronto di un caso studio identico per tutti gli studi) che accompagnerà il PT nell’analisi tecnica del territorio nell’ottica della LTPNat atta a definire la progettazione e la pianificazione dei lavori e dell’intervento in caso di pericoli naturali sul territorio comunale. A causa della riorganizzazione dell’UCCL, la posizione di responsabile è rimasta vacante per sei mesi. Ciò ha comportato un significativo rallentamento dei lavori programmati, come evidenziato sia dai conti della gestione ordinaria, che registrano minori spese per consulenze esterne e servizi di terzi, sia dalle minori uscite per investimenti relativi al PT e ai Punti di Raccolta di Urgenza"
      ],
+     "textPages": [
+      151,
+      152,
+      152,
+      152,
+      153,
+      153,
+      153,
+      154,
+      154,
+      154,
+      154,
+      154,
+      154,
+      155,
+      155,
+      155,
+      155,
+      155,
+      155,
+      155,
+      155,
+      155,
+      155,
+      155,
+      155,
+      155,
+      155,
+      155,
+      155,
+      156,
+      156,
+      156,
+      156,
+      156,
+      156,
+      156,
+      156,
+      156,
+      156,
+      156,
+      156,
+      156,
+      156,
+      156,
+      156,
+      156,
+      156,
+      156,
+      156,
+      156,
+      156,
+      156,
+      156,
+      157,
+      157,
+      157,
+      157,
+      157,
+      157,
+      157,
+      157,
+      157,
+      157,
+      157,
+      157,
+      157,
+      157,
+      157,
+      157,
+      157,
+      157,
+      157,
+      157,
+      157,
+      157,
+      157,
+      157,
+      157,
+      158,
+      158,
+      158,
+      158,
+      158,
+      158,
+      158,
+      158,
+      158,
+      158,
+      158,
+      158,
+      158,
+      158,
+      158,
+      158,
+      158,
+      158,
+      158,
+      158,
+      159,
+      160,
+      160,
+      160,
+      160,
+      161,
+      161,
+      161,
+      161,
+      162,
+      162,
+      162,
+      162,
+      162,
+      162,
+      162,
+      162,
+      162,
+      162,
+      162,
+      162,
+      163,
+      163,
+      163,
+      163,
+      163,
+      163,
+      164,
+      164,
+      164,
+      164,
+      164,
+      164,
+      164,
+      164,
+      164,
+      164,
+      165,
+      165,
+      165,
+      165,
+      165,
+      165,
+      165,
+      165,
+      166,
+      166,
+      166,
+      166,
+      166,
+      167,
+      167,
+      167,
+      167,
+      167,
+      167,
+      167,
+      167,
+      167,
+      167,
+      167,
+      168,
+      168,
+      168,
+      168,
+      168,
+      168,
+      168,
+      168,
+      168,
+      169,
+      169,
+      169,
+      169,
+      170,
+      170,
+      170
+     ],
      "centres": [
       {
        "code": "4000",
@@ -1093,7 +1592,8 @@
        "p25": 1.65396,
        "rc25": 0.1743801,
        "rp25": 0.167,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "4001",
@@ -1104,7 +1604,8 @@
        "p25": 0.66269,
        "rc25": 0,
        "rp25": 0.0045,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "4002",
@@ -1115,7 +1616,8 @@
        "p25": 0.33007,
        "rc25": 0.050406,
        "rp25": 0.001,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "4010",
@@ -1126,7 +1628,8 @@
        "p25": 1.97155,
        "rc25": 0.154288,
        "rp25": 0.152,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "4011",
@@ -1137,7 +1640,8 @@
        "p25": 16.56306,
        "rc25": 4.14157957,
        "rp25": 8.656,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "4020",
@@ -1148,7 +1652,8 @@
        "p25": 7.00038,
        "rc25": 0.39213034999999996,
        "rp25": 0.4,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "4030",
@@ -1159,7 +1664,8 @@
        "p25": 5.53323,
        "rc25": 0.5817174,
        "rp25": 0.5748,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "4032",
@@ -1170,7 +1676,8 @@
        "p25": 3.29539,
        "rc25": 0.9226592800000001,
        "rp25": 0.869,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "4040",
@@ -1181,7 +1688,8 @@
        "p25": 0.0429,
        "rc25": 0,
        "rp25": 0,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "40··",
@@ -1192,7 +1700,8 @@
        "p25": 9.37972,
        "rc25": 9.118684469999998,
        "rp25": 9.379719999999999,
-       "text": []
+       "text": [],
+       "textPages": []
       }
      ]
     },
@@ -1208,6 +1717,9 @@
      "text": [
       "Il consuntivo 2025 della Divisione Polizia evidenzia uscite pari a CHF 27'384'180.75 ed entrate per CHF 18'727'831.29, generando un disavanzo d’esercizio di CHF 8'656'349.46. Il risultato si è rivelato migliore delle previsioni con un minore aggravio di CHF 2'089'750.54, dovuto principalmente a una riduzione dei costi per CHF 1'453'169.25, rispettivamente ad un incremento delle entrate pari a CHF 636'581.29."
      ],
+     "textPages": [
+      171
+     ],
      "centres": [
       {
        "code": "4100",
@@ -1220,6 +1732,9 @@
        "rp25": 0.001,
        "text": [
         "IlCentro di Responsabilità 4100 indica per il 2025 uscite pari a CHF 1'272'020.83 ed entrate per CHF 936.40, con un disavanzo d’esercizio di CHF 1'271'084.43. Il risultato risulta migliore rispetto al budget preventivato, principalmente grazie a una riduzione dei costi del personale."
+       ],
+       "textPages": [
+        171
        ]
       },
       {
@@ -1235,6 +1750,11 @@
         "Il Centro di Responsabilità 4101 registra uscite pari a CHF 4'948'306.79 ed entrate per CHF 7'937'682.15, con un avanzo d’esercizio di CHF 2'989'375.36. Rispetto al preventivo 2025, si evidenziano i seguenti scostamenti rilevanti:",
         "• 44720100 “Parchimetri autosili”: si osserva un incremento delle entrate grazie ad una maggiore affluenza;",
         "• 44720102 “Parchimetri esterni”: idem come sopra."
+       ],
+       "textPages": [
+        172,
+        172,
+        172
        ]
       },
       {
@@ -1248,6 +1768,9 @@
        "rp25": 0.134,
        "text": [
         "Il Centro di Responsabilità 4102 espone per il 2025 uscite pari a CHF 2'214'988.77 e entrate per CHF 288'879.90, con un disavanzo d’esercizio di CHF 1'926'108.87. Non vi sono elementi rilevanti da considerare."
+       ],
+       "textPages": [
+        172
        ]
       },
       {
@@ -1263,6 +1786,11 @@
         "Il Centro di Responsabilità 4110 propone per il 2025 uscite pari a CHF 15'931’415.60 ed entrate per CHF 5'821'940.38, con un disavanzo d’esercizio di CHF 10'109'475.22.",
         "Rispetto al consuntivo 2024, si rilevano i seguenti scostamenti significativi:",
         "• 31410400 “Ripristino danni di terzi alla proprietà pubblica”: diminuzione dei costi dovuta a una maggior sensibilizzazione degli utenti che ha prodotto di riflesso anche meno danni ai dissuasori automatici installati nei pressi della zona pedonale. Da notare che nella maggior parte dei casi, tali danni vengono poi coperti dalle rispettive assicurazioni dei proprietari dei veicoli coinvolti; Rispetto al preventivo 2025 si rilevano i seguenti scostamenti significativi: 42600100 “Rimborso prestazioni diverse a terzi”: maggior introito a seguito di un accresciuto impiego di effettivi per il mantenimento d’ordine (MO) durante le manifestazioni sportive."
+       ],
+       "textPages": [
+        172,
+        173,
+        173
        ]
       },
       {
@@ -1284,6 +1812,17 @@
         "Per quanto concerne i controlli dell’alcolemia, nel 2025 ne sono stati eseguiti 1'950, con una lieve calo rispetto all’anno precedente (– 6.92%). Continua la collaborazione con la Polizia cantonale nell’ambito dei controlli mirati della circolazione ed in special modo con il V°reparto della gendarmeria stradale sui tratti d’accesso rispettivamente di uscita dalle autostrade e al controllo specialistico di veicoli ad uso professionale, volto a contrastare manomissioni o usi scorretti degli odocronografi. Sezione Polizia Quartieri (SPQ) Gli agenti di Quartiere della Polizia città di Lugano rappresentano il pilastro principale della cosiddetta Polizia di prossimità. La sezione è composta da 32 unità, caposezione compreso e da alcuni assistenti di sicurezza. La loro azione è di tipo proattivo e - di regola – non si occupano di interventistica di urgenza se non a supporto delle altre sezioni operative o nei casi urgenti. Tra i compiti svolti figura il pattugliamento capillare dei quartieri, a piedi, in scooter, in auto e nella zona centrale anche in bicicletta. La sezione Polizia di Quartiere fonda la sua attività sul contatto diretto con il cittadino, al fine di instaurare un rapporto reciproco di fiducia per il bene del quartiere e della sua comunità. Gli agenti di quartiere visitano così spesso negozi, esercizi pubblici, sentono e si confrontano con custodi di stabili, associazioni di quartiere, e altri punti di riferimento del quartiere. Su base regolare partecipano alle riunioni delle commissioni di quartiere, così da poter fungere da antenne sul territorio e punto di riferimento. Il territorio “operativo” della SPQ si suddivide in 3 settori, dividendo quindi la Città in settore Est-Centro-Ovest. Tale suddivisione si è resa necessaria a seguito delle aggregazioni e per meglio garantire le rispettive coperture territoriali. In termini di logistica, oltre alla sede e ai Front Office si possono contare ulteriori due piccole sedi dislocate a Cadro e Pambio Noranco, appositamente volute per mantenere la presenza sul territorio e allo stesso tempo ottimizzare gli spostamenti. La SPQ conta anche 3 agenti distaccati presso 3 comuni convenzionati: Sorengo, Muzzano e dal settembre 2024, anche Melide. Oltre alle ricordate attività, agli agenti di quartiere svolgono anche una serie di mansioni amministrative – affidate ai Comuni dal Cantone – che comportano un importante impiego in termini di temporali, sottratto de facto, alla normale attività di presenza operativa (ca. 1/3). Nel dettaglio, nel corso del 2025 sono stati intimati 7’197 atti esecutivi (precetti) per conto dell’Ufficio Esecuzioni (+2.8%), sono state evase 54 richieste di collaborazione per sfratti (+8%) e svolti 1’039 accompagnamenti forzati, richiesti da parte dell’UEF (-9.65%), così come 610 sequestri targhe richiesti dall’Ufficio della circolazione di Camorino (+21.03%).",
         "Sezione Polizia Specializzata (SPS) La SPS svolge attività che necessitano di conoscenze specialistiche e in cui operano maggiormente agenti in abito civile. Ad oggi vi operano 15 unità. 3 Agenti di questa sezione sono distaccati organizzativamente presso la Polizia cantonale, sezione antidroga, permettendo così anche alla nostra Polizia di disporre di una visione allargata del fenomeno e di collaborare in modo attivo anche nelle inchieste a più “ampio respiro”, che pur evidenziando caratteristiche e valenze extraterritoriali, determina comunque conseguenze e ripercussioni criminose anche sul territorio della Città Il campo di azione di questa sezione è vasto e spazia dalla lotta al consumo ed allo spaccio di sostanze stupefacenti, ai controlli nell’ambito della prostituzione, al controllo del tifo violento con l’impiego dei cosiddetti “spotter”, alla constatazione e alla catalogazione di danneggiamenti/graffiti, alla verifica della manodopera estera e agli abusi delle assicurazioni sociali, sino alla segnalazione di casistiche legate alla violenza domestica e all’estremismo/jihadismo.",
         "Nell’ambito stupefacenti, sono state avviate, in collaborazione con la sezione antidroga della Polizia cantonale, importanti inchieste che hanno portato al sequestro di circa 5’140 gr. di Canapa, 7’943 gr di Hashish, 31’154 gr di Cocaina, 81 gr di eroina e 17 gr di altre sostanze illegali. Per quanto attiene alla lotta contro la prostituzione (quella illegale), durante l’anno sono stati effettuati 64 controlli e 12 ispezioni. 77 sono state le persone denunciate secondo l’art 199 CPS e 31 le persone denunciate in urto all’art 115/116 (LSTrl). 6 persone sono state vittima di tratta di esseri umani. La Sezione, prevede anche un Gruppo Controllo Territoriale, il cui operato nel campo delle verifiche per l’Ufficio del controllo abitanti ha segnato un incremento passando dai 309 del 2024 ai 341 casi del 2025 (+ 10.35%). Nell’ambito della prevenzione del tifo violento, i cosiddetti “Spotter” hanno prestato 736 ore di lavoro in 77 eventi sportivi legati al FC Lugano e HC Lugano, di cui alcuni in trasferta presso altri cantoni dove le rispettive squadre hanno giocato. L’attività legata ai danneggiamenti dovuti a vandalismi ha subito una leggera contrazione, passando dalle 22 constatazioni del 2024 alle 19 del 2025; di queste 10 concernevano strutture pubbliche e 9 proprietà private. Diverse le persone identificate e conseguentemente denunciate per danneggiamento e vandalismo. Nell’ambito del progetto VIDO+ (violenza/disagio famigliare) sono stati registrati 69 casi complessivi (46 casi nel 2024/+ 50%): 58 casi con attivazione del follow-up richiesto dal CCV (Coordinamento Cantonale contro la Violenza domesticaorgano strategico che unisce istituzioni, polizia e servizi specializzati per prevenire e contrastare la violenza in ambito familiare, coordinando misure di protezione, sostegno alle vittime e interventi sugli autori)e 11 casi presi a carico direttamente da quest’ultimo. I 69 casi, considerati come disagi di coppia, riguardano complessivamente 138. E’interessante far rilevare come, grazie alla formazione impartita a livello regionale dalle “antenne” appositamente istruite e formate, si possano contare diversi agenti specialisti in tale ambito sensibile. Centrale Operativa (CEOP) Attualmente, la centrale operativa è composta da 19 unità uniformate: 5 agenti di polizia, 10 assistenti di sicurezza e 4 ausiliari di polizia, ancora in attesa di completare la formazione quali assistenti (4 mesi). La centrale gestisce tutte le chiamate provenienti sia dal territorio comunale sia dall’intera Regione III del Luganese. Nel corso del 2025, la CEOP ha registrato l’apertura complessiva di 17'498 eventi, di cui 3'897 per interventi richiesti nella Regione III. Per quanto riguarda il traffico telefonico, in entrata e in uscita, nel 2025 sono state registrate 172’483 chiamate annue, con una media giornaliera di 472 contatti. Gruppo Video Nell’ambito degli accertamenti su richiesta dell’autorità inquirente concernenti la ricostruzione di azioni criminali svoltesi in città e del riconoscimento dei potenziali autori delle stesse, si è reso necessario creare un nucleo di specialisti, Attualmente tale nucleo video è composto da un’assistente di Sicurezza, con formazione tecnica specifica e che gestisce le diverse richieste in arrivo e fornisce supporto operativo e da un ulteriore agente in caso di sostituzione e supporto. Tuttavia, l’attività del tecnico, non è esclusivamente dedicata a questa funzione, in quanto l’unità si occupa anche della manutenzione degli impianti con barriere e del sistema multafot (passaggio a luce semaforica rossa). Come riferito, nei periodi di maggiore attività o in caso di assenza, un’unità della polizia specializzata è in grado di fornire supporto per l’evasione dei casi meno complessi. Nel 2025 sono state registrate 709 richieste di ricerche video, nel 2024 erano 669"
+       ],
+       "textPages": [
+        173,
+        173,
+        173,
+        173,
+        174,
+        175,
+        176,
+        176,
+        177
        ]
       }
      ]
@@ -1314,6 +1853,23 @@
       "Le spese correnti per il centro di responsabilità 4201 Accademia per pompieri professionisti di lingua italiana non sono paragonabili ad anni precedenti in quanto per APPLI il 2025 è stato il quarto anno di attività (2° anno accademico con una classe). Le spese correnti sono inerenti alle spese per il personale (tassa di iscrizione alla scuola per la prima parte del corso (7 mesi dei 18 previsti) e le spese per i beni e servizi in cui sono calcolati tutti i costi per la formazione (corsi e formatori esterni), il materiale occorrente agli allievi e l’informatica necessaria allo svolgimento delle lezioni. Sono inoltre considerati anche gli ammortamenti per le spese di investimento inerente alla piattaforma scolastica MOODLE, un simulatore di incendio per autovetture e altro piccolo materiale. Per quanto attiene ai ricavi: questi si riferiscono alla voce 42 alle tasse di iscrizione per gli aspiranti pompieri professionisti del Centro di Intervento del Gottardo che ha proceduto all’iscrizione di due suoi militi per l’anno accademico 2024/2025 e di conseguenza il relativo accredito interno al centro di responsabilità Corpo civici pompieri per i gli aspiranti pompieri del nostro Corpo così che i costi effettivi per la formazione vengano ripartiti a carico di tutti i Comuni convenzionati come previsto dalle convenzioni in essere. Questa operazione permette un saldo a CHF 0.-- tra ricavi e spese per il presente centro di responsabilità.",
       "APPLI è una delle quattro Accademie presenti in Svizzera per pompieri professionisti riconosciute dall’Organizzazione del Mondo del Lavoro Pompieri (OdMLP). È un punto di riferimento a livello nazionale per la formazione dei pompieri di lingua italiana. Grazie all’impegno della direzione APPLI e di tutta la divisione pompieri, la Città di Lugano ha il vanto di qualificarsi alla pari delle città di Zurigo, Ginevra e Losanna per quanto attiene la formazione qualificata e certificata che permette agli aspiranti pompieri professionisti di accedere agli esami federali per l’ottenimento dell’Attestato Professionale Federale di pompiere professionista rilasciato dalla SEFRI."
      ],
+     "textPages": [
+      178,
+      179,
+      179,
+      179,
+      179,
+      179,
+      179,
+      179,
+      179,
+      179,
+      180,
+      180,
+      180,
+      182,
+      183
+     ],
      "centres": [
       {
        "code": "4200",
@@ -1324,7 +1880,8 @@
        "p25": 6.418455,
        "rc25": 2.8895719100000004,
        "rp25": 2.95833,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "4201",
@@ -1335,7 +1892,8 @@
        "p25": 0.13993,
        "rc25": 0.12958858,
        "rp25": 0.13993,
-       "text": []
+       "text": [],
+       "textPages": []
       }
      ]
     },
@@ -1351,14 +1909,20 @@
      "text": [
       "Nei centri di costo per i contributi del Dicastero Sicurezza e spazi urbani sono localizzati i versamenti per i contributi ai consorzi affini alle attività del dicastero (contributi di legge) e i contributi volontari (altri contributi) per i quali vi è attribuzione di competenza.",
       "Il cui dettaglio è il seguente:",
-      "24900 Contributi di legge 9’024’239.28 10’373’000.00 -1’348’760.72 -13.00% 10’229’010.07 -1’204’770.79 -11.78% 31375000 Tassa microinquinanti 616’473.00 635’000.00 -18’527.00 -2.92% 601’731.00 14’742.00 2.45% 36121100 Consorzio Depurazione Acque Lugano e Dintorni 5’649’439.03 6’855’000.00 -1’205’560.97 -17.59% 7’034’147.07 -1’384’708.04 -19.69% 36121101 Consorzio Depurazione Acque Pian Scairolo 1’247’471.56 1’300’000.00 -52’528.44 -4.04% 1’212’671.43 34’800.13 2.87% 36121200 Consorzio Man.opere arginatura Pian Scairolo 258’060.69 268’000.00 -9’939.31 -3.71% 262’992.42 -4’931.73 -1.88% 36121201 Consorzio Pulizia Rive e Specchio Lago di Lugano 160’357.66 166’000.00 -5’642.34 -3.40% 138’197.38 22’160.28 16.04% 36121202 Consorzio Valli del Cassarate e Golfo di Lugano 967’228.59 971’000.00 -3’771.41 -0.39% 749’547.84 217’680.75 29.04% 36121203 Consorzio Sistemazione Vedeggio Camignolo 30’097.55 67’500.00 -37’402.45 -55.41% 118’078.00 -87’980.45 -74.51% 36121204 ConsorzioManut.Basso Ceresio - Melano 4’000.00 5’500.00 -1’500.00 -27.27% 2’480.00 1’520.00 61.29% 36121205 Consorzio manut.Arginature Basso Vedeggio 86’155.75 100’000.00 -13’844.25 -13.84% 105’089.03 -18’933.28 -18.02% 36121401 Consorzio Strada Marca Gola di Lago 4’955.45 5’000.00 -44.55 -0.89% 4’075.90 879.55 21.58%",
-      "46121001 Rimborsi per servizi a Comuni 302’732.15 336’500.00 -33’767.85 -10.04% 365’721.90 -62’989.75 -17.22%",
       "361 21100 Consorzio depurazione acque Lugano e dintorni Il minor costo di CHF 1'205'560.97, è relativo al conguaglio 2024, risultato inferiore a quanto previsto ed accantonato al 31.12.2024. La medesima spiegazione riguarda anche l’importante scostamento per rapporto C2024.",
       "36121101 Consorzio Depurazione acque Pian Scairolo Anche in questo caso, il minor costo per rapporto al P2025 (CHF 52'528.44) è legato al conguaglio 2024, risultato inferiore a quanto previsto e accantonato al 31.12.2024.",
       "36121203 Consorzio Sistemazione Vedeggio Camignolo Il minor costo di CHF 37'402.45 è legato alla sopravvalutazione del costo in sede di preventivo",
       "46121001 Rimborsi per servizi a Comuni Il minor introito di CHF 33'767.85 è relativo principalmente alla contrazione del ricarico e Campione d’Italia del recupero della quota relativa alla gestione CDALED, risultata nel 2025 inferiore al previsto.",
-      "24910 Altri contributi 172’875.00 171’280.00 1’595.00 0.93% 136’268.85 36’606.15 26.86% 31309900 Tasse sociali 22’875.00 21’280.00 1’595.00 7.50% 14’625.00 8’250.00 56.41% 36321220 Contributo all'ETL per manut. ord. Parco S. Grato 150’000.00 150’000.00 0.00 0.00% 121’643.85 28’356.15 23.31%",
       "36321220 Contributo all’ETL per la manutenzione ordinaria del Parco San Grato Come previsto dal MM 11049, votato dal C.C. il 02.10.2023, nel 2024 il contributo è stato riconosciuto pro-rata temporis a partire dalla ripresa da parte della Città, nel mese di marzo, della manutenzione del parco mentre nel 2025 lo stesso è stato versato per l’intero anno."
+     ],
+     "textPages": [
+      184,
+      184,
+      184,
+      184,
+      184,
+      185,
+      185
      ],
      "centres": [
       {
@@ -1370,7 +1934,8 @@
        "p25": 10.373,
        "rc25": 0.30273215000000003,
        "rp25": 0.3365,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "4910",
@@ -1381,7 +1946,8 @@
        "p25": 0.17128,
        "rc25": 0,
        "rp25": 0,
-       "text": []
+       "text": [],
+       "textPages": []
       }
      ]
     }
@@ -1418,6 +1984,15 @@
       "La diminuzione degli allievi nella scuola elementare ha portato a un minor costo nel conto 31040000 - Materiale scolastico. Si segnala anche un contenimento de costi nel conto 31200010 - Consumo energia elettrica immobili BA.",
       "I minori costi sono imputabili in particolare al passaggio da 5 settimane di scuola fuori sede nell’arco dei 5 anni di scuola elementare a 4 settimane, e in parte alla diminuzione allievi."
      ],
+     "textPages": [
+      187,
+      188,
+      188,
+      188,
+      189,
+      189,
+      189
+     ],
      "centres": [
       {
        "code": "5000",
@@ -1428,7 +2003,8 @@
        "p25": 4.46695,
        "rc25": 0.4438533,
        "rp25": 0.4127,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "5010",
@@ -1439,7 +2015,8 @@
        "p25": 16.97264,
        "rc25": 1.84435621,
        "rp25": 1.9746,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "5011",
@@ -1450,7 +2027,8 @@
        "p25": 24.85814,
        "rc25": 2.9458100899999997,
        "rp25": 2.9246,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "5012",
@@ -1461,7 +2039,8 @@
        "p25": 1.62637,
        "rc25": 0.25148655,
        "rp25": 0.3563,
-       "text": []
+       "text": [],
+       "textPages": []
       }
      ]
     },
@@ -1508,6 +2087,40 @@
       "Accompagnamento sociale Si conferma la tendenza degli ultimi anni: le richieste di accompagnamento risultano sempre più complesse e richiedono il coinvolgimento di più figure professionali. Si registra una lieve diminuzione delle prese a carico rispetto al 2024 (–2.91%), a fronte di un aumento del numero di coppie seguite (+5.26%), che rappresentano di fatto doppie prese a carico. L’intervento dell’assistente sociale si focalizza su obiettivi condivisi con il richiedente, favorendo percorsi di maggiore consapevolezza e autonomia. Parallelamente, il rafforzamento della collaborazione con i servizi del territorio consente un orientamento più mirato delle persone verso le strutture competenti, confermando il ruolo del servizio nel sostenere percorsi di inclusione sociale. Le principali motivazioni di richiesta di aiuto restano di natura finanziaria e gestionale, in particolare legate all’indebitamento.",
       "Settore curatele Nel 2025 si sono registrati diversi cambiamenti di personale all’interno del servizio. Il numero di mandati di curatela è rimasto sostanzialmente stabile rispetto al 2024 (+2.8%), ma si osserva un aumento significativo della complessità dei casi, spesso caratterizzati da problematiche psichiatriche e dipendenze. Nel corso dell’anno è stata inoltre dedicata particolare attenzione alla sicurezza dei curatori, che operano frequentemente in contesti potenzialmente a rischio. La crescente richiesta, da parte dell’Autorità regionale di protezione, di figure professionali specializzate conferma il trend di complessità delle situazioni, con un impatto diretto sul carico di lavoro. Tra i principali fattori critici si evidenziano la crescente burocratizzazione, l’allungamento dei tempi per l’attivazione degli aiuti economici e l’aumento di situazioni con problematiche psichiatriche e dipendenze. Si segnala infine una differenza tra quanto preventivato (CHF 502'000.--) e quanto incassato (CHF 410'125.80) alla voce “tasse d’uso e prestazioni di servizio”, dovuta a ritardi nella rendicontazione legati a cambiamenti di personale. Le somme non riscosse nel 2025 saranno recuperate nel 2026."
      ],
+     "textPages": [
+      190,
+      190,
+      190,
+      190,
+      191,
+      191,
+      191,
+      191,
+      191,
+      192,
+      192,
+      192,
+      192,
+      192,
+      193,
+      193,
+      193,
+      193,
+      193,
+      193,
+      194,
+      194,
+      194,
+      195,
+      195,
+      196,
+      196,
+      196,
+      197,
+      198,
+      198,
+      199
+     ],
      "centres": [
       {
        "code": "5100",
@@ -1518,7 +2131,8 @@
        "p25": 0.3164,
        "rc25": 0,
        "rp25": 0,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "5110",
@@ -1529,7 +2143,8 @@
        "p25": 2.02008,
        "rc25": 0.78401277,
        "rp25": 0.662,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "5111",
@@ -1540,7 +2155,8 @@
        "p25": 4.08149,
        "rc25": 1.5236929399999999,
        "rp25": 1.5175,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "5120",
@@ -1551,7 +2167,8 @@
        "p25": 1.11417,
        "rc25": 0.34454075,
        "rp25": 0.2408,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "5121",
@@ -1562,7 +2179,8 @@
        "p25": 2.0178,
        "rc25": 0.17832595,
        "rp25": 0.126,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "5122",
@@ -1573,7 +2191,8 @@
        "p25": 0.28607,
        "rc25": 0.079442,
        "rp25": 0.07,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "5130",
@@ -1584,7 +2203,8 @@
        "p25": 2.48686,
        "rc25": 0.33316325,
        "rp25": 0.4122,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "5131",
@@ -1595,7 +2215,8 @@
        "p25": 2.27394,
        "rc25": 0.4101258,
        "rp25": 0.502,
-       "text": []
+       "text": [],
+       "textPages": []
       }
      ]
     },
@@ -1613,6 +2234,11 @@
       "La differenza di CHF 137'798.-- del gruppo “30 Spese per il personale”rispetto al consuntivo 2024 si spiega in particolare in quanto nel C2025 (rispetto al C2024) abbiamo speso CHF 153'004.90 in più di mercedi dei curatori privati, spesa che per sua natura dipende dall’operatività del curatore medesimo e non può essere precisamente prevista soprattutto per quello che riguarda come noto le prestazioni dei curatori privati. Inoltre, in vista della cantonalizzazione delle ARP nelle Preture di protezione, autorità giudiziarie e cantonali, è stato assunto, in sostituzione del personale di ruolo, del personale avventizio. (Nel C2025 - rispetto al C2024 - abbiamo speso CHF 53'831.55 in più di personale ARP non di ruolo e nel C2025 - rispetto al C2024 - abbiamo speso CHF 43'623.55 in meno di personale ARP di ruolo). La differenza di CHF 4'706.61 del gruppo “31 spese per beni e servizi e altre spese d’esercizio” rispetto al consuntivo 2024 è invece dovuta in particolare alla diminuzione (CHF 68'328.10) delle spese relative alle indennità versate ai curatori professionisti della Città per i quali sono stati approvati meno rendiconti finanziari durante il 2025 (in ragione dell’unità in meno nel settore finanziario dal 2024 e dell’assenza dell’apprendista da settembre 2025).",
       "Inoltre, vi è stata la diminuzione dei costi del materiale d’ufficio e la diminuzione dei costi delle misure di protezione in caso di trasferimento di domicilio dei curatelati da e verso Lugano. Va inoltre considerato che vi è stata una fattura non preventivata di CHF 44'319.-- relativa ai costi di un ricovero a scopo di assistenza. Tale costo non preventivato è dovuto alla problematica riguardante i costi delle procedure di ricovero a scopo di assistenza a seguito del cambiamento di prassi dell’OSC che mette i costi della misura a carico dell’interessato/Comune ai sensi del 19 LPMA. Tale problematica è anche già stata da noi indicata nei precedenti commenti ai vari preventivi e consuntivi tenuto conto dell’impatto che può avere sulla contabilità dell’ARP rispetto al passato. Al momento una risposta dalla Camera di protezione del Tribunale di Appello ancora non c’è stata ma internamente stiamo adottando dei correttivi al momento della verifica dei ricoveri, in base alle specifiche dei casi, per la relativa copertura dei costi con gli enti preposti (OSC, EOC, Cassa malati). Si specifica che nella voce “Anticipo spese: pratiche ARP”rientrano, oltre alle indennità versate ai curatori professionisti della Città e del Cantone e ai rimborsi spese dei curatori privati, le spese di procedura legate alle perizie svolte sia dai servizi cantonali e dai privati nonché i rapporti medici. Il totale delle spese di procedura ammonta a circa CHF 105'760.--, importo che rispetto al consuntivo 2024 è rimasto quasi invariato. Le spese rimborsate ai curatori privati rispetto al consuntivo 2024 sono aumentate di circa CHF 18'900.-- ciò che non è preventivabile in modo esatto in quanto dipende dalla situazione economica dei curatelati e di quanto svolto dai curatori nelle loro funzioni che causa dei costi vivi che vanno loro rimborsati (spese di trasferte e spese di cancelleria). Inoltre dal 2025 vi è stato un incremento di curatori indipendenti, i quali le loro indennità vengono rimborsate senza oneri sociali per cui a carico della voce “Anticipo spese: pratiche ARP”. La differenza di CHF 33'411.05 del gruppo “30 Spese per il personale”rispetto al preventivo 2025 si spiega sempre per lo stesso motivo indicato sopra, ovvero che in vista della cantonalizzazione delle ARP nelle future Preture di protezione, autorità giudiziarie e cantonali, è stato assunto, in sostituzione del personale di ruolo, del personale avventizio. Il personale di ruolo è diminuito di CHF 470'518.45 mentre quello non di ruolo (collaboratori) è aumentato di CHF 480'402.-- (differenza CHF 9'883.55). La restante parte in meno CHF 23'527.50 è dovuto al costo minore dei contributi sociali. La differenza di CHF 70'883.35 del gruppo “31 spese per beni e servizi e altre spese d’esercizio”, in particolare della voce “Anticipo spese: pratiche ARP”, rispetto al preventivo 2025 è dovuta al costo non preventivato di CHF 44'319.-- relativo ai costi di un ricovero a scopo di assistenza e al costante aumento delle misure di protezione con conseguente aumento dei costi delle procedure. La differenza di CHF 192'979.45 del gruppo 4 “Ricavi” rispetto al preventivo 2025 riguarda il maggior recupero delle mercedi dei curatori e dal recupero delle fatture anticipate dall’ARP per un totale di CHF 131'842.95 rispetto a quanto preventivato. Nel 2025 è stato possibile inoltre introdurre l’incremento delle tasse (sulla base dell’art. 29 LPMA e del Regolamento concernente le tasse di cancelleria delle autorità giudiziarie) relative alle approvazioni di rendiconti finanziari e inventari e di decisioni relative alle istituzioni di misure (in rialzo) e fatturazione al Cantone della tassa in caso di persone indigenti e a beneficio dell’assistenza giudiziaria ai sensi della LAG grazie ad una revisione mirata dei processi interni. Questo incremento ha portato ad un aumento di incassi delle tasse di cancelleria di CHF 57'268.90 oltre a quanto preventivato. La differenza di CHF 83'169.30 del gruppo “4 Ricavi” rispetto al consuntivo 2024 è pure dovuto all’aumento dell’incasso delle tasse di decisione/cancelleria (introduzione incremento delle tasse) e da un recupero maggiore delle mercedi dei curatori e delle fatture anticipate dall’ARP in quanto di anno in anno le situazioni economiche dei curatelati possono oscillare non rendendo possibile il recupero come l’anno precedente."
      ],
+     "textPages": [
+      200,
+      200,
+      201
+     ],
      "centres": []
     },
     {
@@ -1627,15 +2253,24 @@
      "text": [
       "I contributi rilevati nei centri di costo del Dicastero Formazione, socialità e sostegno, sono relativi ai versamenti ai consorzi affini alle attività del dicastero, ai versamenti perequativi e ai finanziamenti in ambito sociale (contributi di legge). I contributi volontari (altri contributi) riguardano le attribuzioni di sussidi per richieste che rientrano nell’ambito di competenza delle divisioni del dicastero.",
       "Il dettaglio di questi contributi è presentato nella tabella che segue:",
-      "25900 Contributi di legge 109’506’695.50 104’826’700.00 4’679’995.50 4.4 6% 104’447’930.78 5’058’764.72 4.84% 36121000 Rimborsi a Comuni per servizi 20’763.60 25’000.00 -4’236.40 -16. 95% 19’315.35 1’448.25 7.50% 36121600 Consorzio Casa Anziani Al Pagnolo -194’520.30 194’520.30 -100 .00% 36140000 Contributo Croce Verde 1’236’844.55 1’250’000.00 -13’155.45 -1.05% 1’194’197.20 42’647.35 3.57% 36310000 Cantone: AVS,AI,PC e CM (oneri sociali) 39’005’575.30 35’400’000.00 3’605’575.30 10. 19% 36’013’832.75 2’991’742.55 8.31% 36310100 Cantone: Assistenza 5’455’410.06 5’800’000.00 -344’589.94 -5.94% 5’442’402.28 13’007.78 0.24 % 36310200 Cantone: Legge famiglie 1’417’804.00 1’365’850.00 51’954.00 3.80% 1’365’850.00 51’954.00 3.80% 36321000 Finanziamento delle case per anziani 39’171’750.39 38’500’000.00 671’750.39 1.74% 37’884’348.53 1’287’401.86 3.40% 36321010 Mantenimento anziani a domicilio 1’633’669.44 1’800’000.00 -166’330.56 -9.24% 1’802’232.07 -168’562.63 -9.35% 36321020 Asili nido comunali secondo la Lfam 441’204.50 420’000.00 21’204.50 5.05% 421’350.50 19’854.00 4.71% 36321030 Servizi d'appoggio (SPITEX) 6’908’186.40 6’900’000.00 8’186.40 0.12% 7’152’865.88 -244’679.48 -3.42% 36321040 Aiuto domiciliare (SPITEX) 12’479’744.85 11’600’000.00 879’744.85 7.58% 11’643’838.15 835’906.70 7.18% 36365100 Asili nido privati secondo la Lfam 976’600.00 945’850.00 30’750.00 3.25% 944’500.00 32’100.00 3.40% 36371000 Borse di studio 134’000.00 140’000.00 -6’000.00 -4.29% 99’500.00 34’500.00 34.67% 36371010 Sussidio rette mensa SI e OP 625’142.41 680’000.00 -54’857.59 -8.07% 658’218.37 -33’075.96 -5.03%",
       "363 10000 Contributi al cantone: partecipazione comunale alle spese Casse malati/PC/AVS/AI Per quanto attiene a questo importante contributo cantonale, ricordiamo come lo stesso, di carattere perequativo, si basa su una percentuale rapportata al gettito cantonale base al netto del livellamento, percentuale che per Lugano si fissa alla quota massima del 9%. La posta in questione, preventivata in CHF 35’400’000.--, in forza del calcolo stesso del contributo, si è infine dimostrata insufficiente a coprire la richiesta del contributo finale, gravato anche dall’aumento del gettito cantonale base di competenza della Città. Il Consuntivo totale registrato, si fissa a CHF 39'005'575.30, confermando ancora una volta il cospicuo fabbisogno della spesa che contrassegna le citate istituzioni sociali.",
       "36310100 Cantone: Assistenza La Città di Lugano partecipa alle spese assistenziali dei propri domiciliati nella misura del 25%; nel 2025 le prestazioni di assistenza sono risultate inferiori alle previsioni (CHF -344'589.94) ma in linea con quelle del 2024 (CHF +13'007.78).",
       "36321000, 36321010, 36321030 e 36321040 Anziani, SACD, servizi appoggio e contr. per mantenimento anziani a domicilio",
       "36321000 Finanziamento delle case per anziani Complessivamente il contributo in questione somma CHF 39'171'750.39 a fronte di un preventivo di CHF 38'500’000.-- (CHF +671'750.39). Come già più volte sottolineato, alla base di questo contributo, oltre a considerare un costo unitario per giornate di presenza e per singoli ospiti, vi è una % da contrapporre al gettito cantonale base, stabilita a fronte del fabbisogno necessario alla copertura dei costi totali delle case anziani a livello cantonale. In concreto il contributo annuale si basa su 4 rate di acconto dell’anno corrente e sulla rilevazione e il saldo della gestione dell’anno precedente. A titolo abbondanziale, sottolineiamo come nell’ambito della gestione 2025 sia stato rilevato il conguaglio 2024 basato sull’accertamento del gettito cantonale 2021. La verifica finale legata al conguaglio della gestione 2025 avverrà con la presentazione dei calcoli definitivi nel corso del mese di novembre 2026.",
       "36321030/040 Servizi d’appoggio e Aiuto domiciliare (SPITEX) Questi conti conglobano i contributi cantonali (ex Spitex) SACD, OACD, infermieri indipendenti, servizi d’appoggio. Alla base di questo contributo vi è una % da contrapporre al gettito cantonale base. Complessivamente, a fronte di un costo totale che somma CHF 19'387’931.25, registriamo un maggior esborso per rapporto al preventivo di CHF 887'931.25. Anche in questo caso, la verifica finale legata al conguaglio della gestione 2025 avverrà con la presentazione dei calcoli definitivi nel corso del mese di novembre 2026.",
       "Il dettaglio di questi contributi è il seguente",
-      "25910 Altri contributi 1’488’144.84 1’557’750.00 -69’605.16 -4.47% 1’541’852.36 -53’707.52 -3.48% 31309900 Tasse sociali 11’650.00 14’450.00 -2’800.00 -19.38% 9’400.00 2’250.00 23.94% 36312000 Cassa Allievi scuola media 120’840.00 170’000.00 -49’160.00 -28.92% 177’190.00 -56’350.00 -31.80% 36321100 Oneri per interessi e ammortamenti Case Anziani 271’221.20 270’000.00 1’221.20 0.45% 262’128.70 9’092.50 3.47% 36362000 Scuole superiori, speciali, assoc. formazione 2’000.00 2’000.00 2’000.00 36362001 Fondazione facoltà di Lugano dell'USI 630’000.00 630’000.00 630’000.00 36362002 Convenzione: L'Ideatorio 50’000.00 50’000.00 50’000.00 36362003 Assemblee genitori istituto scolastico 24’935.00 25’000.00 -65.00 -0.26% 24’935.00 36363200 Attività e associazioni di tempo libero 16’431.74 17’500.00 -1’068.26 -6.10% 16’431.76 -0.02 0.00% 36363250 Enti e associazioni per la terza età 50’000.00 50’000.00 50’000.00 36364000 Società di salvataggio 20’016.90 20’000.00 16.90 0.08% 20’016.90 36365000 Contributi sostegno 192’500.00 202’300.00 -9’800.00 -4.84% 192’950.00 -450.00 -0.23% 36365050 Enti di previdenza sociale e aiuto umanitario 25’000.00 30’000.00 -5’000.00 -16.67% 30’000.00 -5’000.00 -16.67% 36365101 Culla Arnaboldi: sostegno docente SI 30’000.00 30’000.00 0.00 0.00% 30’000.00 36371020 Sussidi per colonie e altri corsi 3’550.00 6’500.00 -2’950.00 -45.38% 6’800.00 -3’250.00 -47.79% 36380000 Aiuti umanitari internazionali 40’000.00 40’000.00 40’000.00",
       "363 12000 Contributi Cassa Allievi scuola media Nell’ambito delle misure di risparmio adottate nel corso del 2025 il contributo alle casse allievi delle scuole medie è stato ridotto, a partire dall’anno scolastico 2025-2026 da CHF 90.-- a CHF 50.-- per allievo, ciò che giustifica il minor esborso sia rispetto al P2025 (CHF -49'160.--, sia rispetto al C2024 (CHF -56’350.--)."
+     ],
+     "textPages": [
+      202,
+      202,
+      202,
+      203,
+      203,
+      203,
+      203,
+      204,
+      204
      ],
      "centres": [
       {
@@ -1647,7 +2282,8 @@
        "p25": 104.8267,
        "rc25": 0,
        "rp25": 0,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "5910",
@@ -1658,7 +2294,8 @@
        "p25": 1.55775,
        "rc25": 0,
        "rp25": 0,
-       "text": []
+       "text": [],
+       "textPages": []
       }
      ]
     }
@@ -1691,6 +2328,11 @@
       "Il progetto delle Mappe di comunità ha previsto otto incontri nei quartieri di Brè, Cureggia, Davesco-Soragno, Pregassona e Viganello, con attività didattiche nell’ambito di “Civica nelle scuole” (quattro classi coinvolte). È stata inoltre avviata la curatela del primo volume dedicato alla costellazione Sonvico–Cadro–Villa Luganese. Nel 2025 sono stati infine acquisiti e riordinati fondi archivistici di rilievo, tra cui il fondo storico delle scuole comunali, il fondo del Patriziato di Carona, il fondo Pro Lugano (oggi LuganoRegion), i disegni del periodico Il Ragno (anni 1910–1920 ca.) e diversi fondi privati. Nel complesso, le attività testimoniano una gestione equilibrata tra innovazione, sostenibilità e valorizzazione delle risorse culturali.",
       "L’es ercizio contabile della Divisione cultura chiude con un fabbisogno di CHF 1'620'121.09, risultando quindi inferiore di CHF 146'948.91 rispetto al preventivo di riferimento. Nei confronti del consuntivo 2024, invece, il fabbisogno registrato è inferiore di CHF 59'066.20. Il motivo della minore spesa tra il consuntivo e il preventivo è da ricondurre, da una parte, a misure di risparmio anticipate delle classi30 e 31 , richieste dal Consiglio Comunale in sede di approvazione del preventivo 2025; dall’altra, al procrastinamento al 2026 di alcuni progetti, reso necessario per consentire l’allestimento del ragguardevole dossier per la candidatura della Città a “Capitale Culturale Svizzera 2030”, esigenza di carattere prioritario intervenuta nel corso dell’anno. L’unico sorpasso di spesa significativo, che si registrata nella classe 31 Spese per beni e servizi e altre spese d’esercizio, è quello della voce contabile 313 09000 Altre prestazioni o servizi di terzi (CHF +10'586.--), che si compensa con i risparmi delle altre posizioni, ed è da attribuire ad un mandato conferito per il supporto alla preparazione della candidatura a “Capitale Culturale Svizzera 2030”. Sul fronte dei ricavi, si segnala la mancata riscossione di un contributo di CHF 9'000.-- (conto 463 36000 Contributi da enti e istituzioni no lucro), legato ai progetti procrastinati al 2026 di cui sopra."
      ],
+     "textPages": [
+      205,
+      206,
+      206
+     ],
      "centres": []
     },
     {
@@ -1719,6 +2361,23 @@
       "In controtendenza rispetto agli altri centri di responsabilità della Divisione, la gestione delle altre strutture sportive ha generato a consuntivo un aumento del fabbisogno di CHF 69'042.92 (+12.25% rispetto al preventivo). Si precisa che, i costi derivanti dall’ex Centro balneare di Carona sono allocati nel CdR in discussione e non nel CdR 26130 Stabilimenti balneari, essendo venuta meno la destinazione d’uso principale del comparto. Inoltre, in sede di allestimento del preventivo, non erano stati prospettati oneri di gestione, in quanto si prevedeva una chiusura totale della struttura. Di seguito, si è tuttavia deciso di continuare a consentire l’utilizzo degli spogliatoi alla squadra di calcio locale (Associazione Sportiva Carona), come pure di rendere fruibile gli spazi polivalenti della struttura (“Cava” e “Pavillon”) ad associazioni del quartiere e a privati cittadini, con conseguente generazione di costi non previsti. Il gruppo di conti 312 Approvvigionamento e smaltimentoha registrato un incremento dei costi pari a CHF 33'626.40, derivante dalla struttura di Carona. Anche la voce contabile 31110000 Macchine, apparecchiature, attrezzi, veicoli, ha registrato un sorpasso di spesa (CHF +12'741.55), attribuibile all’installazione di videocamere di sorveglianza presso l’ex Centro balneare di Carona, al fine di prevenire e individuare comportamenti illeciti. Si registrano, inoltre, maggiori spese al conto 31435000 Manutenzione campi sportivi (non edifici)(CHF +53'490.53), riconducibili allo sfalcio del terreno dell’ex piscina di Carona (CHF 11'674.80) e alla sostituzione dell’impianto di illuminazione al campo di Barbengo (CHF 41'906.26), divenuto oramai obsoleto e nell’ottica dell’efficientamento energetico.",
       "Per contro, si rilevano minori spese alle voci: 31440010 Pulizie eseguite da terzi(CHF -8'352.75) e 31600000 Affitti immobili BA(- CHF 9'602.50), a seguito, di fatto, di minori esigenze. Anche la voce di ricavo 44700000 Affitti, pigioni e diritti di sup. da immobili BAregistra un miglioramento (CHF +13'635.--). L’introito maggiore è dovuto alla concessione dell’uso esclusivo del bocciodromo sito Al Maglio per l’esercizio del Centro Nazionale sport Bocce, con una tassa annuale di CHF 10'000.--."
      ],
+     "textPages": [
+      207,
+      207,
+      208,
+      209,
+      209,
+      209,
+      209,
+      209,
+      209,
+      210,
+      210,
+      210,
+      211,
+      211,
+      212
+     ],
      "centres": [
       {
        "code": "6100",
@@ -1729,7 +2388,8 @@
        "p25": 1.12065,
        "rc25": 0.0894545,
        "rp25": 0.0135,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "6110",
@@ -1740,7 +2400,8 @@
        "p25": 2.85329,
        "rc25": 0.1953558,
        "rp25": 0.1132,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "6120",
@@ -1751,7 +2412,8 @@
        "p25": 2.76973,
        "rc25": 0.6599216999999999,
        "rp25": 0.6471,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "6130",
@@ -1762,7 +2424,8 @@
        "p25": 4.96863,
        "rc25": 2.2958357,
        "rp25": 1.9725,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "6140",
@@ -1773,7 +2436,8 @@
        "p25": 0.5655,
        "rc25": 0.015435,
        "rp25": 0.0018,
-       "text": []
+       "text": [],
+       "textPages": []
       }
      ]
     },
@@ -1815,6 +2479,35 @@
       "Al Centro Esposizioni, e con il Capannone Pregassona, sono stati condonati spazi a 9 eventi per un contributo di CHF 141'773.15 (IVA inclusa) e concessa la gratuità a 124 eventi che includono un utilizzo gratuito all’anno per le associazioni no-profit e l’occupazione di un giorno alla settimana come da convenzione da parte dell’Associazione Tavolino Magico. Il ricavo complessivo degli “Affitti sale condonati” (262200.44729000) del Settore Fiere e congressi è di CHF 355'784.73, che equivale a minori ricavi di CHF 44'215.27 rispetto ai CHF 400'000.-- preventivati, che si rispecchiano in minori costi dello stesso importo sul conto Affitti condonati 26910.36363202. Con questo risparmio è stato raggiunto e largamente superato l’obiettivo richiesto quale misura di risanamento finanziario che prevedeva una riduzione di CHF 10'000.-- per il 2025.",
       "Rispetto al Preventivo si registra una minore spesa nei consumi energetici in particolare legati al “Consumo acqua immobili” (31200000) di CHF 55'663.85 e al “Consumo energia elettrica” (31200010) di CHF 19'528.73. Per il conto “Tasse rifiuti e canalizzazioni” (31200100) è stato registrato un maggior costo di CHF 17'469.76. I minori costi di CHF 64'966.15 del conto “Macchine, apparecchiature, attrezzi, veicoli” (31110000) sono legati a minori acquisti e sostituzione di equipaggiamento tecnico in particolare al Palazzo dei Congressi. Questo risparmio ha coperto i maggiori costi di CHF 65'284.99 sul conto “Manutenzione e abbon. di servizio per immobili” (31440000) legati a interventi straordinari come la sostituzione del piano chiavi al Palazzo dei Congressi, i lavori preparatori per la sostituzione delle sedute della Sala A del Palazzo dei Congressi, la sostituzione dell’allacciamento gas e acqua al Palazzo dei Congressi da parte di AIL e il noleggio di climatizzatori per il Centro Esposizioni. Anche il conto “Manutenzione macchine, apparecchiature e impianti” (31510000) registra minori uscite pari a CHF 28'253.76. La provvigione di CHF 30'000.-- prevista a preventivo nel conto “Concessione beni amministrativi” (41200400) a consuntivo è stata correttamente rilevata sul conto “Commissioni e provvigioni” (43090200) su cui risulta una maggiore entrata di CHF 55'202.30 rispetto ai CHF 50'000.-- preventivati. Il maggiore ricavo di CHF 88'266.80 del conto “Rimborso spese varie” (42600101) va a compensare parzialmente il maggiore costo di CHF 147'592.90 degli “Stipendi al personale: non di ruolo” che consiste in un maggior impiego di personale ausiliario dovuto alle supplenze per diverse assenze prolungate. Si sono registrati minori costi di CHF 14'722.61 sul conto “Spese promozionali e di comunicazione” (31990000) e di CHF 29'469.31 sul conto “Spese varie da rifatturare” (31992000), comunque largamente coperti dal conto “”Rimborso prestazioni diverse a terzi”"
      ],
+     "textPages": [
+      213,
+      213,
+      213,
+      213,
+      213,
+      213,
+      213,
+      214,
+      214,
+      214,
+      214,
+      214,
+      214,
+      214,
+      214,
+      215,
+      215,
+      215,
+      215,
+      215,
+      215,
+      215,
+      215,
+      216,
+      216,
+      217,
+      217
+     ],
      "centres": [
       {
        "code": "6200",
@@ -1825,7 +2518,8 @@
        "p25": 1.61833,
        "rc25": 0,
        "rp25": 0.003,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "6210",
@@ -1836,7 +2530,8 @@
        "p25": 6.70579,
        "rc25": 2.50732038,
        "rp25": 1.9028,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "6211",
@@ -1847,7 +2542,8 @@
        "p25": 0.49171,
        "rc25": 0.40500454999999996,
        "rp25": 0.376,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "6212",
@@ -1858,7 +2554,8 @@
        "p25": 0.638266,
        "rc25": 1.11809705,
        "rp25": 1.0954,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "6220",
@@ -1869,7 +2566,8 @@
        "p25": 4.19981,
        "rc25": 2.72178563,
        "rp25": 2.6822,
-       "text": []
+       "text": [],
+       "textPages": []
       }
      ]
     },
@@ -1886,7 +2584,6 @@
       "I contributi di legge localizzati in questo Dicastero sono quelli relativi ai versamenti alle varie organizzazioni turistiche, comprensivi di quelli calcolati sul numero di pernottamenti. I contributi volontari sono invece relativi ai versamenti a favore di associazioni, progetti, eventi o manifestazioni in ambito culturale, sportivo o turistico-congressuale e sono suddivisi in centri di costo, per competenza di area di Divisione. Questi sostegni finanziari sono erogati anche in base al Regolamento per l’erogazione dei contributi comunali a terzi, del 30 giugno 2015.",
       "Il contributo corrisposto a Lugano Region, che vede un leggero incremento rispetto al preventivo e al consuntivo 2024, riflette l’evoluzione posistiva dei dati (numero pernottamenti e forfait incassati).",
       "Il fabbi sogno di consuntivo ammonta a CHF 18'517'573.06 e risulta quindi inferiore di CHF 639'316.94 rispetto a quello del preventivo, ma superiore di CHF 85'763.88 in confronto al risultato dell’esercizio 2024. Il dettaglio che segue, ripreso dal conto economico, evidenzia gli scostamenti per ogni singola voce del centro di responsabilità ed è accompagnato, per le differenze più significative, da opportune osservazioni:",
-      "26 910 Altri Contributi 18’547’108.06 19’187’290.00 -640’181.94 -3.34% 18’463’869.18 83 ’238.88 0.45% 31309900 Tasse sociali 26’330.98 24’800.00 1’ 530.98 6.17% 24’557.73 1’773.25 7.22% 36121900 Contributo: Ente autonomo LAC Lugano Arte Cultura 9’ 450’000.00 9’450’000.00 0.00 0.00% 8’416’667.00 1’033’333.00 12 .28% 36121901 Contributo variabile: Ente Autonomo LAC Lugano Arte Cultura 496’332.60 1’016’100.00 -519’767.40 -51.15% 337’000.00 159’332.60 47.28% 36321500 Contributi per Centro Sportivo Capriasca 1’000.00 2’000.00 -1’000.00 -5 0.00% 2’000.00 -1’000.00 -50.00% 36363000 Cultura 634’144.70 638’350.00 -4 ’205.30 -0.66% 734’320.10 -100’175.40 -13.64% 36363001 Contributo Fondazione Museo d'Arte Svizzera Italia 3’300’000.00 3’300’000.00 3’300’000.00 36363002 Contributo Fondazione culture e musei 1’680’000.00 1’680’000.00 1’680’000.00 36363003 Festival Cinema di Locarno 20’000.00 20’000.00 20’000.00 36363004 Fondazione Orchestra Svizzera Italiana 750’000.00 750’000.00 729’958.00 20’042.00 2.75% 36363005 Fonoteca Nazionale Svizzera 170’000.00 170’000.00 170’000.00 36363006 Filarmoniche 305’500.00 305’500.00 305’500.00 36363007 Istituto Svizzero di Roma 45’000.00 45’000.00 45’000.00 36363008 Contributo a LuganoMusica 1’000’000.00 -1’000’000.00 -100.00% 36363009 Compagnia Daniele Finzi Pasca 250’000.00 250’000.00 250’000.00 36363100 Manifestazioni ed eventi a carttere sportivo 116’094.35 138’500.00 -22’405.65 -16.18% 121’350.00 -5’255.65 -4.33% 36363101 Società sportive: movimenti giovanlli 100’000.00 100’000.00 11 8’377.00 -18’377.00 -15.52% 36363102 Associazioni sportive 196’297.00 148’540.00 47’757.00 32.15% 133’382.15 62’914.85 47.17% 36363200 Attività e associazioni di tempo libero 324’138.85 328’500.00 -4’361.15 -1.33% 332’082.05 -7’943.20 -2.39% 36363201 Sostegno ad eventi congressuali e espositivi 268’000.00 330’000.00 -62’000.00 -18.79% 265’000.00 3’000.00 1.13% 36363202 Palazzo dei Congressi e P.Conza: affitti condonati 355’784.73 400’000.00 -44’215.27 -11.05% 403’027.50 -47’242.77 -11.72% 36363901 LAC - affitti condonati 7’604.85 20’000.00 -12’395.15 -6 1.98% 14’047.65 -6 ’442.80 -4 5.86% 36369000 Contributi volontari a enti e organiz. turistiche 50’880.00 70’000.00 -19’120.00 -27.31% 61’600.00 -10’720.00 -17.40% 42600101 Rimborso spese varie 400.00 -400.00 -100.00% 46310200 Rimborsi dal Cantone: Legge sostegno alla cultura 29’535.00 30’000.00 -465.00 -1.55% 32’060.00 -2’525.00 -7.88%",
       "Conto 36121901 Contributo variabile: Ente Autonomo LAC Lugano Arte e Cultura",
       "Il mandato di prestazione per la gestione del LAC (2024-2028) prevede anche il versamento di un contributo variabile finalizzato alla copertura dei costi del carovita e dell’elettricità. L’importate risparmio conseguito è da ricondurre a minori oneri che il LAC ha dovuto sopportare.",
       "Conto 36363100 Manifestazioni ed eventi a carattere sportivo (CHF -22'405.65) Il risparmio realizzato è da imputare a misure di risparmio.",
@@ -1895,6 +2592,19 @@
       "Conto 36363202 Palazzo dei congressi e P. Conza: affitti condonati (CHF -44'215.27) La flessione del costo è riconducibile all’attuazione di misure per il contenimento della spesa.",
       "Conto 36363901 LAC – affitti condonati (CHF -12'395.15) Il risparmio conseguito è dovuto alla minor richiesta di condoni per la pigione delle sale del LAC, oltre al fatto che, a causa delle misure di risparmio, la cifra a preventivo per questo tipo di contributo è passata da CHF 60'000.-- nel 2023, a CHF 40'000.-- nel 2024 e a CHF 20'000.-- nel 2025. Dal 2026 il conto 36363901 sarà estinto e la possibilità di chiedere un sostegno per l’affitto della sale del LAC per iniziative culturali annullato.",
       "Conto 36369000 Contributi volontari a enti e organizzazioni turistiche (CHF -19'120.--) Il minor costo registrato è dovuto principalmente a una diversa ripartizione dei costi con Lugano Region per la promozione turistica della Città."
+     ],
+     "textPages": [
+      218,
+      218,
+      218,
+      219,
+      219,
+      219,
+      219,
+      219,
+      219,
+      220,
+      220
      ],
      "centres": [
       {
@@ -1906,7 +2616,8 @@
        "p25": 0.36,
        "rc25": 0,
        "rp25": 0,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "6910",
@@ -1917,7 +2628,8 @@
        "p25": 19.18729,
        "rc25": 0.029535,
        "rp25": 0.0304,
-       "text": []
+       "text": [],
+       "textPages": []
       }
      ]
     }
@@ -1953,6 +2665,14 @@
       "Nel complesso, il consuntivo 2025 è leggermente inferiore al Preventivo 2025, marcando una spesa inferiore di circa CHF 189’553 (-3.43%) e maggiori ricavi per circa CHF 146’110 (+5.78%), per un fabbisogno globale di circa CHF 335'664 (-11.22%) inferiore al Preventivo. Tale situazione è però da ricondurre a singole situazioni puntuali. Riguardo alle spese, si segnala la riduzione della voce per pubblicazioni, stampati e inserzioni (31020000) da ricondurre a nuove modalità di pubblicazione in forma fortemente ridotta degli avvisi relativi a varianti di PR, che ha permesso di ridurre le uscite di circa CHF 26'917 (-56%) rispetto al preventivo. Questo approccio è stato dettato anche dalla riduzione di CHF 10'000 del preventivo per misure di risparmio sulla voce di spesa. Nell’ambito degli onorari per consulenti esterni e periti (31320000), vi era la necessità di contenere i costi di CHF 115'000 per motivi di risparmio. Ciò è stato possibile dilazionando i lavori previsti (rinviando compiti) e internalizzando al contempo il più possibile i lavori, giungendo ad una riduzione di CHF 127'279 (-32.64%) rispetto al preventivo. Sulla stessa linea e per gli stessi motivi il contenimento delle spese per prestazioni di terzi non preventivabili (31329000) (CHF -37'176, -37.18%), soggetto a misure di risparmio per CHF 30'000. Da segnalare, infine, che nell’ambito del riversamento al FER (35005000) vi è stato un aumento di CHF 94'586 (+3.94%) grazie ad un maggior contributo ricevuto dalla Città.",
       "Si richiama la decisione del Consiglio comunale sul MMN 10720 del 29.10.2020 con la quale era stato definito un preventivo di spesa annuo (gestione corrente) di CHF 150'000, nel frattempo ridotto a CHF 100'000, per far fronte al finanziamento di mandati a terzi necessari alle attività della DPAM non preventivabili (conto 31329000 Prestazioni di terzi non preventivabili). Il Consiglio comunale aveva espresso la volontà di tenere separata questa voce allo scopo di facilitarne un monitoraggio. In tal senso si informa che le spese per il 2025 riconducibili a tale conto sono da imputare principalmente ai seguenti progetti: accertamento del bosco a contatto con la zona edificabile di Davesco-Soragno; consulenze giuridiche e peritali nell’ambito di procedure di contenzioso e di plusvalore pianificatorio; compenso agricolo relativo a una variante a Barbengo (bacino AAP). Sul fronte dei ricavi, le maggiori entrate sono da ricondurre principalmente alle entrate varie (43090900) grazie al recupero presso l’AAP del compenso agricolo di cui si è detto in precedenza e a partecipazioni (sponsor) per il progetto di nebulizzatore presso il parco al Torchio di Viganello (CHF +80'454 rispetto al preventivo). Come detto in precedenza, il Contributo FER (46310100) ha avuto maggiori incassi per CHF 94'586, mentre si segnala il mancato incasso dei CHF 70'000 per la ridistribuzione della tassa sul CO2: a partire dal 2025, i gestori con impegno di riduzione a livello federale sono esentati dalla tassa sul CO2ed esclusi dalla relativa ridistribuzione. Poiché tali gestori non erano ancora noti al momento della ridistribuzione 2025, questa è stata prorogata al 2026 e avverrà contemporaneamente a quella relativa al 2026. La base per queste due ridistribuzioni sarà la massa salariale 2024. Rispetto al Consuntivo 2024, quello del 2025 registra minori spese per CHF 134'868 (-2.47%) e maggiori ricavi per CHF 109’535 (+4.27%), portando l’esercizio complessivo 2025 (fabbisogno) con una diminuzione di CHF 244’403 (-8.42%) rispetto al Consuntivo 2024. Sul fronte delle spese per beni e servizi vi è stata una forte riduzione (-31% circa) equivalente a circa CHF -211'123. Benché vada sempre valutata la fluttuazione annuale dei costi dovuta alla chiusura di mandati che si protraggono su più anni, il 2025 è stato fortemente influenzato dalle misure di risparmio delle spese correnti, che hanno impattato per un totale di CHF 155'000 sul gruppo 30 (circa il -23% rispetto al Preventivo 2025). A livello di singole voci di spesa, si segnalano i contenimenti di spesa sulle pubblicazioni e inserzioni (3102000) grazie alle misure già indicate in precedenza e ad una leggera diminuzione dei progetti pubblicati, la riduzione di circa il 38% delle spese per onorari e consulenze (31320000), equivalenti a CHF -162'834 e la riduzione di circa il 40% delle spese non preventivabili (31329000) per ulteriori CHF -41'276. Si richiama altresì un aumento di spese legate al fondo FER (35005000) grazie a maggiori riversamenti ricevuti dalla Città rispetto al 2024. Le motivazioni sono già state descritte in precedenza in rapporto alle differenze con il Preventivo 2025. Da segnalare infine che il maggior ricavo rispetto al 2024 nell’ambito del gruppo 43 è dovuto agli incassi straordinari segnalati in precedenza."
      ],
+     "textPages": [
+      221,
+      222,
+      223,
+      223,
+      223,
+      224
+     ],
      "centres": []
     },
     {
@@ -1980,6 +2700,22 @@
       "*Somma conti 42100002 (Tasse approvazione progetti) + 42100003 (Tasse estratti ufficiali catasto",
       "Settore Controllo cantieri Nel 2025 sono stati rilasciati oltre 588 permessi di inizio lavori; le abitabilità sono state 431 con una diminuzione del 5% circa rispetto all’anno precedente. Queste procedure devono seguire tempestivamente le richieste che giungono alla Divisione da parte di progettisti o proprietari, che necessitano a loro volta delle necessarie autorizzazioni per l’utilizzo degli spazi."
      ],
+     "textPages": [
+      225,
+      225,
+      225,
+      225,
+      226,
+      226,
+      226,
+      226,
+      226,
+      226,
+      227,
+      227,
+      227,
+      227
+     ],
      "centres": []
     },
     {
@@ -1992,14 +2728,16 @@
      "rc25": null,
      "rp25": null,
      "text": [
-      "27900 Contributi di legge 16’681’529.50 17’415’000.00 -733’470.50 -4.21% 16’003’323.75 678’205.75 4.24% 36311000 Commissione Regionale dei Traporti 68’380.50 70’000.00 -1’619.50 -2.31% 67’244.70 1’135.80 1.69% 36311010 Cantone: Comunità Tariffale 6’188’484.00 6’390’000.00 -201’516.00 -3.15% 5’580’994.00 607’490.00 10.88% 36311020 Contributo linee urbane d'importanza cantonale 6’306’166.00 6’485’000.00 -178’834.00 -2.76% 6’218’413.00 87’753.00 1.41% 36340000 Linee locali di trasporto pubblico 4’118’499.00 4’470’000.00 -351’501.00 -7.86% 4’136’672.05 -18’173.05 -0.44%",
-      "42400000 Tasse d'uso e per prestazioni di servizio 770.00 600.00 170.00 28.33% 730.00 40.00 5.48% 46121003 Rimborsi da Comuni per linee locali 30’000.00 30’000.00 30’000.00",
       "363 11010 Cantone: Comunità tariffale Il contributo in questione comprende la quota comunale per la Comunità Tariffale (Preventivo 2025 CHF 1’190'000.--) e il finanziamento del trasporto pubblico d’importanza cantonale (Preventivo 2025 CHF 5’200'000.--). Il Consuntivo finale della partecipazione risulta essere superiore a quanto preventivato per un importo di CHF 452'611.-- (per quanto attiene al contributo alla Comunità Tariffale) e a un minor onere rispetto a quanto previsto per un importo di CHF 654’127.-- (per quanto attiene al contributo al finanziamento del trasporto pubblico d’importanza cantonale). Per quanto attiene al contributo relativo alla Comunità Tariffale, lo stesso è stato di CHF 1'642’611.--, registrando un importante scostamento per rapporto a quanto preventivato sulla base dei dati forniti dal Cantone in sede di preventivo. Dai dati cantonali ricevuti, questo scostamento è giustificato dal fatto che a consuntivo il finanziamento della CTA è stato di CHF 7.2 mio, a fronte di un preventivo di CHF 5.2 mio. Tale differenza è principalmente riconducibile a minori introiti CTA effettivamente realizzati. Inoltre, l’aggiornamento della chiave di riparto degli introiti comunitari 2025/2026 ha comportato un incremento significativo delle quote attribuite alle linee non indennizzate, su tutte quella per il traffico a lunga distanza delle FFS, determinando una riduzione del 14% degli introiti sulla cifra d’affari delle imprese di trasporto. Inoltre, la crescita dell’utenza stimata al +9% tra il 2024 e il 2025, si è attestata in realtà intorno al +4%. In merito all’importante contenimento del contributo legato al finanziamento del trasporto pubblico di importanza cantonale, dai dati comunicati dalla Sezione della Mobilità cantonale, è risultato che il costo complessivo cantonale, preventivato in CHF 26.4 mio sia infine risultato essere di soli CHF 23.4 mio.",
       "36311020 Contributo linee urbana d’importanza cantonale Questo contributo versato direttamente alla TPL SA Lugano risulta essere inferiore al P2024 di CHF 178’834.--. Il minor costo è legato all’ammontare del contributo a saldo 2025, risultato essere inferiore a quanto previsto. 36340000 Linee locali di trasporto pubblico In questo caso il minor costo di CHF 351'501.-- è da ricondurre al minor esborso, rispetto a quanto preventivato, riconosciuto alla TPL SA Lugano quale indennità per le linee comunali, compresi i costi di gestione della Funicolare della stazione e la linea 16 Besso/Breganzona/Muzzano.",
-      "27910 Altri Contributi 2’268’876.51 2’338’610.00 -69’733.49 -2.98% 2’585’890.59 -317’014.08 -12.26% 31300201 Acquisto carte giornaliere di trasporto 313’405.00 -313’405.00 -100.00% 31309900 Tasse sociali 16’194.45 16’310.00 -115.55 -0.71% 16’081.04 113.41 0.71% 31372100 IVA forfetaria 931.15 -931.15 -100.00% 36311000 Commissione Regionale dei Traporti 210.00 300.00 -90.00 -3 0.00% 210.00 0.00 0.00% 36341000 Contributo a TPL per gestione Park & Ride 825’664.56 850’000.00 -24’335.44 -2.86% 876’259.05 -50’594.49 -5.77% 36350000 Contrib. a impr. priv. di trasp. e imp.di risalita 12’000.00 20’000.00 -8’000.00 -40.00% 12’000.00 36363000 Cultura 10’000.00 10’000.00 10’000.00 36372000 Sovvenzioni: trasporti pubblici, mobilità sost 1’268’941.20 1’100’000.00 168’941.20 15.36% 1’227’216.55 41’724.65 3.40% 36372001 Abbonamenti arcobaleno aziendali 39’614.00 36’000.00 3’ 614.00 10 .04% 46’596.60 -6’982.60 -14.99% 36372100 Contributi per affitto parcheggi Park & Ride 4’726.30 6’000.00 -1’273.70 -21.23% 4’447.20 279.10 6.28% 36373000 Incentivi a privati - efficienza energetica (FER) 91’526.00 300’000.00 -208’474.00 -69.49% 78’744.00 12’782.00 16.23%",
-      "42500500 Vendita carte giornaliere di trasporto 304’127.00 -304’127.00 -100.00% 43090200 Commissioni e provvigioni 17’507.70 15’000.00 2’507.70 16.72% 15’018.50 2’489.20 16.57% 45005000 Prelievi dal fondo FER 1’376’682.20 1’000’000.00 37 6’682.20 37.67% 1’078’744.00 297’938.20 27 .62%",
       "36341000 Contributo a TPL per gestione Park & Ride Minori del previsto gli oneri derivanti dal contributo alla TPL per la gestione dei P&R (CHF -24'335.44 rispetto al P2025, CHF -50'594.49 rispetto al C2024) a seguito della diminuzione della partecipazione (dal 100% al 56%) ai costi di gestione dell’autosilo privato presso la Resega. 36372000 Sovvenzioni: trasporti pubblici, mobilità sostenibile In aumento sia rispetto al P2025 (CHF +168'941.20) sia rispetto al C2024 (CHF +41'724.65) le sovvenzioni richieste da cittadini che acquistano abbonamenti annuali Arcobaleno, ciò che può essere interpretato come una buona risposta del servizio offerto da parte della popolazione.",
       "36373000 Incentivi a privati – efficienza energetica (FER), 45005000 Prelievi dal fondo FER Minori sia rispetto al P2025 ma in linea con il C2024 gli incentivi a privati – efficienza energetica (FER) (CHF -208’474.--, rispettivamente CHF +12’782). In crescita per contro i prelievi dal fondo (CHF +376'682.20 rispetto al P2025 e CHF +297'938.20 rispetto al C2024) in particolare per la copertura delle spese per il sovvenzionamento degli abbonamenti annuali Arcobaleno. 31300201 Acquisto carte giornaliere di trasporto / 42500500 Vendita carte giornaliere di trasporto A partire dal 2025 gli acquisti/vendite di carte giornaliere di trasporto è rilevata su un conto di bilancio; sino al 31.12.2024 la stessa era registrata sui presenti conti di gestione corrente."
+     ],
+     "textPages": [
+      228,
+      229,
+      229,
+      230
      ],
      "centres": [
       {
@@ -2011,7 +2749,8 @@
        "p25": 17.415,
        "rc25": 0.03077,
        "rp25": 0.0306,
-       "text": []
+       "text": [],
+       "textPages": []
       },
       {
        "code": "7910",
@@ -2022,7 +2761,8 @@
        "p25": 2.33861,
        "rc25": 1.3941899,
        "rp25": 1.015,
-       "text": []
+       "text": [],
+       "textPages": []
       }
      ]
     }

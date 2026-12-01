@@ -212,9 +212,9 @@ let cupola: any;
   const org = {
     slices: ORG.depts.map((d: any) => ({ key: `d${d.n}`, code: String(d.n), name: { it: d.name, en: d.name }, account: { it: `Dicastero ${d.n} – ${d.name}`, en: `Department ${d.n} – ${d.name}` }, short: { it: DEPT_SHORT[d.n - 1][0], en: DEPT_SHORT[d.n - 1][1] },
       hue: DEPT_HUE[d.n - 1], p25: d.p25, c25: d.c25, rp25: d.rp25, rc25: d.rc25, pct: pctOf(d.p25, d.c25), trend: null, facts: [] })),
-    groups: ORG.depts.flatMap((d: any) => d.divisions.map((v: any) => ({ code: v.code, label: v.name.replace(/^CONTRIBUTI DEL DICASTERO .*/, "Contributi del dicastero"), p25: v.p25, c25: v.c25, rp25: v.rp25, rc25: v.rc25, text: v.text, page: v.page }))),
+    groups: ORG.depts.flatMap((d: any) => d.divisions.map((v: any) => ({ code: v.code, label: v.name.replace(/^CONTRIBUTI DEL DICASTERO .*/, "Contributi del dicastero"), p25: v.p25, c25: v.c25, rp25: v.rp25, rc25: v.rc25, text: v.text, textPages: v.textPages ?? [], page: v.page }))),
     lines: ORG.depts.flatMap((d: any) => d.divisions.flatMap((v: any) => (v.centres.length ? v.centres : [v]).filter((c: any) => c.c25 || c.p25)
-      .map((c: any) => ({ code: c.code, label: c.name.replace(/^CONTRIBUTI DEL DICASTERO .*/, "Contributi del dicastero"), p25: c.p25, c25: c.c25, rp25: c.rp25, rc25: c.rc25, text: c.text ?? [], kind: c.kind, page: c.page })))),
+      .map((c: any) => ({ code: c.code, label: c.name.replace(/^CONTRIBUTI DEL DICASTERO .*/, "Contributi del dicastero"), p25: c.p25, c25: c.c25, rp25: c.rp25, rc25: c.rc25, text: c.text ?? [], textPages: c.textPages ?? [], kind: c.kind, page: c.page })))),
     source: ORG.source, note: ORG.note,
   };
   const orgTotal = org.lines.reduce((t: number, l: any) => t + l.c25, 0);

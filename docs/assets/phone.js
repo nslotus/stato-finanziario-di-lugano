@@ -466,7 +466,7 @@
   const sheetKey = (s) => `${lang}|${mode}|${s.code}|${txRaw}|${txBasis}`;
   function openSheet(s) {
     if (sheetCode === sheetKey(s) && !sheet.hidden) return;
-    const t = T[lang], g = groupOf(s.code), own = s.text?.length ? [t.say, s.text[0]] : g && g.code !== s.code && g.text?.length ? [t.sayDiv, g.text[0]] : null;
+    const t = T[lang], g = groupOf(s.code), own = s.text?.length ? [t.say, s.text[0], s.textPages?.[0]] : g && g.code !== s.code && g.text?.length ? [t.sayDiv, g.text[0], g.textPages?.[0]] : null;
     const fresh = sheet.hidden;
     sheet.style.setProperty("--hue", s.f.hue);
     sheet.innerHTML = `<div class="sh-dim" data-close></div>
@@ -476,7 +476,7 @@
         <h2 id="sh-h"><i>${s.code}</i>${esc(L(s.label))}${cantTag(s)}</h2>
         <div class="dev ${side(s.p)}">${devText(s)}<small>${s.p == null || s.only ? "" : onBudget(s) ? (mode === "chf" ? t.onLineChf : t.onLine) : s.p >= 0 ? t.over : t.under}</small></div>
         ${bars(s.b, s.c)}${nums(s.b, s.c, s.rb, s.rc, s.rnote, true)}${txSheetLine(s)}${cantHtml(s)}
-        ${s.whyNet ? whyHtml(s, 420, true, s.whyNet, T[lang].whyNet) : ""}${s.why ? whyHtml(s, 420) : own ? `<p class="say"><b>${own[0]}</b>«${esc(own[1].length > 420 ? own[1].slice(0, 418) + "…" : own[1])}»</p>` : ""}
+        ${s.whyNet ? whyHtml(s, 420, true, s.whyNet, T[lang].whyNet) : ""}${s.why ? whyHtml(s, 420) : own ? `<p class="say"><b>${own[0]}</b>«${esc(cutWords(own[1], 420))}»${pageOf(own[2])}</p>` : ""}
         ${pagesOf(s)}
         <details class="mini"><summary>${t.sources}</summary>${srcHtml(V.source, view === "fn" ? s.code : null)}</details>
         <button class="ph-cta" data-full>${P().full} →</button>

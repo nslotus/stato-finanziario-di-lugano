@@ -17,6 +17,16 @@ const PAGES = { from: 87, to: 232, deptTable: 233, deptYield: 40 };
 const DEPTS = ["Istituzioni", "Consulenza e gestione", "Immobili", "Sicurezza e spazi urbani", "Formazione, Socialità e Sostegno", "Cultura, Sport ed Eventi", "Sviluppo territoriale"];
 const MONEY = /^-?\d{1,3}(?:’\d{3})*\.\d\d$/;
 const num = (s: string) => Number(s.replace(/[’'\s]/g, ""));
+// amounts written without "CHF" (or "CHF +", "CHF -") before them, as in the City's tables ("16’681’529.50", "-733’470.50", "4.21" before a space);
+// the prose writes "CHF 591'684.29". A printed line with three or more of these, or two with thousands separators or a
+// percentage beside them, and little text is a table row, not prose ("occupato 9.22 unità … contro le 10.40" stays prose).
+const BARE = /(?<!CHF\s?[+\-–]?\s?)(?<![\d’'.+\-–])-?\d{1,3}(?:[’']\s?\d{3})+\.\d\d(?!\d)|(?<!CHF\s?[+\-–]?\s?)(?<![\d’'.+\-–])-?\d{1,3}\.\d\d(?=\s|$)(?!\s?(?:mio|%))/g;
+export const isTableRow = (t: string) => {
+  const bare = t.match(BARE) ?? [];
+  const words = t.replace(BARE, " ").replace(/-?\d+(?:[.,]\d+)?\s?%/g, " ").replace(/\d+/g, " ").match(/[A-Za-zÀ-ÿ’']{2,}/g) ?? [];
+  const pct = /-?\d+(?:\.\d+)?\s?%/.test(t);
+  return (bare.length >= 3 || (bare.length === 2 && (pct || bare.some((b) => /[’']/.test(b))))) && words.length <= 12;
+};
 const close = (a: number, b: number, what: string, tol = 0.015) => { if (Math.abs(a - b) > tol) fail(`${what}: ${a} vs ${b}`); };
 
 // rows where the City's printed difference does not equal actual − budget (checked by hand against the PDF; the
@@ -90,15 +100,16 @@ export async function dicasteri(src: Src) {
     for (const r of rows) { r.sort((a, b) => a.x - b.x); lines.push({ page: p, y: r[0].y, items: r, text: joinLine(r) }); }
   }
 
-  type Unit = { code: string; name: string; kind: string; page: number; table: Table | null; text: string[] };
+  // text: the City's paragraphs; textPages: the page each one starts on (the excerpt on a card cites it)
+  type Unit = { code: string; name: string; kind: string; page: number; table: Table | null; text: string[]; textPages: number[] };
   const depts: { n: number; name: string; heading: string; page: number; divisions: Map<string, Unit & { centres: Map<string, Unit> }> }[] = [];
   let dept: (typeof depts)[number] | null = null, div: (Unit & { centres: Map<string, Unit> }) | null = null, table: Table | null = null, cut = 385;
-  let subject: Unit | null = null, para: string[] = [], lastY = 0, lastPage = 0;
-  const flush = () => { if (para.length && subject) subject.text.push(para.join(" ").replace(/\s+/g, " ").replace(/(\w)- (\w)/g, "$1$2").trim()); para = []; };
+  let subject: Unit | null = null, para: string[] = [], paraPage = 0, lastY = 0, lastPage = 0;
+  const flush = () => { if (para.length && subject) { subject.text.push(para.join(" ").replace(/\s+/g, " ").replace(/(\w)- (\w)/g, "$1$2").trim()); subject.textPages.push(paraPage); } para = []; };
   const newDiv = (code: string, name: string, kind: string, page: number) => {
     if (!dept) fail(`${FILE} p. ${page}: division ${code} before any department`);
     let d = dept!.divisions.get(code);
-    if (!d) { d = { code, name, kind, page, table: null, text: [], centres: new Map() }; dept!.divisions.set(code, d); }
+    if (!d) { d = { code, name, kind, page, table: null, text: [], textPages: [], centres: new Map() }; dept!.divisions.set(code, d); }
     return d;
   };
 
@@ -122,7 +133,7 @@ export async function dicasteri(src: Src) {
         const had = div.centres.get(code);
         if (had && had.kind !== "pending") fail(`${FILE} p. ${ln.page}: centre ${code} twice`);
         if (had) Object.assign(had, { name: name.trim(), kind: kind.trim(), page: ln.page, table });
-        else div.centres.set(code, { code, name: name.trim(), kind: kind.trim(), page: ln.page, table, text: [] });
+        else div.centres.set(code, { code, name: name.trim(), kind: kind.trim(), page: ln.page, table, text: [], textPages: [] });
       }
       continue;
     }
@@ -135,6 +146,9 @@ export async function dicasteri(src: Src) {
       if (r) table.rows.set(code, r);
       continue;
     }
+    // a table row among the prose (an account with its amounts, or the Uscite/Entrate/Netto lines): not the City's words.
+    // Skipped without ending the paragraph: a table leaves a vertical gap, which ends it anyway (gap > 20 below)
+    if (x0 < 100 && dept && isTableRow(t)) continue;
     // prose: long lines at the margin with lower-case text; skip fixed headings and page numbers
     const bullet = /^[•▪●-] ?\S/.test(t), gap0 = ln.page === lastPage ? lastY - ln.y : 99;
     const wrapsBullet = para.length > 0 && /^[•▪●-]/.test(para[0]) && gap0 <= 16 && x0 < 100;
@@ -146,10 +160,11 @@ export async function dicasteri(src: Src) {
       if (cm && div?.centres.has(cm[1]) && para.length === 0) subject = div.centres.get(cm[1])!;
       else if (cm && div && /^\d{4}$/.test(cm[1]) && cm[1].startsWith(div.code) && para.length === 0) {
         // the centre's table may come after its text
-        if (!div.centres.has(cm[1])) div.centres.set(cm[1], { code: cm[1], name: cm[1], kind: "pending", page: ln.page, table: null, text: [] });
+        if (!div.centres.has(cm[1])) div.centres.set(cm[1], { code: cm[1], name: cm[1], kind: "pending", page: ln.page, table: null, text: [], textPages: [] });
         subject = div.centres.get(cm[1])!;
       }
       if (!subject) subject = div ?? null;
+      if (!para.length) paraPage = ln.page;
       para.push(t); lastY = ln.y; lastPage = ln.page;
       continue;
     }
@@ -157,6 +172,12 @@ export async function dicasteri(src: Src) {
   }
   flush();
   if (depts.length !== 7) fail(`${FILE}: ${depts.length} departments found, not 7`);
+  // no paragraph may carry a table: three or more amounts written without "CHF" (the City's prose always writes CHF)
+  for (const d of depts) for (const v of d.divisions.values()) for (const u of [v, ...v.centres.values()]) for (const t of u.text) {
+    const bare = t.match(BARE) ?? [];
+    if (u.textPages.length !== u.text.length) fail(`${FILE}: ${u.code} has ${u.text.length} paragraphs but ${u.textPages.length} pages`);
+    if (bare.length >= 3) fail(`${FILE}: the text of ${u.code} reads like a table (${bare.length} amounts without CHF): ${t.slice(0, 90)}…`);
+  }
 
   // checks and output
   const spend = (tb: Table | null, where: string) => {
@@ -176,7 +197,7 @@ export async function dicasteri(src: Src) {
       const centres = [...v.centres.values()].map((c) => {
         if (!c.table) fail(`${FILE}: centre ${c.code} has text but no table`);
         const s = spend(c.table, `${FILE} p. ${c.page}, centre ${c.code}`)!, r = c.table!.rows.get("4");
-        return { code: c.code, name: c.name, kind: c.kind, page: c.page, c25: mio(s.a), p25: mio(s.b), rc25: r ? mio(r.a) : 0, rp25: r ? mio(r.b) : 0, text: c.text };
+        return { code: c.code, name: c.name, kind: c.kind, page: c.page, c25: mio(s.a), p25: mio(s.b), rc25: r ? mio(r.a) : 0, rp25: r ? mio(r.b) : 0, text: c.text, textPages: c.textPages };
       });
       let s = spend(v.table, `${FILE} p. ${v.page}, division ${v.code}`);
       // a table without a revenue row has no revenue; a division without a table has unknown revenue
@@ -188,7 +209,7 @@ export async function dicasteri(src: Src) {
         if (rest.a < 0.05 && rest.b < 0.05) fail(`${FILE}: division ${v.code} no longer has a remainder; remove it from REMAINDER`);
         // its revenue is the division's less its centres', where the division prints revenue; otherwise unknown
         const rr = rv ? { a: rv.a / 1e6 - centres.reduce((t, c) => t + c.rc25, 0), b: rv.b / 1e6 - centres.reduce((t, c) => t + c.rp25, 0) } : null;
-        centres.push({ code: `${v.code}··`, name: "Resto della divisione, senza tabella per centro nel messaggio", kind: "remainder", page: v.page, c25: mio(rest.a), p25: mio(rest.b), rc25: rr ? rr.a : null as unknown as number, rp25: rr ? rr.b : null as unknown as number, text: [] });
+        centres.push({ code: `${v.code}··`, name: "Resto della divisione, senza tabella per centro nel messaggio", kind: "remainder", page: v.page, c25: mio(rest.a), p25: mio(rest.b), rc25: rr ? rr.a : null as unknown as number, rp25: rr ? rr.b : null as unknown as number, text: [], textPages: [] });
         notes.push(`division ${v.code}: CHF ${(rest.a / 1e6).toFixed(2)} mio actual (${(rest.b / 1e6).toFixed(2)} budget) not broken down by centre in the message`);
       } else if (s && centres.length) {
         close(sumC.a, s.a, `${FILE}: centres add up to division ${v.code} (actual)`, 0.05 * centres.length); close(sumC.b, s.b, `${FILE}: centres add up to division ${v.code} (budget)`, 0.05 * centres.length);
@@ -196,7 +217,7 @@ export async function dicasteri(src: Src) {
       }
       if (!s) { if (!centres.length) fail(`${FILE}: division ${v.code} has neither a table nor centres`); s = { a: sumC.a, b: sumC.b, d: sumC.a - sumC.b }; }
       const r = rv;
-      return { code: v.code, name: v.name, kind: v.kind, page: v.page, c25: mio(s.a), p25: mio(s.b), rc25: r ? mio(r.a) : null, rp25: r ? mio(r.b) : null, text: v.text, centres };
+      return { code: v.code, name: v.name, kind: v.kind, page: v.page, c25: mio(s.a), p25: mio(s.b), rc25: r ? mio(r.a) : null, rp25: r ? mio(r.b) : null, text: v.text, textPages: v.textPages, centres };
     });
     const row = deptRow(d.name), c25 = divisions.reduce((t, v) => t + v.c25, 0), p25 = divisions.reduce((t, v) => t + v.p25, 0);
     // the department table prints revenue (without the tax yield) next to spending: actual row[1], budget row[3]

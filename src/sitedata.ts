@@ -36,8 +36,8 @@ export function splitSite(site: any): More {
   // facts and texts keep an empty list in the first file, so the page can draw before the second one arrives
   for (const f of site.D.fns) more.fns[f.code] = take(f, ["facts"], () => []);
   for (const f of site.D.org.slices) more.slices[f.code] = take(f, ["facts"], () => []);
-  for (const g of site.D.org.groups) more.orgGroups[g.code] = take(g, ["text"], () => []);
-  for (const l of site.D.org.lines) more.orgLines[l.code] = take(l, ["text"], () => []);
+  for (const g of site.D.org.groups) more.orgGroups[g.code] = take(g, ["text", "textPages"], () => []);
+  for (const l of site.D.org.lines) more.orgLines[l.code] = take(l, ["text", "textPages"], () => []);
   return more;
 }
 
