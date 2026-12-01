@@ -229,10 +229,11 @@
       <h1 class="ph-h">${esc(x.title)}</h1>
       <p class="ph-sub">${esc(x.lede)}</p>
       <label class="ph-sub" for="tx-amt">${esc(x.amountLabel)}</label>
-      <div class="ph-amt"><span>CHF</span><input id="tx-amt" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="${esc(x.amountPlaceholder)}" aria-describedby="tx-help tx-msg" value="${esc(txRaw)}"></div>
+      <div class="tx-field"><div class="ph-amt"><span>CHF</span><input id="tx-amt" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="${esc(x.amountPlaceholder)}" aria-describedby="tx-help tx-msg" value="${esc(txRaw)}"></div>
+        <button class="tx-clear" data-txclear${txRaw ? "" : " hidden"}>${esc(x.clear)}</button></div>
       <p class="small">${esc(x.privacy)}</p>
       <p class="small" id="tx-help">${esc(x.amountHelp)}</p>
-      <div class="ph-presets">${x.presets.map((v) => `<button data-txamt="${v}" aria-pressed="false">${n(v, 0)}</button>`).join("")}<button data-txclear>${esc(x.clear)}</button></div>
+      <div class="ph-presets">${x.presets.map((v) => `<button data-txamt="${v}" aria-pressed="false">${n(v, 0)}</button>`).join("")}</div>
       <p class="small" id="tx-msg"></p>
       <p id="tx-live" class="sr" aria-live="polite" aria-atomic="true"></p>
       <p class="tx-disc">${esc(x.disclaimer)}</p>
@@ -267,6 +268,7 @@
     if (got.alert) msg.setAttribute("role", "alert"); else msg.removeAttribute("role");
     msg.textContent = got.alert ?? got.hint ?? x.echo(n(got.value, 2));
     if (got.alert) inp.setAttribute("aria-invalid", "true"); else inp.removeAttribute("aria-invalid");
+    main.querySelector("[data-txclear]").hidden = !inp.value;   // Cancella only while the field holds something
     for (const b of main.querySelectorAll("[data-txamt]")) b.setAttribute("aria-pressed", String(got.value === +b.dataset.txamt));
     if (got.value == null) txQuiet();
     // the split needs data/tax.js, loaded the first time this screen is drawn; if it cannot load, the result slot says so

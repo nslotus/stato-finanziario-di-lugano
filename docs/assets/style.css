@@ -431,6 +431,7 @@ body.phone #focus { background: var(--night); }
 .ph-amt input { flex: 1; min-width: 0; border: 0; background: none; color: var(--ink); font: 400 2.1rem/1.1 var(--serif); }
 .ph-amt input:focus { outline: none; }
 .ph-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+body.wide .ph-amt { max-width: 28rem; }
 .fr-rows { display: grid; gap: 14px; }
 .fr-h { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
 .fr-h b { font-weight: 500; white-space: nowrap; }
@@ -444,6 +445,11 @@ body.phone #focus { background: var(--night); }
 .tx .ph-amt input { font-size: max(16px, 2.1rem); min-height: 44px; }
 .tx .ph-amt input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tx .ph-presets button { min-width: 44px; min-height: 44px; padding: 10px 14px; }
+/* Cancella: a text control under the field on a phone, beside it on a wide screen (hidden while the field is empty) */
+.tx-field { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.tx-field .ph-amt { flex: 1 1 100%; min-width: 0; }
+body.wide .tx-field .ph-amt { flex: 1 1 18rem; }
+.tx-clear { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; padding: 10px 4px; border: 0; background: none; color: var(--accent); font: 500 14px/1.2 var(--sans); text-decoration: underline; text-underline-offset: 2px; }
 .tx .seg > .sr { display: block; }
 .tx-disc { padding: 10px 12px; border-left: 2px solid var(--accent); background: rgba(255, 217, 160, 0.06); font-size: 14px; color: #dfe4f3; }
 .tx-err { color: #ffb3a1; font-size: 13.5px; }
@@ -558,7 +564,7 @@ body.wide #ph-hint { z-index: 11; left: auto; right: 16px; transform: none; bott
   .ph-screen.tx > *, .tx-body > *, .tx-src > * { margin: 0 0 3mm; }
   /* Le mie imposte: what was entered stays as the "read as" line; the field, presets, toggles, privacy and help lines, the
      share button and the on-screen disclaimer go (the disclaimer prints once, in the sources block) */
-  .tx label[for="tx-amt"], .tx .ph-amt, .tx #tx-help, .tx #tx-help ~ .ph-presets, .tx .ph-amt + .small, .tx .tx-toggles, .tx-share, .tx-link, .tx .tx-disc { display: none !important; }
+  .tx label[for="tx-amt"], .tx .tx-field, .tx #tx-help, .tx #tx-help ~ .ph-presets, .tx .tx-field + .small, .tx .tx-toggles, .tx-share, .tx-link, .tx .tx-disc { display: none !important; }
   .tx, .tx * { color: #000 !important; background: transparent !important; box-shadow: none !important; text-shadow: none !important; }
   .tx .tag-cant { border-color: #000 !important; }
   .tx-table { width: 100%; }
