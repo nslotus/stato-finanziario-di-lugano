@@ -367,6 +367,8 @@ body.phone #focus { background: var(--night); }
 #phone { position: fixed; inset: 0; z-index: 5; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; background: var(--night);
   padding: 0 16px calc(env(safe-area-inset-bottom, 0px) + 100px); }
 #phone button, #ph-sheet button, .ph-tabs button { backdrop-filter: none; }
+/* a control reached with Tab or Shift+Tab is scrolled clear of the sticky header and the tab bar, not under them */
+#phone { scroll-padding: calc(env(safe-area-inset-top, 0px) + 76px) 0 calc(env(safe-area-inset-bottom, 0px) + 76px); }
 .ph-top { position: sticky; top: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-inline: -16px;
   padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px 10px; background: var(--night); border-bottom: 1px solid var(--line); }
 .ph-top h1 { margin: 0; font: italic 400 1.35rem/1.1 var(--serif); }
@@ -534,7 +536,7 @@ body.wide .tx-field .ph-amt { flex: 1 1 18rem; }
 /* "Riquadri" on a wide screen: tabs under the header, the tiles beside the chosen sector, a line's card from the right */
 #ph-sky { display: none; }
 body.wide #ph-sky { display: inline-block; padding: 6px 12px; color: var(--accent); border-color: rgba(255, 217, 160, 0.4); }
-body.wide #phone { padding: 0 28px 48px; }
+body.wide #phone { padding: 0 28px 48px; scroll-padding: calc(env(safe-area-inset-top, 0px) + 100px) 0 12px; }
 body.wide .ph-top { margin-inline: -28px; padding-inline: 28px; }
 body.wide #ph-main { padding-top: 46px; }
 body.wide .ph-tabs { top: calc(env(safe-area-inset-top, 0px) + 48px); bottom: auto; display: flex; justify-content: center; gap: 4px; padding: 4px 12px; border-top: 0; border-bottom: 1px solid var(--line); background: var(--night); }
