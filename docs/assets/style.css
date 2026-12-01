@@ -368,7 +368,7 @@ body.phone #focus { background: var(--night); }
   padding: 0 16px calc(env(safe-area-inset-bottom, 0px) + 100px); }
 #phone button, #ph-sheet button, .ph-tabs button { backdrop-filter: none; }
 .ph-top { position: sticky; top: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-inline: -16px;
-  padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px 10px; background: rgba(4, 6, 13, 0.94); border-bottom: 1px solid var(--line); }
+  padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px 10px; background: var(--night); border-bottom: 1px solid var(--line); }
 .ph-top h1 { margin: 0; font: italic 400 1.35rem/1.1 var(--serif); }
 .ph-lang { display: flex; gap: 6px; }
 .ph-lang button { padding: 6px 11px; }
@@ -497,7 +497,7 @@ body.phone #focus { background: var(--night); }
 .sh-card .say { font: italic 400 15px/1.45 var(--serif); color: #dfe4f3; border-left: 2px solid color-mix(in srgb, var(--hue) 55%, transparent); padding-left: 10px; }
 .sh-card .say b { display: block; margin-bottom: 4px; font: 500 11px/1 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .ph-tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: grid; grid-template-columns: repeat(5, 1fr);
-  padding: 6px 6px calc(env(safe-area-inset-bottom, 0px) + 8px); background: rgba(6, 9, 18, 0.97); border-top: 1px solid var(--line); }
+  padding: 6px 6px calc(env(safe-area-inset-bottom, 0px) + 8px); background: rgb(6, 9, 18); border-top: 1px solid var(--line); }
 .ph-tabs button { display: grid; justify-items: center; gap: 4px; padding: 6px 2px; border: 0; border-radius: 10px; background: none; color: var(--faint); font: 500 11px/1.1 var(--sans); }
 .ph-tabs button[aria-current="page"] { color: var(--accent); }
 .ph-tabs svg { width: 22px; height: 22px; }
@@ -525,7 +525,7 @@ body.wide #ph-sky { display: inline-block; padding: 6px 12px; color: var(--accen
 body.wide #phone { padding: 0 28px 48px; }
 body.wide .ph-top { margin-inline: -28px; padding-inline: 28px; }
 body.wide #ph-main { padding-top: 46px; }
-body.wide .ph-tabs { top: calc(env(safe-area-inset-top, 0px) + 48px); bottom: auto; display: flex; justify-content: center; gap: 4px; padding: 4px 12px; border-top: 0; border-bottom: 1px solid var(--line); background: rgba(4, 6, 13, 0.94); }
+body.wide .ph-tabs { top: calc(env(safe-area-inset-top, 0px) + 48px); bottom: auto; display: flex; justify-content: center; gap: 4px; padding: 4px 12px; border-top: 0; border-bottom: 1px solid var(--line); background: var(--night); }
 body.wide .ph-tabs button { display: flex; align-items: center; gap: 7px; padding: 7px 14px; font-size: 13px; }
 body.wide .ph-tabs svg { width: 18px; height: 18px; }
 body.wide .ph-screen { max-width: 760px; }
