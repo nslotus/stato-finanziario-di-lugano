@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- Reviewer's note on fingerprints and source meaning:
+  - Check 8 (and check 15 with pypdf) no longer accepts a number just because it is printed somewhere on the cited
+    page. Each of the 36 figures read from a PDF has an anchor in `src/anchors.json`, the printed text around the
+    value with a word that says what it is, and must be printed there. Before, PM10 2025 read as 2024's 13 passed,
+    because 13 is printed in the same row; a new self-test case shows it now fails. Five figures were matched by a
+    value printed more than once on the page (2.00% unemployment in both years, 287 requests and 287 accepted
+    requests, 1'774 assistance cases in 2017 and 2025, 3'885 offences three times, PM10); each is now tied to its
+    row. No figure changed.
+  - New `npm run verify:online`: downloads every archived source again and compares it with its fingerprint; it
+    fails if a file pinned to a commit of `dati-di-lugano` differs. Not in GitHub Actions. First run, 2 December
+    2026: 68 of 76 the same (all 7 pinned files), `ustat-T_030204_040.xlsx` replaced by the Canton, 2 live pages
+    changed, 3 servers unreachable (HTTP 503, 500, 403), 2 query files not fetched.
+  - `METHOD.md` and `METODO.md` say what checks 1, 3 and 8 prove and what they do not (§6.3, new §6.4); the count of
+    PDF figures was given as 25 and is 36. Self-test: 27 planted errors, all caught.
 - Reviewer's last notes:
   - The "Netto" explanation appears once per view, not on every card.
   - A star opened in the sky now sits at its own gap in its card; 710 (+4.14) was drawn on the budget line.

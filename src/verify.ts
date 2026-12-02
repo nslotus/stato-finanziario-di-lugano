@@ -2,13 +2,15 @@
 //
 //   1. sources      every archived file matches the size and SHA-256 recorded in sources/MANIFEST.json
 //   2. citations    every file a figure cites is in the manifest, every archived file is cited, nothing else in sources/
-//   3. upstream     files pinned from dati-di-lugano name the same commit as their URL
+//   3. upstream     files pinned from dati-di-lugano name the same commit as their URL (what the URLs serve today:
+//                   npm run verify:online, src/online.ts)
 //   4. sums         recomputed independently of the build code: lines → groups → functions → total, centres →
 //                   divisions → departments → total, functions → yearly totals, gaps and percentages
 //   5. budget       in the budget-against-actual table, actual − budget = the printed difference
 //   6. ranks        every rank and median among Ticino's municipalities, recomputed from the 106 values
 //   7. canton rank  the canton's indicator rank and the page's rank describe the same position
-//   8. printed      official figures read from a PDF: printed on the cited page(s), or the sum of printed parts
+//   8. printed      official figures read from a PDF: printed where their anchor says (src/anchors.json), the printed
+//                   text around the value, on the cited page(s); or the sum of printed parts, under their heading
 //   9. names        every Italian line, group and department name has an English name, and none is unused
 //  10. hygiene      no keys, tokens, personal paths, addresses or staff names (from PDF metadata) in the repository's files
 //  11. rebuild      npm run build and npm run site, run again, give byte-identical files   (skipped with --quick)
@@ -25,7 +27,7 @@ import { createHash } from "node:crypto";
 import { execSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { departments, figuresPrinted, functionalTable, pdfjs, pypdf } from "./pages";
+import { departments, figuresPrinted, functionalTable, pdfjs, pypdf, type Anchor } from "./pages";
 import { pdfAuthor } from "./adapters/pdf";
 import { loadSite } from "./sitedata";
 
@@ -52,6 +54,8 @@ const manifest: any[] = JSON.parse(readFileSync("sources/MANIFEST.json", "utf8")
 const site = loadSite();                                 // both data files, joined (src/sitedata.ts)
 const { D, X, EN } = site;
 const catalog = JSON.parse(readFileSync("catalog/stars.json", "utf8"));
+// where each figure read from a PDF is printed: the text around its value and the heading over it (checks 8 and 15)
+const anchors: Record<string, Anchor> = JSON.parse(readFileSync("src/anchors.json", "utf8"));
 
 (async () => {
   await check("sources match their fingerprints", () => {
@@ -179,13 +183,13 @@ const catalog = JSON.parse(readFileSync("catalog/stars.json", "utf8"));
     return `canton ${cr}/${of} (1 = lowest debt), page ${ord(s.cmp.rank)} highest`;
   });
 
-  await check("values read from PDF pages are printed on the cited page", async () => {
+  await check("values read from PDF pages are printed where their anchor says", async () => {
     // every official figure whose source is a PDF: printed on its cited page or pages (the whole document when the
     // locator gives none), in its unit, in thousands or in francs; a total the document does not print (a sum over a
     // list) must equal the sum of one of its series, each part printed on a cited page
-    const r = await figuresPrinted(pdfjs, [...catalog.stars, ...chapterFigures()]);
-    if (r.missed.length) fail(`not printed as such: ${r.missed.join("; ")}`);
-    return `${r.one + r.range + r.sum} figures: ${r.one} on their page, ${r.range} within their cited pages or document, ${r.sum} as the sum of its printed parts`;
+    const r = await figuresPrinted(pdfjs, [...catalog.stars, ...chapterFigures()], anchors);
+    if (r.missed.length) fail(`not printed where its anchor says: ${r.missed.join("; ")}`);
+    return `${r.one + r.range + r.sum} figures, each where its anchor says: ${r.one} on their page, ${r.range} within their cited pages or document, ${r.sum} as the sum of its printed parts`;
   });
   // the overview's total spending and its revenue by type (2025 accounts, pp. 41 and 50–56) are read from PDF pages
   // too: checks 8 and 15 look for them like for a figure record
@@ -312,7 +316,7 @@ const catalog = JSON.parse(readFileSync("catalog/stars.json", "utf8"));
   await check("a second, independent PDF reader (pypdf) finds the same values", async () => {
     // checks 8 and 13 again with pypdf (src/pdftext.py) instead of pdf.js, and for the table without any column
     // positions: the COSTI value of each row is the one its own arithmetic (costs − revenue = −balance) allows
-    const f = await figuresPrinted(pypdf, [...catalog.stars, ...chapterFigures()]), t = await functionalTable(pypdf, D, false);
+    const f = await figuresPrinted(pypdf, [...catalog.stars, ...chapterFigures()], anchors), t = await functionalTable(pypdf, D, false);
     const bad = [...f.missed.map((x) => `figure ${x}`), ...t.bad];
     if (bad.length) fail(bad.join("; "));
     return `${f.one + f.range + f.sum} figures and ${t.k} table values, as with pdf.js`;

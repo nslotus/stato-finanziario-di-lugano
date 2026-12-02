@@ -89,8 +89,8 @@ SOURCES.md, FIGURES.md   generated tables (and FONTI.md, CIFRE.md in Italian)
 
 Seven files come from a separate public project, [`nslotus/dati-di-lugano`](https://github.com/nslotus/dati-di-lugano),
 which reads the City's financial PDFs (debt, results, bonds, schools, mobility). They are archived here under names that
-carry the commit they were taken from (for example `dati-di-lugano@8c1fd28-debt-profile.json`), so they cannot change.
-How they were made is documented in that project's
+carry the commit they were taken from (for example `dati-di-lugano@8c1fd28-debt-profile.json`): a commit's files cannot
+change, and `npm run verify:online` (§6.4) downloads them again from that commit and compares them. How they were made is documented in that project's
 [`METHODOLOGY.md`](https://github.com/nslotus/dati-di-lugano/blob/main/METHODOLOGY.md) and
 [`TRACE.md`](https://github.com/nslotus/dati-di-lugano/blob/main/TRACE.md). That project is archived (read-only) since
 22 October 2026, so the pinned links keep working; its open questions about missing data are now this repository's issues.
@@ -109,7 +109,7 @@ fingerprint. [`SOURCES.md`](SOURCES.md) lists them with the number of figures th
 - A document is never edited. If a publisher issues a new version, it is archived as a new file and the figures that use
   it are rebuilt.
 - Some original links no longer return the same file (for example a page that has been updated). The archived copy and
-  its fingerprint are what the figures were read from.
+  its fingerprint are what the figures were read from; `npm run verify:online` (§6.4) shows which links still serve it.
 
 Every figure record cites at least one archived file and a **locator**: the sheet, row and column of a spreadsheet, or
 the page (PDF page number, first page = 1) and the printed words of a PDF.
@@ -196,11 +196,18 @@ produce the same wrong number in two unrelated programs to pass. Check 11 proves
 exactly from the archived sources; it does not by itself prove that they are correct, which is what the other checks
 are for. The committed files were generated with Node.js 25.9.0 (`.nvmrc`), and GitHub Actions uses the same version.
 
-**Coverage.** Every official figure read from a PDF (25), every line, group and function of the 2025 table and the
+**Coverage.** Every official figure read from a PDF (36: 27 figure records and 9 figures of the overview), every line, group and function of the 2025 table and the
 City's total in both messages (252 values), and every department, division and cost centre of the 2025 accounts (111
 units; the 9 divisions that have both a table of their own and a row in their department's overview are compared in
 both) is compared with its printed page. A number is found only as a whole number, never inside another ("675" does not
-match "1'675"). The only value of the department view not printed as such is `40··`, the
+match "1'675"). For the 36 figures, being printed on the page is not enough: each must be printed where its **anchor**
+says ([`src/anchors.json`](src/anchors.json)), that is the text printed around the value, with a word that says what the
+number is, copied from the page and compared without spaces (the two readers space numbers differently). A value the
+page prints more than once is so tied to the right place: 2.00% unemployment in 2024 and in 2025, 287 requests and 287
+accepted requests, 1,774 assistance cases in 2017 and in 2025, PM10 at 13 in 2024 and 14 in 2025. For 9 figures the
+label is a heading on the page rather than a word next to the value (for example the division tables of the 2027 budget
+message, where the anchor fixes the row and the columns and the heading the division); one total the document does not
+print, planned asset sales, has only its heading, and its printed parts are checked. The only value of the department view not printed as such is `40··`, the
 part of division 40 Spazi urbani that its centres' tables do not cover: it is the division's printed total minus its
 centres, and check 4's sums cover it.
 
@@ -208,14 +215,14 @@ centres, and check 4's sums cover it.
 
 | # | Check | What it compares | Tolerance |
 |---|---|---|---|
-| 1 | Sources match their fingerprints | size and SHA-256 of every archived file against the manifest; file names match exactly, including case | exact |
+| 1 | Sources match their fingerprints | size and SHA-256 of every archived file against the manifest; file names match exactly, including case. This is the archive; what the URLs serve today is compared by `npm run verify:online` (§6.4) | exact |
 | 2 | Citations | every file cited is archived; every archived file is cited; nothing else is in `sources/` | exact |
-| 3 | Upstream pins | each file from `dati-di-lugano` names the commit of its URL | exact |
+| 3 | Upstream pins | each file from `dati-di-lugano` names the commit of its URL (the name and the URL agree; the bytes the commit serves are compared by `npm run verify:online`) | exact |
 | 4 | Sums | lines → groups → functions, centres → divisions → departments (actual and budget), functions = departments (actual; the budget differs by the Council's CHF 100,000 change, allocated by department only), functions → yearly totals, percentages recomputed | CHF 0.05 (found: CHF 0.01); yearly totals printed in other documents CHF 2 (found: CHF 1.42) |
 | 5 | Budget against actual | actual − budget = printed difference, 18 rows | CHF 0.05 (found: 0) |
 | 6 | Ranks and medians | every rank and median recomputed from the 106 values; Lugano's value equals the figure | exact (median 1e-6) |
 | 7 | Canton indicator rank | canton rank = 106 − page rank + 1 for net debt per resident | exact |
-| 8 | Printed on the page | every official figure read from a PDF is printed on its cited page, within its cited pages, or anywhere in the document when the locator names no page (in francs, thousands or millions); a total the document does not print (planned asset sales, 306.1 mio) must equal the sum of a series of the record, each part printed on a cited page | as printed |
+| 8 | Printed where its anchor says | every official figure read from a PDF is printed where its anchor says (the printed text around the value, with a word naming it): on its cited page, within its cited pages, or anywhere in the document when the locator names no page (in francs, thousands or millions); a total the document does not print (planned asset sales, 306.1 mio) must equal the sum of a series of the record, each part printed on a cited page, under its printed heading | as printed |
 | 9 | Names and sources | every Italian name has an English name; every source locator and publisher the page shows has an Italian version; none is unused | exact |
 | 10 | Hygiene | no keys, tokens, personal paths or private addresses in the repository | — |
 | 11 | Rebuild | `build`, `staff` and `site` run again from the archived sources give byte-identical files | exact |
@@ -232,18 +239,36 @@ rather than the CHF 4'948'306.79 printed); the page uses the printed actual. In 
 (1213, 1214, 1230, 1231, 1232, 1401) a row's arithmetic alone allows two readings; check 14 accepts either, and check 4
 decides: the centres' budgets must add up to their division's budget, which check 14 reads from the printed overview.
 
-**Would the checks fail?** `npm run verify:selftest`, also run by GitHub Actions, plants 25 known errors one at a time
+**Would the checks fail?** `npm run verify:selftest`, also run by GitHub Actions, plants 27 known errors one at a time
 and requires the expected checks to fail: a line's budget off by CHF 1,000; a line's actual read from the revenue
 column; two lines' actuals swapped within a function (check 4's sums still pass; checks 13 and 15 fail); a cost
 centre off by CHF 10; a department's budget off by CHF 1,000; a new centre's budget read the other way its row allows
 (check 14 passes; check 4 fails); a figure off by one unit, on its page and across its pages (675 road accidents read as
-676); a part of a printed list misread with its total; a rank off by one; a printed difference, the canton's rank, an
+676); a figure read from the wrong column of its row (PM10 in 2025 read as 2024's 13, printed in the same row: check 8
+accepted it before the anchors); a figure's anchor removed; a part of a printed list misread with its total; a rank off by one; a printed difference, the canton's rank, an
 English name or an Italian source note, a source's fingerprint and an upstream commit changed; an amount in the overview without its year; a large gap's note removed; one word of a City quote changed; a cantonal account amount changed by one franc; a large net gap's note removed; a stray file in `sources/`; an API key or a staff name from a PDF's metadata in a file; a number changed in this file but not in `METODO.md`. The repository's files are restored after each case.
 
 Checks 15 and the self-test need Python 3 with pypdf, pinned by hash in
 [`requirements-verify.txt`](requirements-verify.txt).
 
 The result of the last run is in [`CHANGELOG.md`](CHANGELOG.md).
+
+### 6.4 `npm run verify:online` (by hand, not in GitHub Actions)
+
+`npm run verify` works offline: check 1 proves that each archived file is the one the manifest fingerprinted, and check 3
+that each pinned file names the commit of its URL. Neither looks at what the URLs serve today. `npm run verify:online`
+does: it downloads every file of the manifest again (about 134 MB, one at a time, nothing written to disk) and compares
+its SHA-256 with the manifest. Each file is *same*; *changed* (the publisher replaced the document: the archived copy
+stays the evidence for the figures, and the new one has to be read before any figure is updated); *live* (a web page or
+a data export that changes by design, of which the archive is a dated snapshot); *unreachable*; or *not fetched* (the
+query endpoint of the commercial register, whose query is archived as a `.rq` file). It fails only if a file pinned to a
+commit of `dati-di-lugano` differs or cannot be fetched, since those cannot change. GitHub Actions does not run it, so
+that a publisher's server being down does not block a change.
+
+Last run, 2 December 2026: of the 76 files, 68 were the same, among them the 7 pinned files. One spreadsheet had been
+replaced by its publisher (`ustat-T_030204_040.xlsx`, the Canton's statistics office); 2 web pages had changed, as
+pages do; 3 servers did not serve the file that day (HTTP 503, 500 and 403); the 2 files of the commercial register's
+query were not fetched.
 
 ## 7. Where software assistance was used
 
@@ -286,6 +311,7 @@ The result of the last run is in [`CHANGELOG.md`](CHANGELOG.md).
 ```
 npm ci             # installs the locked dependencies
 npm run verify     # all checks, including a full rebuild from the archived sources (a few minutes)
+npm run verify:online   # downloads every source again and compares it with its fingerprint (about 134 MB)
 ```
 
 To check one figure by hand: find it in [`FIGURES.md`](FIGURES.md), open the archived file in [`sources/`](sources/) at the

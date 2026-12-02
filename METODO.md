@@ -101,8 +101,8 @@ di dati e non contiene alcuna cifra.
 
 Sette file vengono da un progetto pubblico separato, [`nslotus/dati-di-lugano`](https://github.com/nslotus/dati-di-lugano),
 che legge i PDF finanziari della Città (debito, risultati, obbligazioni, scuole, mobilità). Sono archiviati qui con nomi che
-riportano il commit da cui sono stati presi (per esempio `dati-di-lugano@8c1fd28-debt-profile.json`), quindi non possono
-cambiare. Come sono stati prodotti è documentato in
+riportano il commit da cui sono stati presi (per esempio `dati-di-lugano@8c1fd28-debt-profile.json`): i file di un commit
+non possono cambiare, e `npm run verify:online` (§6.4) li scarica di nuovo da quel commit e li confronta. Come sono stati prodotti è documentato in
 [`METHODOLOGY.md`](https://github.com/nslotus/dati-di-lugano/blob/main/METHODOLOGY.md) e
 [`TRACE.md`](https://github.com/nslotus/dati-di-lugano/blob/main/TRACE.md) di quel progetto. Dal 22 ottobre 2026 quel
 progetto è archiviato (in sola lettura), quindi i collegamenti fissati continuano a funzionare; le sue domande aperte sui
@@ -122,7 +122,8 @@ l'impronta SHA-256. [`FONTI.md`](FONTI.md) li elenca con il numero di cifre che 
 - Un documento non viene mai modificato. Se un editore pubblica una nuova versione, viene archiviata come nuovo file e le
   cifre che la usano vengono ricostruite.
 - Alcuni collegamenti originali non restituiscono più lo stesso file (per esempio una pagina che è stata aggiornata). La
-  copia archiviata e la sua impronta sono ciò da cui le cifre sono state lette.
+  copia archiviata e la sua impronta sono ciò da cui le cifre sono state lette; `npm run verify:online` (§6.4) mostra quali
+  collegamenti la restituiscono ancora.
 
 Ogni scheda di cifra cita almeno un file archiviato e una **indicazione di posizione**: il foglio, la riga e la colonna di
 un foglio di calcolo, oppure la pagina (numero di pagina del PDF, prima pagina = 1) e le parole stampate di un PDF.
@@ -213,11 +214,19 @@ sbagliato in due programmi indipendenti per passare. Il controllo 11 dimostra ch
 esattamente dalle fonti archiviate; da solo non dimostra che siano corretti, ed è a questo che servono gli altri controlli. I
 file nel repository sono stati generati con Node.js 25.9.0 (`.nvmrc`), e GitHub Actions usa la stessa versione.
 
-**Copertura.** Ogni cifra ufficiale letta da un PDF (25), ogni voce, gruppo e funzione della tabella 2025 e il totale della
+**Copertura.** Ogni cifra ufficiale letta da un PDF (36: 27 schede di cifra e 9 cifre del quadro), ogni voce, gruppo e funzione della tabella 2025 e il totale della
 Città in entrambi i messaggi (252 valori), e ogni dicastero, divisione e centro di responsabilità del consuntivo 2025 (111
 unità; le 9 divisioni che hanno sia una tabella propria sia una riga nella tabella riassuntiva del loro dicastero sono
 confrontate in entrambe) viene confrontato con la sua pagina stampata. Un numero è trovato solo come numero intero, mai
-dentro un altro («675» non corrisponde a «1'675»). L'unico valore della vista per dicastero non stampato come tale è `40··`,
+dentro un altro («675» non corrisponde a «1'675»). Per le 36 cifre non basta che siano stampate sulla pagina: ognuna deve
+essere stampata dove dice il suo **ancoraggio** ([`src/anchors.json`](src/anchors.json)), cioè il testo stampato attorno al
+valore, con una parola che dice che cosa è il numero, copiato dalla pagina e confrontato senza spazi (i due lettori
+spaziano i numeri in modo diverso). Un valore che la pagina stampa più volte è così legato al posto giusto: disoccupazione
+al 2.00% nel 2024 e nel 2025, 287 domande e 287 domande accolte, 1'774 casi di assistenza nel 2017 e nel 2025, PM10 a 13
+nel 2024 e 14 nel 2025. Per 9 cifre l'etichetta è un titolo sulla pagina invece di una parola accanto al valore (per
+esempio le tabelle delle divisioni del messaggio sul preventivo 2027, dove l'ancoraggio fissa la riga e le colonne e il
+titolo la divisione); un totale che il documento non stampa, le vendite di beni previste, ha solo il titolo, e le sue parti
+stampate sono controllate. L'unico valore della vista per dicastero non stampato come tale è `40··`,
 la parte della divisione 40 Spazi urbani che le tabelle dei suoi centri non coprono: è il totale stampato della divisione
 meno i suoi centri, e le somme del controllo 4 lo coprono.
 
@@ -226,14 +235,14 @@ effettivamente trovata.
 
 | # | Controllo | Che cosa confronta | Tolleranza |
 |---|---|---|---|
-| 1 | Le fonti corrispondono alle loro impronte | dimensione e SHA-256 di ogni file archiviato rispetto al manifest; i nomi dei file corrispondono esattamente, maiuscole comprese | esatta |
+| 1 | Le fonti corrispondono alle loro impronte | dimensione e SHA-256 di ogni file archiviato rispetto al manifest; i nomi dei file corrispondono esattamente, maiuscole comprese. È l'archivio; ciò che gli indirizzi restituiscono oggi lo confronta `npm run verify:online` (§6.4) | esatta |
 | 2 | Citazioni | ogni file citato è archiviato; ogni file archiviato è citato; in `sources/` non c'è altro | esatta |
-| 3 | Fissazioni a monte | ogni file da `dati-di-lugano` riporta il commit del suo indirizzo | esatta |
+| 3 | Fissazioni a monte | ogni file da `dati-di-lugano` riporta il commit del suo indirizzo (il nome e l'indirizzo concordano; i byte che il commit restituisce li confronta `npm run verify:online`) | esatta |
 | 4 | Somme | voci → gruppi → funzioni, centri → divisioni → dicasteri (consuntivo e preventivo), funzioni = dicasteri (consuntivo; il preventivo differisce per la modifica di CHF 100'000 del Consiglio comunale, attribuita solo per dicastero), funzioni → totali annui, percentuali ricalcolate | CHF 0.05 (trovata: CHF 0.01); totali annui stampati in altri documenti CHF 2 (trovata: CHF 1.42) |
 | 5 | Preventivo e consuntivo | consuntivo − preventivo = differenza stampata, 18 righe | CHF 0.05 (trovata: 0) |
 | 6 | Ranghi e mediane | ogni rango e mediana ricalcolati dai 106 valori; il valore di Lugano è uguale alla cifra | esatta (mediana 1e-6) |
 | 7 | Rango negli indicatori del Cantone | rango del Cantone = 106 − rango della pagina + 1 per il debito netto per abitante | esatta |
-| 8 | Stampata sulla pagina | ogni cifra ufficiale letta da un PDF è stampata sulla pagina citata, entro le pagine citate, o ovunque nel documento quando l'indicazione non nomina una pagina (in franchi, migliaia o milioni); un totale che il documento non stampa (vendite di beni previste, 306.1 mio) deve essere uguale alla somma di una serie della scheda, ogni parte stampata su una pagina citata | come stampata |
+| 8 | Stampata dove dice l'ancoraggio | ogni cifra ufficiale letta da un PDF è stampata dove dice il suo ancoraggio (il testo stampato attorno al valore, con una parola che lo nomina): sulla pagina citata, entro le pagine citate, o ovunque nel documento quando l'indicazione non nomina una pagina (in franchi, migliaia o milioni); un totale che il documento non stampa (vendite di beni previste, 306.1 mio) deve essere uguale alla somma di una serie della scheda, ogni parte stampata su una pagina citata, sotto il suo titolo stampato | come stampata |
 | 9 | Nomi e fonti | ogni nome italiano ha un nome inglese; ogni indicazione di fonte ed editore che la pagina mostra ha una versione italiana; nessuno è inutilizzato | esatta |
 | 10 | Igiene | nessuna chiave, token, percorso personale o indirizzo privato nel repository | — |
 | 11 | Ricostruzione | `build`, `staff` e `site` rieseguiti dalle fonti archiviate danno file identici byte per byte | esatta |
@@ -251,13 +260,15 @@ nuovi centri senza colonna 2024 (1213, 1214, 1230, 1231, 1232, 1401) l'aritmetic
 controllo 14 le accetta entrambe, e decide il controllo 4: i preventivi dei centri devono sommare al preventivo della loro
 divisione, che il controllo 14 legge dalla tabella riassuntiva stampata.
 
-**I controlli fallirebbero?** `npm run verify:selftest`, eseguito anche da GitHub Actions, inserisce 25 errori noti uno alla
+**I controlli fallirebbero?** `npm run verify:selftest`, eseguito anche da GitHub Actions, inserisce 27 errori noti uno alla
 volta e richiede che falliscano i controlli attesi: il preventivo di una voce sbagliato di CHF 1'000; il consuntivo di una
 voce letto dalla colonna dei ricavi; i consuntivi di due voci scambiati all'interno di una funzione (le somme del controllo
 4 passano ancora; i controlli 13 e 15 falliscono); un centro di responsabilità sbagliato di CHF 10; il preventivo di un
 dicastero sbagliato di CHF 1'000; il preventivo di un nuovo centro letto nell'altro modo che la sua riga consente (il
 controllo 14 passa; il controllo 4 fallisce); una cifra sbagliata di un'unità, sulla sua pagina e attraverso le sue pagine
-(675 incidenti stradali letti come 676); una parte di un elenco stampato letta male insieme al suo totale; un rango
+(675 incidenti stradali letti come 676); una cifra letta dalla colonna sbagliata della sua riga (il PM10 del 2025 letto come il
+13 del 2024, stampato nella stessa riga: prima degli ancoraggi il controllo 8 lo accettava); l'ancoraggio di una cifra
+tolto; una parte di un elenco stampato letta male insieme al suo totale; un rango
 sbagliato di uno; una differenza stampata, il rango del Cantone, un nome inglese o un'indicazione di fonte italiana,
 l'impronta di una fonte e un commit a monte modificati; un importo nel quadro senza il suo anno; la nota di un grande scarto tolta; una parola di una citazione della Città cambiata; l'importo di un conto cantonale cambiato di un franco; la nota di un grande scarto netto tolta; un file estraneo in `sources/`; una chiave di accesso o il nome di un collaboratore dai metadati di un PDF in un file; una cifra modificata in `METHOD.md` ma non in questo file. I
 file del repository sono ripristinati dopo ogni caso.
@@ -266,6 +277,24 @@ Il controllo 15 e il test dei controlli richiedono Python 3 con pypdf, fissato t
 [`requirements-verify.txt`](requirements-verify.txt).
 
 Il risultato dell'ultima esecuzione è in [`CHANGELOG.md`](CHANGELOG.md) (in inglese).
+
+### 6.4 `npm run verify:online` (a mano, non in GitHub Actions)
+
+`npm run verify` funziona senza rete: il controllo 1 prova che ogni file archiviato è quello di cui il manifest ha
+registrato l'impronta, e il controllo 3 che ogni file fissato riporta il commit del suo indirizzo. Nessuno dei due guarda
+che cosa restituiscono oggi gli indirizzi. `npm run verify:online` lo fa: scarica di nuovo ogni file del manifest (circa
+134 MB, uno alla volta, senza scrivere nulla su disco) e confronta il suo SHA-256 con il manifest. Ogni file risulta
+*same* (uguale); *changed* (l'editore ha sostituito il documento: la copia archiviata resta la prova delle cifre, e la
+nuova va letta prima di aggiornare qualsiasi cifra); *live* (una pagina web o un'esportazione di dati che cambia per
+natura, di cui l'archivio è una fotografia datata); *unreachable* (non raggiungibile); oppure *not fetched* (il punto di
+interrogazione del registro di commercio, la cui interrogazione è archiviata come file `.rq`). Fallisce solo se un file
+fissato a un commit di `dati-di-lugano` è diverso o non si può scaricare, perché quelli non possono cambiare. GitHub
+Actions non lo esegue, perché un server di un editore fuori servizio non blocchi una modifica.
+
+Ultima esecuzione, 2 dicembre 2026: dei 76 file, 68 erano uguali, tra cui i 7 file fissati. Un foglio di calcolo era
+stato sostituito dal suo editore (`ustat-T_030204_040.xlsx`, l'Ufficio di statistica del Cantone); 2 pagine web erano
+cambiate, come fanno le pagine; 3 server quel giorno non hanno restituito il file (HTTP 503, 500 e 403); i 2 file
+dell'interrogazione del registro di commercio non sono stati scaricati.
 
 ## 7. Dove è stato usato un assistente informatico
 
@@ -312,10 +341,12 @@ Il risultato dell'ultima esecuzione è in [`CHANGELOG.md`](CHANGELOG.md) (in ing
 ```
 npm ci             # installs the locked dependencies
 npm run verify     # all checks, including a full rebuild from the archived sources (a few minutes)
+npm run verify:online   # downloads every source again and compares it with its fingerprint (about 134 MB)
 ```
 
 (`npm ci` installa le dipendenze fissate; `npm run verify` esegue tutti i controlli, compresa una ricostruzione completa
-dalle fonti archiviate, in qualche minuto.)
+dalle fonti archiviate, in qualche minuto; `npm run verify:online` scarica di nuovo ogni fonte e la confronta con la sua
+impronta, circa 134 MB.)
 
 Per controllare una cifra a mano: trovatela in [`CIFRE.md`](CIFRE.md), aprite il file archiviato in [`sources/`](sources/)
 nella posizione indicata e confrontate. Per controllare che un file sia quello pubblicato: calcolate la sua impronta SHA-256

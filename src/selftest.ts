@@ -7,7 +7,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
 type Json = any;
-const DATA = "docs/data/data.js", MORE = "docs/data/data-more.js", STARS = "catalog/stars.json", MANIFEST = "sources/MANIFEST.json";
+const DATA = "docs/data/data.js", MORE = "docs/data/data-more.js", STARS = "catalog/stars.json", MANIFEST = "sources/MANIFEST.json", ANCHORS = "src/anchors.json";
 const js = (file: string, name: string) => { const s = readFileSync(file, "utf8"); return { head: s.slice(0, s.indexOf(`window.${name} = `)), obj: JSON.parse(s.slice(s.indexOf(`window.${name} = `) + name.length + 10).replace(/;\s*$/, "")) }; };
 const writeJs = (file: string, name: string, f: { head: string; obj: Json }) => writeFileSync(file, `${f.head}window.${name} = ${JSON.stringify(f.obj).replace(/<\//g, "<\\/")};\n`);
 const editJs = (file: string, name: string, change: (o: Json) => void) => { const f = js(file, name); change(f.obj); writeJs(file, name, f); };
@@ -33,6 +33,9 @@ const CASES: Case[] = [
     plant: () => editJson(STARS, (o) => { const s = o.stars.find((x: Json) => x.kind === "official" && /\.pdf$/.test(x.source[0].file) && /^(PDF )?p\.\s?\d+(?![–-]\d)/.test(x.source[0].locator ?? "")); s.value += 1; }) },
   { what: "a figure searched across its pages changed: 675 road accidents read as 676", touches: [STARS], fail: [8, 15],
     plant: () => editJson(STARS, (o) => { o.stars.find((x: Json) => x.id === "sicurezza.incidenti").value = 676; }) },
+  { what: "a figure read from the wrong column of its row: PM10 2025 read as 2024's 13, printed on the same page", touches: [STARS], fail: [8, 15],
+    plant: () => editJson(STARS, (o) => { o.stars.find((x: Json) => x.id === "ambiente.aria").value = 13; }) },
+  { what: "a figure's anchor removed (LAC attendance)", touches: [ANCHORS], fail: [8, 15], plant: () => editJson(ANCHORS, (o) => { delete o["cultura.lac"]; }) },
   { what: "a part of a printed list misread, and its total with it (planned asset sales)", touches: [STARS], fail: [8, 15],
     plant: () => editJson(STARS, (o) => { const s = o.stars.find((x: Json) => x.id === "finanze.piano-rivalorizzazioni"); s.value += 0.1; const yr = s.detail.find((d: Json) => d.chart?.series); yr.chart.series[0].data[yr.chart.series[0].data.length - 1].value += 0.1; }) },
   { what: "a new centre's budget read as empty, which its row alone allows (1213)", touches: [DATA], fail: [4], pass: [14],

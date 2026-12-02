@@ -110,7 +110,19 @@ export function pagesOf(locator = "") {
   const a = +m[1], b = m[2] ? +m[2] : a;
   return Array.from({ length: b - a + 1 }, (_, i) => a + i);
 }
-export async function figuresPrinted(reader: Reader, stars: any[]) {
+/** Where a figure is printed (src/anchors.json): the text around it, {v} standing for the value, and a heading on the page. */
+export type Anchor = { at?: string; page?: string };
+/**
+ * Every official figure read from a PDF, printed where its anchor says: the anchor's text, with the value in one of the
+ * forms it may be printed in, on a cited page (the whole document when the locator gives none). Text is compared without
+ * spaces, because the two readers space numbers and words differently ("1’ 499", "regist rata"); for the same reason an
+ * anchor must have printed text on both sides of {v}, so that the value cannot run into a neighbouring number, or end
+ * with {v} where the value is the last thing printed on the page. An anchor
+ * must also name what the number is (a word of three letters or more, next to the value or as the page's heading). A
+ * total the document does not print has only a heading: it must equal the sum of one of its series, each part printed on
+ * a cited page, under that heading.
+ */
+export async function figuresPrinted(reader: Reader, stars: any[], anchors: Record<string, Anchor>) {
   const onPage = (pg: Page, x: string[]) => {
     const text = pg.text.replace(/\s+/g, " ");
     // chart labels are sometimes laid out with spaces inside a number ("1' 7 74"): compare each piece without spaces too
@@ -126,20 +138,36 @@ export async function figuresPrinted(reader: Reader, stars: any[]) {
     return x.some((f) => pieces.has(f) || whole(f));
   };
   const read = async (file: string, pages: number[] | null) => Object.values(await reader.read(file.replace(/^sources\//, ""), pages ?? undefined));
-  let one = 0, range = 0, sum = 0; const missed: string[] = [];
+  const squeeze = (s: string) => s.replace(/\s+/g, "");
+  let one = 0, range = 0, sum = 0; const missed: string[] = [], seen = new Set<string>();
   for (const s of stars) {
     const src = s.source[0];
     if (s.kind !== "official" || !/\.pdf$/.test(src.file)) continue;
-    const pages = pagesOf(src.locator);
-    if ((await read(src.file, pages)).some((pg) => onPage(pg, forms(s.value, s.unit)))) { if (pages?.length === 1) one++; else range++; continue; }
+    seen.add(s.id);
+    const a = anchors[s.id], where = `${s.id} (${s.value} ${s.unit}, ${src.file} ${src.locator?.slice(0, 40) ?? ""})`;
+    if (!a) { missed.push(`${where}: no anchor in src/anchors.json`); continue; }
+    const parts = a.at?.split("{v}") ?? [];
+    if (a.at && (parts.length < 2 || !parts[0].trim())) { missed.push(`${s.id}: the anchor needs printed text before {v}`); continue; }
+    const last = !parts[parts.length - 1]?.trim();          // ends with {v}: then only as the last thing printed on the page
+    if (!/\p{L}{3,}/u.test(`${a.at ?? ""} ${a.page ?? ""}`.replace(/\{v\}/g, ""))) { missed.push(`${s.id}: the anchor names nothing (no word of three letters or more)`); continue; }
+    const pages = pagesOf(src.locator), cited = (await read(src.file, pages)).map((pg) => squeeze(pg.text));
+    if (a.page && !cited.some((t) => t.includes(squeeze(a.page!)))) { missed.push(`${where}: heading «${a.page}» not on the cited pages`); continue; }
+    if (a.at) {
+      // the same value in each form it may be printed in, wherever {v} stands
+      if (forms(s.value, s.unit).some((f) => { const want = squeeze(parts.join(f)); return cited.some((t) => (last ? t.endsWith(want) : t.includes(want))); })) { if (pages?.length === 1) one++; else range++; }
+      else missed.push(`${where}: not printed where its anchor says («${a.at}»)`);
+      continue;
+    }
     // a total that the document does not print: the sum of a series of the record, each part printed on a cited page
-    const cited = await Promise.all(s.source.filter((x: any) => /\.pdf$/.test(x.file)).map((x: any) => read(x.file, pagesOf(x.locator))));
-    const all = cited.flat();
+    const all = (await Promise.all(s.source.filter((x: any) => /\.pdf$/.test(x.file)).map((x: any) => read(x.file, pagesOf(x.locator))))).flat();
     const series = (s.detail ?? []).flatMap((d: any) => (d.chart?.series ?? (d.chart?.data ? [{ data: d.chart.data }] : [])).map((x: any) => x.data.map((p: any) => p.value)));
     const ok = series.some((vs: number[]) => close(vs.reduce((t, v) => t + v, 0), s.value, 1e-6 * Math.max(1, Math.abs(s.value)))
       && vs.every((v) => v === 0 || all.some((pg) => onPage(pg, forms(v, s.unit)))));
-    if (ok) sum++; else missed.push(`${s.id} (${s.value} ${s.unit}, ${src.file} ${src.locator?.slice(0, 40) ?? ""})`);
+    if (ok) sum++; else missed.push(`${where}: has only a heading, but is not the sum of printed parts`);
   }
+  // and no anchor for a figure that is not there (a renamed or removed figure leaves its anchor behind)
+  const stale = Object.keys(anchors).filter((k) => !k.startsWith("_") && !seen.has(k));
+  if (stale.length) missed.push(`anchors for figures that are not official PDF figures: ${stale.join(", ")}`);
   return { one, range, sum, missed };
 }
 
