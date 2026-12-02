@@ -236,7 +236,7 @@ effettivamente trovata.
 | # | Controllo | Che cosa confronta | Tolleranza |
 |---|---|---|---|
 | 1 | Le fonti corrispondono alle loro impronte | dimensione e SHA-256 di ogni file archiviato rispetto al manifest; i nomi dei file corrispondono esattamente, maiuscole comprese. È l'archivio; ciò che gli indirizzi restituiscono oggi lo confronta `npm run verify:online` (§6.4) | esatta |
-| 2 | Citazioni | ogni file citato è archiviato; ogni file archiviato è citato; in `sources/` non c'è altro | esatta |
+| 2 | Citazioni | ogni file citato è archiviato; ogni file archiviato è citato; in `sources/` non c'è altro; ogni cifra divisa per gli abitanti, o il cui testo dà la popolazione residente di Lugano, cita da dove viene quella popolazione (la tabella della popolazione dell'USTAT, o l'appendice del Cantone, tab8, che stampa gli stessi numeri per tutti i 106 comuni) | esatta |
 | 3 | Fissazioni a monte | ogni file da `dati-di-lugano` riporta il commit del suo indirizzo (il nome e l'indirizzo concordano; i byte che il commit restituisce li confronta `npm run verify:online`) | esatta |
 | 4 | Somme | voci → gruppi → funzioni, centri → divisioni → dicasteri (consuntivo e preventivo), funzioni = dicasteri (consuntivo; il preventivo differisce per la modifica di CHF 100'000 del Consiglio comunale, attribuita solo per dicastero), funzioni → totali annui, percentuali ricalcolate | CHF 0.05 (trovata: CHF 0.01); totali annui stampati in altri documenti CHF 2 (trovata: CHF 1.42) |
 | 5 | Preventivo e consuntivo | consuntivo − preventivo = differenza stampata, 18 righe | CHF 0.05 (trovata: 0) |
@@ -260,7 +260,7 @@ nuovi centri senza colonna 2024 (1213, 1214, 1230, 1231, 1232, 1401) l'aritmetic
 controllo 14 le accetta entrambe, e decide il controllo 4: i preventivi dei centri devono sommare al preventivo della loro
 divisione, che il controllo 14 legge dalla tabella riassuntiva stampata.
 
-**I controlli fallirebbero?** `npm run verify:selftest`, eseguito anche da GitHub Actions, inserisce 27 errori noti uno alla
+**I controlli fallirebbero?** `npm run verify:selftest`, eseguito anche da GitHub Actions, inserisce 28 errori noti uno alla
 volta e richiede che falliscano i controlli attesi: il preventivo di una voce sbagliato di CHF 1'000; il consuntivo di una
 voce letto dalla colonna dei ricavi; i consuntivi di due voci scambiati all'interno di una funzione (le somme del controllo
 4 passano ancora; i controlli 13 e 15 falliscono); un centro di responsabilità sbagliato di CHF 10; il preventivo di un
@@ -270,7 +270,7 @@ controllo 14 passa; il controllo 4 fallisce); una cifra sbagliata di un'unità, 
 13 del 2024, stampato nella stessa riga: prima degli ancoraggi il controllo 8 lo accettava); l'ancoraggio di una cifra
 tolto; una parte di un elenco stampato letta male insieme al suo totale; un rango
 sbagliato di uno; una differenza stampata, il rango del Cantone, un nome inglese o un'indicazione di fonte italiana,
-l'impronta di una fonte e un commit a monte modificati; un importo nel quadro senza il suo anno; la nota di un grande scarto tolta; una parola di una citazione della Città cambiata; l'importo di un conto cantonale cambiato di un franco; la nota di un grande scarto netto tolta; un file estraneo in `sources/`; una chiave di accesso o il nome di un collaboratore dai metadati di un PDF in un file; una cifra modificata in `METHOD.md` ma non in questo file. I
+l'impronta di una fonte e un commit a monte modificati; un importo nel quadro senza il suo anno; la nota di un grande scarto tolta; una parola di una citazione della Città cambiata; l'importo di un conto cantonale cambiato di un franco; la nota di un grande scarto netto tolta; un file estraneo in `sources/`; un importo per abitante nel testo di una cifra senza la fonte della popolazione; una chiave di accesso o il nome di un collaboratore dai metadati di un PDF in un file; una cifra modificata in `METHOD.md` ma non in questo file. I
 file del repository sono ripristinati dopo ogni caso.
 
 Il controllo 15 e il test dei controlli richiedono Python 3 con pypdf, fissato tramite impronta in

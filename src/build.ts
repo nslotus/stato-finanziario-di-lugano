@@ -295,7 +295,13 @@ async function main() {
     it: `Base per Lugano: ${lugPop} residenti permanenti, secondo la definizione federale usata per tutti i 106 comuni. È una cifra per abitante, non per contribuente. La Città pubblica cifre proprie più alte (registro comunale, residenze secondarie, frontalieri residenti): qui non si usano perché non esistono per gli altri comuni.`,
     en: `Base for Lugano: ${lugPop} permanent residents, by the federal definition used for all 106 municipalities. It is per resident, not per taxpayer. The City publishes its own higher counts (municipal register, secondary residents, cross-border workers living in Lugano); they are not used here because they don't exist for the other municipalities.`,
   };
-  for (const s of stars) if (s.unit === "CHF / abitante" && s.method) s.method = { it: `${s.method.it} ${popNote.it}`, en: `${s.method.en} ${popNote.en}` };
+  // the note gives Lugano's population: a figure that cites no population source (the Canton divides net debt itself,
+  // checked above against this register) cites the row the number comes from
+  const citesPop = (s: Star) => s.source.some((x) => x.file === `sources/${AGE_FILE}` || (x.file === `sources/${ALLEGATO}` && /tab8.*(popolazione|population)/i.test(x.locator ?? "")));
+  for (const s of stars) if (s.unit === "CHF / abitante" && s.method) {
+    s.method = { it: `${s.method.it} ${popNote.it}`, en: `${s.method.en} ${popNote.en}` };
+    if (!citesPop(s)) s.source.push(src(AGE_FILE, `sheet ${AGE_SHEET}, row '5192 Lugano', column Totale (permanent residents, in the text only)`));
+  }
 
   const relations: Relation[] = [
     { id: "rel.case-cura-over80", x: "salute.over80", y: "salute.case-cura",

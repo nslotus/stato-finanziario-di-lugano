@@ -97,7 +97,15 @@ const anchors: Record<string, Anchor> = JSON.parse(readFileSync("src/anchors.jso
     // and nothing lies in sources/ that the manifest does not list
     const strays = readdirSync("sources").filter((f) => !["MANIFEST.json", "README.md"].includes(f) && !listed.has(`sources/${f}`));
     if (strays.length) fail(`in sources/ but not in the manifest: ${strays.join(", ")}`);
-    return `${cited.size} files cited ${[...cited.values()].reduce((a, b) => a + b, 0)} times`;
+    // a figure divided by residents, or one whose text gives Lugano's resident population, cites where that population
+    // comes from: the USTAT population table, or the column of the Canton's appendix (tab8) that prints the same numbers
+    const lugPop: number = catalog.stars.flatMap((s: any) => s.comparison?.values ?? []).find((v: any) => v.bfs === 5192)?.population ?? fail("no comparison gives Lugano's population");
+    const popForms = [String(lugPop), ...["'", "’", ","].map((sep) => String(lugPop).replace(/\B(?=(\d{3})+(?!\d))/g, sep))];
+    const popSource = (x: any) => x.file === "sources/ustat-T_010202_020.xlsx" || (/sel-2024-allegato\.xlsx$/.test(x.file) && /tab8.*(popolazione|population)/i.test(x.locator ?? ""));
+    const divided = catalog.stars.filter((s: any) => (s.kind === "derived" && /\/ abitante$/.test(s.unit)) || popForms.some((f) => JSON.stringify([s.method, s.about, s.context]).includes(f)));
+    const uncited = divided.filter((s: any) => !s.source.some(popSource)).map((s: any) => s.id);
+    if (uncited.length) fail(`divided by a population that they do not cite: ${uncited.join(", ")}`);
+    return `${cited.size} files cited ${[...cited.values()].reduce((a, b) => a + b, 0)} times; the ${divided.length} figures divided by a population cite it`;
   });
 
   await check("files pinned from dati-di-lugano name the commit of their URL", () => {

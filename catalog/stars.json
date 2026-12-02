@@ -5140,6 +5140,12 @@
      "url": "https://www4.ti.ch/fileadmin/DI/DI_DI/SEL/Comuni/DatiFinanziari/StatisticaFinanziaria/2024-allegato.xlsx",
      "publisher": "Cantone Ticino, Sezione degli enti locali",
      "locator": "sheet tab12, column 'DP netto I in franchi procapite', row of each municipality"
+    },
+    {
+     "file": "sources/ustat-T_010202_020.xlsx",
+     "url": "https://www3.ti.ch/DFE/DR/USTAT/allegati/tabella/T_010202_020.xlsx",
+     "publisher": "Ufficio di statistica del Cantone Ticino (USTAT)",
+     "locator": "sheet 2024, row '5192 Lugano', column Totale (permanent residents, in the text only)"
     }
    ],
    "comparison": {
@@ -8301,6 +8307,12 @@
      "url": "https://www4.ti.ch/fileadmin/DI/DI_DI/SEL/Comuni/DatiFinanziari/StatisticaFinanziaria/2024-appendice.xlsx",
      "publisher": "Cantone Ticino, Sezione degli enti locali",
      "locator": "sheet TabD, column 710, row of each municipality (CHF thousands)"
+    },
+    {
+     "file": "sources/ustat-T_010202_020.xlsx",
+     "url": "https://www3.ti.ch/DFE/DR/USTAT/allegati/tabella/T_010202_020.xlsx",
+     "publisher": "Ufficio di statistica del Cantone Ticino (USTAT)",
+     "locator": "sheet 2024, column Totale"
     },
     {
      "file": "sources/ail-rapporto-integrato-2025.pdf",
@@ -26175,6 +26187,12 @@
      "locator": "sheet TabD, columns 311, 322, 329, row of each municipality (CHF thousands)"
     },
     {
+     "file": "sources/ustat-T_010202_020.xlsx",
+     "url": "https://www3.ti.ch/DFE/DR/USTAT/allegati/tabella/T_010202_020.xlsx",
+     "publisher": "Ufficio di statistica del Cantone Ticino (USTAT)",
+     "locator": "sheet 2024, column Totale"
+    },
+    {
      "file": "sources/city-preventivo-2027-messaggio.pdf",
      "url": "https://www.lugano.ch/dam/jcr:5b2703d5-bf4c-446d-85d9-20bfdc2b2fc6/Messaggio%20generale_Preventivo%202027.pdf",
      "publisher": "Città di Lugano, Preventivo 2027 municipal message",
@@ -27669,6 +27687,12 @@
      "url": "https://www4.ti.ch/fileadmin/DI/DI_DI/SEL/Comuni/DatiFinanziari/StatisticaFinanziaria/2024-appendice.xlsx",
      "publisher": "Cantone Ticino, Sezione degli enti locali",
      "locator": "sheet TabD, column 341, row of each municipality (CHF thousands)"
+    },
+    {
+     "file": "sources/ustat-T_010202_020.xlsx",
+     "url": "https://www3.ti.ch/DFE/DR/USTAT/allegati/tabella/T_010202_020.xlsx",
+     "publisher": "Ufficio di statistica del Cantone Ticino (USTAT)",
+     "locator": "sheet 2024, column Totale"
     },
     {
      "file": "sources/lugano-in-cifre-2026.pdf",
@@ -30196,6 +30220,12 @@
      "url": "https://www.lugano.ch/dam/jcr:5370eb7f-b2f8-4dca-98d3-db45e9c7b6cc/20260129-dati-statistici-citta-lugano-2025-rapporto.pdf",
      "publisher": "Città di Lugano, Dati statistici al 31 dicembre 2025 (29 gennaio 2026)",
      "locator": "table 1, 'TOTALE' population at 31.12.2025"
+    },
+    {
+     "file": "sources/ustat-T_010202_020.xlsx",
+     "url": "https://www3.ti.ch/DFE/DR/USTAT/allegati/tabella/T_010202_020.xlsx",
+     "publisher": "Ufficio di statistica del Cantone Ticino (USTAT)",
+     "locator": "sheet 2024, row '5192 Lugano', column Totale (permanent residents, in the text only)"
     },
     {
      "file": "sources/sel-2024-appendice.xlsx",

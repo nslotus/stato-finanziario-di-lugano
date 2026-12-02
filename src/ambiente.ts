@@ -5,7 +5,7 @@
 
 import { compare, type Datum, type Source, type Star, type Text } from "./catalog";
 import { fail, norm, num, sheet, type Row } from "./adapters/common";
-import { matcher, type Municipality } from "./adapters/municipalities";
+import { AGE_FILE, matcher, type Municipality } from "./adapters/municipalities";
 import { APPENDICE } from "./adapters/sel";
 import { readPdf } from "./adapters/pdf";
 import { BUDGET27_MSG } from "./adapters/finance";
@@ -116,7 +116,7 @@ export async function ambiente(register: Municipality[], src: Src) {
   const anchorNote: Text = {
     it: `La cifra non è confrontata con gli altri comuni. Molti comuni registrano qui l'approvvigionamento idrico (voce 710: mediana ${n(med710, 0)} CHF per abitante); a Lugano l'acqua potabile la gestisce AIL per conto dell'azienda dell'acqua della Città, e la voce 710 vale ${n(lug710, 0)} CHF per abitante. Il confronto misurerebbe come è organizzata l'acqua, non la spesa per l'ambiente.`,
     en: `The figure is not compared with other municipalities. Many municipalities book their water supply here (line 710: median CHF ${n(med710, 0)} per resident); in Lugano drinking water is managed by AIL on behalf of the City's water company, and line 710 is CHF ${n(lug710, 0)} per resident. The comparison would measure how water is organised, not environment spending.` };
-  const anchorSrc = [src(APPENDICE, "sheet TabD, column 710, row of each municipality (CHF thousands)"), src("ail-rapporto-integrato-2025.pdf", `p. ${ailWater.p}: drinking water managed on behalf of the City's water companies`)];
+  const anchorSrc = [src(APPENDICE, "sheet TabD, column 710, row of each municipality (CHF thousands)"), src(AGE_FILE, "sheet 2024, column Totale"), src("ail-rapporto-integrato-2025.pdf", `p. ${ailWater.p}: drinking water managed on behalf of the City's water companies`)];
 
   const usc = (file: string, loc: string) => src(file, loc);
   const yr = (y: number) => ({ it: String(y), en: String(y) });
@@ -137,7 +137,7 @@ export async function ambiente(register: Municipality[], src: Src) {
       value: tot25, unit: "tonnellate", year: 2025, area: "Lugano", kind: "official",
       method: { it: `Registri della Città (annuario). L'annuario indica anche ${n(kg25, 1)} kg per abitante, calcolati sulla popolazione della Città (${n(cityPop)}, comprese residenze secondarie e soggiornanti); sui ${n(fedPop)} residenti permanenti usati per le altre cifre sarebbero ${n((tot25 * 1000) / fedPop, 0)} kg. La cifra non è confrontata con gli altri comuni: i rifiuti urbani comprendono quelli delle piccole aziende, dei turisti e delle residenze secondarie, quindi un confronto per abitante non misura le abitudini dei residenti.`,
         en: `City records (yearbook). The yearbook also gives ${n(kg25, 1)} kg per inhabitant, calculated on the City's own population count (${n(cityPop)}, including secondary and temporary residents); on the ${n(fedPop)} permanent residents used for the other figures it would be ${n((tot25 * 1000) / fedPop, 0)} kg. It is not compared with other municipalities: municipal waste includes that of small businesses, tourists and secondary residences, so a per-resident comparison does not measure residents' habits.` },
-      source: [usc(F.lic, `PDF p. ${w.p} (book p. 140–141): 'Consumo annuale e pro capite'; p. ${byType.p}: 'Ripartizione del consumo per tipologia'`), usc(F.city, "table 1, 'TOTALE' population at 31.12.2025"), src(APPENDICE, "sheets TabD and TabE, column 730, row 'Lugano'")],
+      source: [usc(F.lic, `PDF p. ${w.p} (book p. 140–141): 'Consumo annuale e pro capite'; p. ${byType.p}: 'Ripartizione del consumo per tipologia'`), usc(F.city, "table 1, 'TOTALE' population at 31.12.2025"), src(AGE_FILE, "sheet 2024, row '5192 Lugano', column Totale (permanent residents, in the text only)"), src(APPENDICE, "sheets TabD and TabE, column 730, row 'Lugano'")],
       context: [{ label: { it: "Tasso di riciclaggio", en: "Recycling rate" }, value: rate25, unit: "%" }, { label: { it: "Spesa rifiuti 730 (2024)", en: "Waste spending 730 (2024)" }, value: ls["730"] / 1000, unit: "mio CHF" },
         { label: { it: "Tasse sui rifiuti 730 (2024)", en: "Waste fees 730 (2024)" }, value: lr["730"] / 1000, unit: "mio CHF" },
         { label: { it: "All'azienda cantonale dei rifiuti (2025)", en: "To the cantonal waste company (2025)" }, value: acr.a25, unit: "mio CHF" }],

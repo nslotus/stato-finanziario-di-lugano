@@ -15,7 +15,14 @@
     2026: 68 of 76 the same (all 7 pinned files), `ustat-T_030204_040.xlsx` replaced by the Canton, 2 live pages
     changed, 3 servers unreachable (HTTP 503, 500, 403), 2 query files not fetched.
   - `METHOD.md` and `METODO.md` say what checks 1, 3 and 8 prove and what they do not (§6.3, new §6.4); the count of
-    PDF figures was given as 25 and is 36. Self-test: 27 planted errors, all caught.
+    PDF figures was given as 25 and is 36.
+- Reviewer's note on the waste figure's population: its method gives 404 kg per resident on the 63'629 permanent
+  residents, read from the USTAT population table (T_010202_020, sheet 2024), which the figure did not cite. It does
+  now. The same gap was in three more figures: culture and sport spending per resident divide each municipality by
+  that table, and net debt per resident states the 63'629 the Canton divides by. Check 2 now requires every figure
+  divided by residents, or giving Lugano's population in its text, to cite the population's source (22 figures). The
+  USTAT table and the Canton's appendix (tab8) give the same population for all 106 municipalities, so no number
+  changed. Self-test: 28 planted errors, all caught.
 - Reviewer's last notes:
   - The "Netto" explanation appears once per view, not on every card.
   - A star opened in the sky now sits at its own gap in its card; 710 (+4.14) was drawn on the budget line.

@@ -216,7 +216,7 @@ centres, and check 4's sums cover it.
 | # | Check | What it compares | Tolerance |
 |---|---|---|---|
 | 1 | Sources match their fingerprints | size and SHA-256 of every archived file against the manifest; file names match exactly, including case. This is the archive; what the URLs serve today is compared by `npm run verify:online` (§6.4) | exact |
-| 2 | Citations | every file cited is archived; every archived file is cited; nothing else is in `sources/` | exact |
+| 2 | Citations | every file cited is archived; every archived file is cited; nothing else is in `sources/`; every figure divided by residents, or whose text gives Lugano's resident population, cites where that population comes from (the USTAT population table, or the Canton's appendix, tab8, which prints the same numbers for all 106 municipalities) | exact |
 | 3 | Upstream pins | each file from `dati-di-lugano` names the commit of its URL (the name and the URL agree; the bytes the commit serves are compared by `npm run verify:online`) | exact |
 | 4 | Sums | lines → groups → functions, centres → divisions → departments (actual and budget), functions = departments (actual; the budget differs by the Council's CHF 100,000 change, allocated by department only), functions → yearly totals, percentages recomputed | CHF 0.05 (found: CHF 0.01); yearly totals printed in other documents CHF 2 (found: CHF 1.42) |
 | 5 | Budget against actual | actual − budget = printed difference, 18 rows | CHF 0.05 (found: 0) |
@@ -239,14 +239,14 @@ rather than the CHF 4'948'306.79 printed); the page uses the printed actual. In 
 (1213, 1214, 1230, 1231, 1232, 1401) a row's arithmetic alone allows two readings; check 14 accepts either, and check 4
 decides: the centres' budgets must add up to their division's budget, which check 14 reads from the printed overview.
 
-**Would the checks fail?** `npm run verify:selftest`, also run by GitHub Actions, plants 27 known errors one at a time
+**Would the checks fail?** `npm run verify:selftest`, also run by GitHub Actions, plants 28 known errors one at a time
 and requires the expected checks to fail: a line's budget off by CHF 1,000; a line's actual read from the revenue
 column; two lines' actuals swapped within a function (check 4's sums still pass; checks 13 and 15 fail); a cost
 centre off by CHF 10; a department's budget off by CHF 1,000; a new centre's budget read the other way its row allows
 (check 14 passes; check 4 fails); a figure off by one unit, on its page and across its pages (675 road accidents read as
 676); a figure read from the wrong column of its row (PM10 in 2025 read as 2024's 13, printed in the same row: check 8
 accepted it before the anchors); a figure's anchor removed; a part of a printed list misread with its total; a rank off by one; a printed difference, the canton's rank, an
-English name or an Italian source note, a source's fingerprint and an upstream commit changed; an amount in the overview without its year; a large gap's note removed; one word of a City quote changed; a cantonal account amount changed by one franc; a large net gap's note removed; a stray file in `sources/`; an API key or a staff name from a PDF's metadata in a file; a number changed in this file but not in `METODO.md`. The repository's files are restored after each case.
+English name or an Italian source note, a source's fingerprint and an upstream commit changed; an amount in the overview without its year; a large gap's note removed; one word of a City quote changed; a cantonal account amount changed by one franc; a large net gap's note removed; a stray file in `sources/`; a per-resident amount in a figure's text without the population's source; an API key or a staff name from a PDF's metadata in a file; a number changed in this file but not in `METODO.md`. The repository's files are restored after each case.
 
 Checks 15 and the self-test need Python 3 with pypdf, pinned by hash in
 [`requirements-verify.txt`](requirements-verify.txt).

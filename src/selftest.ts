@@ -58,6 +58,8 @@ const CASES: Case[] = [
   { what: "a pinned upstream file whose URL names another commit", touches: [MANIFEST], fail: [3],
     plant: () => editJson(MANIFEST, (o) => { const a = Array.isArray(o) ? o : o.files; const m = a.find((x: Json) => /dati-di-lugano@/.test(x.file)); m.url = m.url.replace(/\/blob\/[0-9a-f]+\//, "/blob/0000000/"); }) },
   { what: "a stray file in sources/", touches: [], cleanup: ["sources/stray.txt"], fail: [2], plant: () => writeFileSync("sources/stray.txt", "not in the manifest\n") },
+  { what: "a figure that gives a per-resident amount without citing the population (municipal waste)", touches: [STARS], fail: [2],
+    plant: () => editJson(STARS, (o) => { const s = o.stars.find((x: Json) => x.id === "ambiente.rifiuti"); s.source = s.source.filter((x: Json) => !/ustat-T_010202_020/.test(x.file)); }) },
   { what: "an API key in a file", touches: [], cleanup: ["src/_selftest.tmp.txt"], fail: [10], plant: () => writeFileSync("src/_selftest.tmp.txt", `key = "sk-${"selftest".repeat(3)}"\n`) },
   { what: "a staff name from an archived PDF's metadata in a file", touches: [], cleanup: ["src/_selftest.staff.txt"], fail: [10],
     plant: () => writeFileSync("src/_selftest.staff.txt", `prepared by ${pdfAuthorSync("sources/20250903-cs-inizio-anno-scolastico-2025-2026-tabella.pdf")}\n`) },

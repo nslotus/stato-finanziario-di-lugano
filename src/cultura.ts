@@ -5,7 +5,7 @@
 import { readFileSync } from "node:fs";
 import { compare, type Datum, type Source, type Star, type Text } from "./catalog";
 import { fail, norm, num, rawPath, sheet, type Row } from "./adapters/common";
-import { matcher, type Municipality } from "./adapters/municipalities";
+import { AGE_FILE, AGE_SHEET, matcher, type Municipality } from "./adapters/municipalities";
 import { APPENDICE } from "./adapters/sel";
 import { BUDGET27_MSG } from "./adapters/finance";
 import { readPdf } from "./adapters/pdf";
@@ -190,7 +190,7 @@ export async function cultura(register: Municipality[], src: Src) {
         en: `The City's spending on museums, concerts and theatres and other culture (lines 311, 322 and 329), per resident: the highest in Ticino. Lugano funds institutions that serve the whole region, such as LAC and MASI. In 2025 the City's contributions to the main cultural institutions were CHF ${n(contribTotal, 1)} million; the 2027 budget reduces them.` },
       value: cultCmp.lugano.value, unit: "CHF / abitante", year: 2024, area: "Lugano", kind: "derived",
       method: { it: "Somma delle voci 311, 322 e 329 (conto economico 2024) divisa per la popolazione al 31.12.2024.", en: "Sum of lines 311, 322 and 329 (2024 accounts) divided by the population at 31.12.2024." },
-      source: [src(APPENDICE, "sheet TabD, columns 311, 322, 329, row of each municipality (CHF thousands)"), contribSrc],
+      source: [src(APPENDICE, "sheet TabD, columns 311, 322, 329, row of each municipality (CHF thousands)"), src(AGE_FILE, `sheet ${AGE_SHEET}, column Totale`), contribSrc],
       context: [{ label: { it: "Totale 311 + 322 + 329", en: "Total 311 + 322 + 329" }, value: CULTURE.reduce((s, c) => s + ls[c], 0) / 1000, unit: "mio CHF" },
         { label: { it: "Contributi alle istituzioni (2025)", en: "Contributions to institutions (2025)" }, value: contribTotal, unit: "mio CHF" }],
       comparison: cultCmp, related: ["cultura.spesa", "cultura.lac", "cultura.musei"],
@@ -261,7 +261,7 @@ export async function cultura(register: Municipality[], src: Src) {
         en: `The City's spending on sport (line 341): CHF ${n(ls["341"] / 1000, 1)} million in 2024, with CHF ${n(lr["341"] / 1000, 1)} million of revenue; per resident it ranks ${sportCmp.lugano.rank} in Ticino. The City's sports facilities had ${n(sport.tb)} visits in 2025 (${n(sport.ta)} in 2024); the fall comes mainly from the closure of the Carona pool.` },
       value: sportCmp.lugano.value, unit: "CHF / abitante", year: 2024, area: "Lugano", kind: "derived",
       method: { it: "Voce 341 «Sport» (conto economico 2024) divisa per la popolazione al 31.12.2024.", en: "Line 341 'Sport' (2024 accounts) divided by the population at 31.12.2024." },
-      source: [src(APPENDICE, "sheet TabD, column 341, row of each municipality (CHF thousands)"), usc(F.lic, `PDF p. ${sport.p} (book p. 112–113): 'Utenza' and 'Offerta'`)],
+      source: [src(APPENDICE, "sheet TabD, column 341, row of each municipality (CHF thousands)"), src(AGE_FILE, `sheet ${AGE_SHEET}, column Totale`), usc(F.lic, `PDF p. ${sport.p} (book p. 112–113): 'Utenza' and 'Offerta'`)],
       context: [{ label: { it: "Entrate agli impianti (2025)", en: "Facility visits (2025)" }, value: sport.tb, unit: "persone" }, { label: { it: "Spesa 341", en: "Spending 341" }, value: ls["341"] / 1000, unit: "mio CHF" }],
       comparison: sportCmp, related: ["cultura.spesa", "cultura.pse"],
       detail: [
