@@ -60,7 +60,7 @@ tre passi (totale, riquadri, la scheda di una voce); il cielo ha i suoi tre pass
   abitante del settore (2024) e il suo rango in Ticino.
 - **La scheda di una voce** dà preventivo, consuntivo e scarto, la spiegazione della Città quando c'è, le pagine dei due
   messaggi e le fonti, e apre la stessa scheda completa che su un computer.
-- **Il tuo franco** ripartisce un importo scritto da chi legge nelle proporzioni della spesa 2025 per funzione (o
+- **Ripartizione di un importo** ripartisce un importo scritto da chi legge nelle proporzioni della spesa 2025 per funzione (o
   dicastero): importo × spesa del settore ÷ spesa totale. Ogni quadratino è un franco su cento, arrotondato, quindi i
   quadratini possono non sommare esattamente 100. Mostra solo proporzioni: la spesa della Città non è pagata solo dalle
   imposte, e l'importo è quello di chi legge, non un conto delle imposte.
@@ -375,7 +375,7 @@ conti 2025, non dove è andato un franco.
   sono ciò che la voce incassa da sé (tasse di utilizzo, rimborsi del Cantone, sussidi). 62 delle 72 voci hanno un costo
   netto positivo e si dividono una somma di CHF 384.63 milioni. 9 voci incassano più di quanto costano (tra cui 910 Imposte
   senza il gettito, 961 Interessi e 969 Beni patrimoniali) e la voce 970 non ha cifre: non ricevono quota.
-- lorda: quota di una voce = il suo costo / il costo totale di CHF 490.69 milioni, come fa «Il tuo franco» per funzione.
+- lorda: quota di una voce = il suo costo / il costo totale di CHF 490.69 milioni, come fa «Ripartizione di un importo» per funzione.
 
 I franchi sono arrotondati in modo che le righe diano esattamente l'importo: in centesimi sotto CHF 100, in franchi interi
 da CHF 100.

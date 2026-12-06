@@ -12,7 +12,7 @@ the datasets that are not published. In Italian and English.
 
 The page opens on plain charts: what the City spent against the approved budget, the sectors as tiles sized by what they
 spent, each sector as a list of its lines' gaps around the budget, a card for each line with its pages, sources and, for
-large gaps, the City's reason, "Il tuo franco" (how an amount splits in the proportions of 2025 spending) and a
+large gaps, the City's reason, "Ripartizione di un importo" (how an amount splits in the proportions of 2025 spending) and a
 searchable table. A first visit is offered a three-step tour, which moves only when the visitor clicks. On a computer
 the sky is the explore mode, one click away ("✦ Esplora il cielo"); the browser remembers it if the visitor chooses it.
 Same data, same addresses: a link shared from a phone opens the same line on a computer.

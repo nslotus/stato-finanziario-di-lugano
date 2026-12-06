@@ -1,7 +1,7 @@
 // Lugano: spesa 2025 rispetto al preventivo, on a phone, and the "Riquadri" view on a computer. Up to 720px wide (or on a wider
 // screen when the reader chooses "Riquadri" instead of the sky) the page is read by scrolling and tapping:
 // the sectors as tiles, a sector as its lines' gaps around the budget, a line as a card that slides up from the bottom,
-// "Il tuo franco" and a searchable table. It reads the same window.CIELO and uses the page's own wording, cards and
+// "Ripartizione di un importo" and a searchable table. It reads the same window.CIELO and uses the page's own wording, cards and
 // deep dive (assets/app.js, loaded first), and keeps the same addresses: #settore/2 is a sector, #settore/212 a line,
 // #settore/212/scheda its full card, #quadro the overview. A link copied on a phone opens the same thing on a computer.
 "use strict";
@@ -575,7 +575,7 @@
   addEventListener("keydown", (e) => { if (e.key === "Escape" && pt) endPt(); });
 
   // ---------- switching between the phone and the sky ----------
-  // every screen opens on these views; on a wide screen the reader may choose the sky instead ("✦ Esplora il cielo"),
+  // every screen opens on these views; on a wide screen the reader may choose the sky instead ("✦ Esplorate il cielo"),
   // and that choice is kept in this browser
   let tiles = true; try { tiles = localStorage.getItem("cielo-layout") !== "sky"; } catch {}
   const want = () => mq.matches || tiles;

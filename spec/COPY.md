@@ -31,10 +31,10 @@ tax: {
   lede2: (amt, a, b) => `Dei vostri CHF ${amt} di imposta comunale, CHF ${a.v} corrispondono a «${a.n}» e CHF ${b.v} a «${b.n}».`,
   live: (amt, k, top) => `Aggiornato: CHF ${amt} ripartiti su ${k} voci. La più grande: ${top.n}, CHF ${top.v}.`,
   levels: { functions: "Per funzione", lines: "Per voce" },
-  bases: { net: "Costo netto (consigliato)", gross: "Spesa lorda (come «Il tuo franco»)" },
+  bases: { net: "Costo netto (consigliato)", gross: "Spesa lorda (come «Ripartizione di un importo»)" },
   basisHelp: {
     net: "Ogni voce pesa quanto costa alla Città dopo i propri ricavi (tasse di utilizzo, rimborsi del Cantone, sussidi).",
-    gross: "Ogni voce pesa quanto spende, senza tener conto dei propri ricavi. È il metodo di «Il tuo franco»."
+    gross: "Ogni voce pesa quanto spende, senza tener conto dei propri ricavi. È il metodo di «Ripartizione di un importo»."
   },
   cols: { name: "Voce", share: "Quota", chf: "CHF", more: "La voce" },
   share: (p) => `${p}%`,

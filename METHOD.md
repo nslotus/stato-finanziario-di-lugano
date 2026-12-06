@@ -57,7 +57,7 @@ three steps. Neither starts or moves on by itself:
   spent and "not budgeted". For functions, the sector's figure per resident (2024) and its rank in Ticino are shown.
 - **A line's card** gives budget, actual and gap, the City's explanation where there is one, the pages of the two
   messages and the sources, and opens the same full card as on a computer.
-- **Il tuo franco** splits an amount typed by the reader in the proportions of 2025 spending by function (or
+- **Ripartizione di un importo** ("Your franc") splits an amount typed by the reader in the proportions of 2025 spending by function (or
   department): amount × spending of the sector ÷ total spending. Each square is one franc in a hundred, rounded, so the
   squares may not add up to exactly 100. It shows proportions only: the City's spending is not paid for by taxes alone,
   and the amount is the reader's, not a tax bill.
@@ -340,7 +340,7 @@ franc paid for which service, so the page shows proportions of the 2025 accounts
   itself (fees, refunds from the Canton, grants). 62 of the 72 lines have a positive net cost and share a pool of CHF
   384.63 million. 9 lines earn more than they cost (among them 910 Taxes without the tax yield, 961 Interest and 969
   Financial assets) and line 970 has no figures: they get no share.
-- gross: a line's share = its cost / the total cost of CHF 490.69 million, as "Il tuo franco" does by function.
+- gross: a line's share = its cost / the total cost of CHF 490.69 million, as "Ripartizione di un importo" does by function.
 
 The francs are rounded so the rows add up exactly to the amount: in centimes below CHF 100, in whole francs from CHF 100.
 
