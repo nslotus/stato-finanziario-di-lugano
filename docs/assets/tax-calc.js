@@ -66,29 +66,6 @@
     return { amount, basis, level, unit, rows, mandatedChf, total: Math.round(rows.reduce((s, r) => s + r.chf, 0) * 100) / 100 };
   }
 
-  // ---- OPTIONAL, experimental: income and wealth -> cantonal base tax -> municipal tax ----
-  function scaleTax(rows, amountRaw, divisor) {                  // divisor: 100 for percent, 1000 for per mille
-    let a = amountRaw, prevUp = 0, tax = 0;
-    for (let i = 0; i < rows.length; i++) {
-      const r = rows[i];
-      if (r.upTo == null || a <= r.upTo) return i === 0 ? a * r.rate / divisor : tax + (a - prevUp) * r.rate / divisor;
-      tax = r.taxAtUpTo; prevUp = r.upTo;
-    }
-    return tax;
-  }
-  function estimate(input, TAX) {
-    const E = TAX.estimator; if (!E) throw new Error("estimator not shipped");
-    const cat = input.category === "B" ? "B" : "A";
-    const income = Math.floor(Math.max(0, input.taxableIncome || 0) / E.incomeRoundTo) * E.incomeRoundTo;
-    const wealth = Math.floor(Math.max(0, input.taxableWealth || 0) / E.wealthRoundTo) * E.wealthRoundTo;
-    const incomeTax = income < E.exemptIncome[cat] ? 0 : scaleTax(E.scales[cat], income, 100);
-    const wealthTax = wealth < E.exemptWealth ? 0 : scaleTax(E.scales.wealthPerMille, wealth, 1000);
-    const cantonalBase = incomeTax + wealthTax;
-    const municipal = cantonalBase * TAX.multiplier.pf / 100;
-    const r2 = (v) => Math.round(v * 100) / 100;
-    return { category: cat, income, wealth, incomeTax: r2(incomeTax), wealthTax: r2(wealthTax), cantonalBase: r2(cantonalBase), multiplier: TAX.multiplier.pf, municipal: r2(municipal) };
-  }
-
   // Share link, made only when the visitor asks: "#imposte/<whole francs>", plus "/lordo" on the gross basis.
   // Amounts that round outside 1..SHARE_MAX get no link (null); a segment is read back only if it is such an integer.
   const SHARE_MAX = 1e7;
@@ -102,5 +79,5 @@
     const v = Number(segment); return v <= SHARE_MAX ? v : null;
   }
 
-  return { parseAmount, allocate, estimate, roundParts, shareHash, amountFromHash, MAX };
+  return { parseAmount, allocate, roundParts, shareHash, amountFromHash, MAX };
 });

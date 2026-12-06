@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- The experimental estimator (taxable income and wealth to municipal tax) is deleted: `estimate()` and its tests,
+  the 2025 tariff and the `estimator` block of `tax.js`, the two sources only it cited (Bollettino ufficiale 36/2024,
+  ESTV Foglio cantonale; they were listed under "Come è calcolato" as if the calculation used them), its Italian
+  and English strings, and its parts of `spec/`. No screen ever asked for those amounts; the municipal tax is
+  printed on the same notice that the field already takes; and the estimate ignored the tax brake, the personal tax
+  and the municipal property tax, so it would have been the one figure on the page not from the accounts, and the
+  least accurate. `tax.js` is 2.5 KB smaller. It is in the git history if it is ever wanted again.
 - Reviewer's note on fingerprints and source meaning:
   - Check 8 (and check 15 with pypdf) no longer accepts a number just because it is printed somewhere on the cited
     page. Each of the 36 figures read from a PDF has an anchor in `src/anchors.json`, the printed text around the

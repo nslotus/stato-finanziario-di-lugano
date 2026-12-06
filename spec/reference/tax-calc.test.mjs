@@ -2,7 +2,7 @@
 import test from "node:test"; import assert from "node:assert/strict";
 import fs from "node:fs"; import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
-const { parseAmount, allocate, estimate, shareHash, amountFromHash } = require("./tax-calc.js");
+const { parseAmount, allocate, shareHash, amountFromHash } = require("./tax-calc.js");
 const TAX = JSON.parse(fs.readFileSync(new URL("../example/tax.json", import.meta.url), "utf8"));
 const V = JSON.parse(fs.readFileSync(new URL("../fixtures/vectors.json", import.meta.url), "utf8"));
 
@@ -27,22 +27,6 @@ test("allocate: lines with negative net cost get nothing on the net basis", () =
   for (const code of ["910", "969", "961", "963"]) assert.equal(r.rows.find((x) => x.code === code), undefined);
 });
 test("data: shares sum to 1", () => { for (const k of ["shareNet", "shareGross"]) for (const L of ["lines", "functions"]) assert.ok(Math.abs(TAX[L].reduce((s, x) => s + x[k], 0) - 1) < 1e-9); });
-
-test("estimate: reproduces the official 'imposta dovuta' at every category bound (scales A, B, wealth)", () => {
-  for (const cat of ["A", "B"]) for (const row of TAX.estimator.scales[cat]) {
-    if (row.upTo == null) continue;
-    const got = estimate({ taxableIncome: row.upTo, category: cat }, TAX).incomeTax;
-    assert.ok(Math.abs(got - row.taxAtUpTo) < 0.15 + row.upTo * 0.00003, `${cat} ${row.upTo}: ${got} vs ${row.taxAtUpTo}`);
-  }
-  for (const row of TAX.estimator.scales.wealthPerMille) { if (row.upTo == null) continue; assert.ok(Math.abs(estimate({ taxableWealth: row.upTo }, TAX).wealthTax - row.taxAtUpTo) < 0.15); }
-});
-test("estimate: below the exempt minimum is zero; rounding down to 100/1000", () => {
-  assert.equal(estimate({ taxableIncome: 12499 }, TAX).incomeTax, 0);
-  assert.equal(estimate({ taxableIncome: 20300, category: "B" }, TAX).incomeTax, 0);
-  assert.equal(estimate({ taxableWealth: 199999 }, TAX).wealthTax, 0);
-  assert.equal(estimate({ taxableIncome: 50049 }, TAX).income, 50000);
-});
-test("estimate: municipal = cantonal base x 77%", () => { const r = estimate({ taxableIncome: 91400 }, TAX); assert.equal(r.municipal, Math.round(r.cantonalBase * 77) / 100); });
 
 test("share link: no amount by default; opt-in carries it; bad segments are ignored", () => {
   assert.equal(shareHash(null), "#imposte");

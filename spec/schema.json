@@ -55,40 +55,9 @@
         "consuntivo2025",
         "preventivo2025",
         "dcMoltiplicatori",
-        "cs2026",
-        "bu36_2024",
-        "estvTI"
+        "cs2026"
       ],
       "description": "Extend this enum when a source is added"
-    },
-    "tariffRow": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "upTo",
-        "rate",
-        "taxAtUpTo"
-      ],
-      "properties": {
-        "upTo": {
-          "type": [
-            "integer",
-            "null"
-          ],
-          "description": "Upper bound of the category in CHF; null for the last, open category"
-        },
-        "rate": {
-          "type": "number",
-          "description": "Percent (income) or per mille (wealth) of the part of income in this category; the first category applies to the whole amount up to its bound"
-        },
-        "taxAtUpTo": {
-          "type": [
-            "number",
-            "null"
-          ],
-          "description": "Tax due at the category's upper bound, as printed in the official table; null for the last category"
-        }
-      }
     },
     "strs": {
       "type": "object",
@@ -472,99 +441,6 @@
           "note": {
             "$ref": "#/$defs/i18n",
             "description": "Optional one-sentence caveat for lines whose name misleads (990, 710, 022); it is a sentence fragment starting in lower case"
-          }
-        }
-      }
-    },
-    "estimator": {
-      "type": "object",
-      "additionalProperties": false,
-      "description": "OPTIONAL. Present only if the income-to-tax estimate ships. Experimental until checked against the official cantonal calculator.",
-      "required": [
-        "status",
-        "year",
-        "cantonalMultiplierPct",
-        "incomeRoundTo",
-        "wealthRoundTo",
-        "exemptIncome",
-        "exemptWealth",
-        "scales",
-        "sources"
-      ],
-      "properties": {
-        "status": {
-          "enum": [
-            "experimental",
-            "verified"
-          ]
-        },
-        "year": {
-          "type": "integer"
-        },
-        "cantonalMultiplierPct": {
-          "const": 100
-        },
-        "incomeRoundTo": {
-          "const": 100
-        },
-        "wealthRoundTo": {
-          "const": 1000
-        },
-        "exemptIncome": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "A",
-            "B"
-          ],
-          "properties": {
-            "A": {
-              "type": "integer"
-            },
-            "B": {
-              "type": "integer"
-            }
-          }
-        },
-        "exemptWealth": {
-          "type": "integer"
-        },
-        "scales": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "A",
-            "B",
-            "wealthPerMille"
-          ],
-          "properties": {
-            "A": {
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/tariffRow"
-              },
-              "description": "Art. 35 cpv. 1 LT: single people without dependants"
-            },
-            "B": {
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/tariffRow"
-              },
-              "description": "Art. 35 cpv. 2 LT: married couples, and single parents / people supporting dependants"
-            },
-            "wealthPerMille": {
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/tariffRow"
-              },
-              "description": "Art. 49 LT, per mille"
-            }
-          }
-        },
-        "sources": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/sourceId"
           }
         }
       }

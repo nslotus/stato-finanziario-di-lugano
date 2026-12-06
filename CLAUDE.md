@@ -21,4 +21,4 @@ You are working on a static, bilingual (IT/EN) civic-data website about the City
 - Do not touch `data/data.js` or `data/data-more.js`. Do not push. Do not add dependencies; tests use Node's built-in `node:test` (`node --test tests/<file>.mjs`).
 
 ## The feature being added: "Le mie imposte / My taxes"
-A calculator in the tiles/phone UI. The visitor enters the municipal tax they paid (default) or, in an optional experimental mode, taxable income and wealth; the page shows how that amount splits across the City's functions and lines, using shares from `data/tax.js` (`window.TAX`). Method: each line's share = (cost − own revenue) / Σ positive net costs (2025 accounts). Lines set by the Canton or a consortium are flagged. It is an estimate, never a tax assessment.
+A calculator in the tiles/phone UI. The visitor enters the municipal tax they paid; the page shows how that amount splits across the City's functions and lines, using shares from `data/tax.js` (`window.TAX`). Method: each line's share = (cost − own revenue) / Σ positive net costs (2025 accounts). Lines set by the Canton or a consortium are flagged. It is an estimate, never a tax assessment.

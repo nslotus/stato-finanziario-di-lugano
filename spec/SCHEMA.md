@@ -77,7 +77,6 @@ Nine lines already carry the site's `cant` tag (≥90% of the cited accounts): s
 | `functions[10]` | array | `{code, name{it,en}, hash, costMio, netPositiveMio, shareNet, shareGross, shareNetMandated}`; `hash` is the site route `settore/<f>` |
 | `groups[43]` | array | `{code (2 digits), fn, label{it,en}}`, for the optional middle level |
 | `lines[72]` | array | see 3.1 |
-| `estimator` | object, **optional** | income → cantonal base tax, 2025 tariffs; `status: "experimental"`; omit the whole key to ship without the estimator (see 5) |
 | `sources` | map | `id → {publisher, title, url, pages, note}` (6 sources, all with URLs) |
 | `strings` | `{it:{title,unit}, en:{…}}` | only the title. **All UI wording lives in `assets/app.js` under `T[lang].tax`** (see COPY.md), as for every other screen |
 | `version` | `{schema, data, method}` | `method` bumps when the allocation formula changes |
@@ -131,16 +130,9 @@ Top lines on the net basis: 412 Case medicalizzate, di riposo e di cura 10.26% (
 **Worked example, a municipal tax bill of CHF 4'000** (net basis, lines level; rounded to francs by largest remainder so the rows add to exactly 4'000):
 412 → CHF 410 · 930 → 329 · 990 → 271 · 022 → 266 · 512 → 263 · 111 → 188 · 212 → 173 · 615 → 146 · 710 → 46. CHF 1'413 (35.3%) sits in lines the canton or a consortium sets. These values are fixtures in `fixtures/vectors.json` and are asserted by `reference/tax-calc.test.mjs`.
 
-## 5. The optional `estimator` block (income → tax)
+## 5. The `estimator` block: not built
 
-Only read this if you decide to ship the "estimate it for me" mode. **Recommendation: ship v1 without it** (omit the key) and add it as v1.1 once its output has been compared with the cantonal calculator (BUILD.md step 13).
-
-* `scales.A` = Art. 35 cpv. 1 LT (single people without dependants); `scales.B` = Art. 35 cpv. 2 LT (married couples; single parents and people supporting dependants); `scales.wealthPerMille` = Art. 49 LT. 2025 values, from the Bollettino ufficiale n. 36 of 8.11.2024, pp. 274–275 (income) and the ESTV *Foglio cantonale TI* (wealth).
-* Row semantics: `upTo` is the category's upper bound; `rate` is % (income) or ‰ (wealth) of the slice above the previous bound (the first row's rate applies to the whole amount up to its bound); `taxAtUpTo` is the official "imposta dovuta per il reddito massimo di ogni categoria". The generator re-derives each `taxAtUpTo` from the rates and fails if a transcription error exceeds rate-rounding.
-* Inputs are **taxable income** (*reddito imponibile*) and **taxable wealth** (*sostanza imponibile*) as printed on the assessment, not salary. Income is rounded down to CHF 100, wealth to CHF 1'000; income under CHF 12'500 (A) or CHF 20'400 (B) and wealth under CHF 200'000 are exempt; cantonal multiplier 100%.
-* Output: `incomeTax + wealthTax = cantonal base tax`; municipal tax = base × `multiplier.pf` / 100 (77 for 2025).
-* Not modelled: deductions (the user must already have them applied, hence "taxable"), the *freno fiscale* (Art. 49a LT, relief to 60% of taxable income), the personal tax (a fixed amount per adult, billed separately), the municipal property tax, church tax, federal tax, and any 2026 tariff (top rate 14.0% from 2026).
-* Unverified: the behaviour of the last, open category ("in avanti"): the table's inner rows follow the marginal rule above, and the reference code applies the same rule to the last row; this has **not** been confirmed against the cantonal calculator.
+There is no `estimator` block (income → tax, 2025 tariffs). See `BUILD.md`, step 13, for why it was dropped.
 
 ## 6. Regenerating and versioning
 

@@ -77,21 +77,6 @@ const outFns = D.fns.map((f) => {
 const outGroups = D.groups.map((g) => ({ code: g.code, fn: g.code[0], label: trL(g.label) }));
 const mandatedShare = round(outLines.filter((l) => l.mandate).reduce((s, l) => s + l.shareNet, 0), 6);
 
-// ---- the Ticino cantonal tariff 2025 (for the optional estimator). Source: Bollettino ufficiale delle leggi n. 36, 8.11.2024, pp. 274-275 (Art. 35) ----
-// [upTo, ratePercentOfCategory, taxDueAtUpTo]; first row: rate applies to the whole income up to 12'500; later rows to the slice above the previous upTo.
-const A = [[12500, 0.16, 20.0], [17400, 5.232, 276.4], [20800, 5.949, 478.65], [26000, 3.923, 682.65], [30100, 7.499, 990.1], [39900, 9.461, 1917.25], [52700, 10.377, 3245.5], [58100, 10.988, 3838.85], [73000, 11.8, 5597.05], [91400, 11.597, 7730.95], [113900, 12.47, 10536.6], [227800, 13.08, 25435.0], [380600, 14.04, 46888.1], [null, 14.5, null]];
-const B = [[20400, 0.145, 29.6], [24800, 3.923, 202.25], [28200, 4.36, 350.5], [33100, 2.616, 478.65], [42300, 3.923, 839.6], [47800, 6.54, 1199.3], [60600, 7.848, 2203.85], [79800, 10.116, 4146.05], [90400, 11.074, 5319.9], [122600, 12.645, 9391.45], [141000, 12.034, 11605.7], [183200, 12.906, 17052.1], [227800, 13.777, 23196.85], [303900, 14.302, 34080.35], [761400, 14.65, 101102.5], [null, 14.5, null]];
-const W = [[200000, 1.0, 200.0], [280000, 2.0, 360.0], [700000, 2.5, 1410.0], [1380000, 3.0, 3450.0], [null, 2.5, null]];   // per mille; Art. 49 LT (ESTV Foglio cantonale TI, Sept. 2025)
-const tariffRows = (t) => t.map(([upTo, rate, taxAtUpTo]) => ({ upTo, rate, taxAtUpTo }));
-// consistency check of the transcription: each anchor should equal previous anchor + slice * rate (within rate rounding)
-for (const [name, t, div] of [["A", A, 100], ["B", B, 100], ["W", W, 1000]]) {
-  for (let i = 1; i < t.length - 1; i++) {
-    const calc = t[i - 1][2] + (t[i][0] - t[i - 1][0]) * (t[i][1] / div);
-    const tol = (t[i][0] - t[i - 1][0]) * 0.00002 + 0.1;
-    if (Math.abs(calc - t[i][2]) > tol) throw new Error(`tariff ${name} row ${i}: ${calc} vs ${t[i][2]}`);
-  }
-}
-
 const TAX = {
   schemaVersion: 1,
   dataVersion: "2025.1",
@@ -131,21 +116,11 @@ const TAX = {
   functions: outFns,
   groups: outGroups,
   lines: outLines,
-  estimator: {
-    status: "experimental", year: 2025,
-    cantonalMultiplierPct: 100,
-    incomeRoundTo: 100, wealthRoundTo: 1000,
-    exemptIncome: { A: 12500, B: 20400 }, exemptWealth: 200000,
-    scales: { A: tariffRows(A), B: tariffRows(B), wealthPerMille: tariffRows(W) },
-    sources: ["bu36_2024", "estvTI"],
-  },
   sources: {
     consuntivo2025: { publisher: "Città di Lugano", title: "Messaggio municipale no. 12700, Consuntivo 2025 (23 aprile 2026)", url: "https://www.lugano.ch/dam/jcr:ba72012d-214d-44e7-b29c-f94db736fe98/20260423-consuntivo-2025-messaggio.pdf", pages: "12, 40, 47, 50, 57, 238-241", note: "gettito 258.0 (pp. 12, 57); fabbisogno 234'265'083.08 (p. 40); moltiplicatore PF 77% / PG 82% (pp. 13, 57)" },
     preventivo2025: { publisher: "Città di Lugano", title: "Messaggio municipale no. 12068, Preventivo 2025", url: "https://www.lugano.ch/dam/jcr:e41cc168-7d55-48fe-ae68-48517ff418aa/messaggio-preventivo-2025.pdf", pages: "47, 205", note: "§5.2 fissazione del moltiplicatore 2025 (p. 47); risoluzione (p. 205)" },
     dcMoltiplicatori: { publisher: "Repubblica e Cantone Ticino, Divisione delle contribuzioni", title: "Moltiplicatori d'imposta comunali", url: "https://www4.ti.ch/dfe/dc/sportello/moltiplicatori-comunali", pages: "", note: "Lugano 2025: PF 77 / PG 82; 2026: PF 80 / PG 85; imposta comunale = moltiplicatore × imposta cantonale base" },
     cs2026: { publisher: "Città di Lugano", title: "Comunicato stampa 23.10.2025: Preventivo 2026 e Piano finanziario 2026-2033", url: "https://www.lugano.ch/dam/jcr:0a793cce-fba0-4c83-b596-e65560732832/20251023-cs-preventivo-2026-piano-finanziario-2026-2033.pdf", pages: "", note: "moltiplicatore 2026 PF 80%, PG 85%" },
-    bu36_2024: { publisher: "Repubblica e Cantone Ticino", title: "Bollettino ufficiale delle leggi n. 36, 8 novembre 2024: Decreto esecutivo concernente l'imposizione delle persone fisiche valido per il periodo fiscale 2025 (Art. 35 LT)", url: "https://www4.ti.ch/fileadmin/DFE/DC/DOC-TRIBUTARIA/2025/D-BU_036-DE_Imposizione_PF_2025.pdf", pages: "274-275", note: "scale dell'imposta sul reddito 2025" },
-    estvTI: { publisher: "Amministrazione federale delle contribuzioni (ESTV/AFC)", title: "Foglio cantonale TI (stato settembre 2025)", url: "https://www.estv.admin.ch/dam/fr/sd-web/3a0uXxSoTvU5/ti-it.pdf", pages: "", note: "Art. 49 LT, imposta sulla sostanza; Art. 49a freno fiscale" },
   },
   strings: {
     it: { title: "Le mie imposte", unit: "CHF" },

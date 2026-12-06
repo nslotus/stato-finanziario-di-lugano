@@ -158,7 +158,6 @@ const T = {
       eyebrow: "Imposta comunale · conti 2025",
       lede: "Quanto avete pagato di imposta comunale a Lugano? Inseritelo e vedete come si ripartisce tra i servizi della Città, in base ai conti 2025.",
       privacy: "Il calcolo avviene nel vostro browser. Nessun importo viene inviato, salvato o registrato.",
-      modes: { bill: "Ho la notifica", estimate: "Stimatemela (sperimentale)" },
       amountLabel: "Imposta comunale pagata (CHF)",
       amountHelp: "La trovate nel calcolo dell'imposta comunale che vi invia il Comune: indica l'imposta cantonale base, il moltiplicatore e l'imposta comunale. Non l'imposta cantonale né quella federale.",
       amountPlaceholder: "per esempio 4'200",
@@ -210,19 +209,7 @@ const T = {
       shareNote: "Il link contiene il vostro importo: chi lo apre lo vede.",
       srcT: "Fonti di questo calcolo",
       basisName: { net: "costo netto", gross: "spesa lorda" },
-      srcLine: (year, basis, m, v) => `Consuntivo ${year} della Città di Lugano (dati versione ${v}), ripartito per ${basis}. Moltiplicatore ${m.year}: ${m.pf}% per le persone fisiche, ${m.pg}% per le giuridiche.`,
-      est: {
-        title: "Stima dall'imponibile (sperimentale)",
-        warn: "È una stima grezza. Applica le aliquote cantonali 2025 al reddito e alla sostanza imponibili, quelli della notifica di tassazione, non lo stipendio. Non tiene conto del freno fiscale, dell'imposta personale né di quella immobiliare comunale. Per una cifra esatta usate il calcolatore del Cantone.",
-        income: "Reddito imponibile (CHF)",
-        wealth: "Sostanza imponibile (CHF)",
-        category: "Situazione",
-        cats: { A: "Persona sola, senza persone a carico", B: "Coniugi, oppure con figli o persone a carico" },
-        result: (base, mult, muni) => `Imposta cantonale base stimata: CHF ${base}. × ${mult}% = imposta comunale stimata: CHF ${muni}.`,
-        useIt: "Usa questa cifra",
-        official: "Calcolatore ufficiale del Cantone ↗",
-        officialUrl: "https://www4.ti.ch/dfe/dc/sportello/calcolatori-dimposta/"
-      }
+      srcLine: (year, basis, m, v) => `Consuntivo ${year} della Città di Lugano (dati versione ${v}), ripartito per ${basis}. Moltiplicatore ${m.year}: ${m.pf}% per le persone fisiche, ${m.pg}% per le giuridiche.`
     },
     sources: "Fonti", how: "Come leggerla", doc: "documento", row: "riga", facts: "Altre cifre del settore", trend: "Spesa 2023–2027 (mio CHF)", trendKey: "Pieno: consuntivo. Tratteggio: preventivo.",
     openFn: (k) => `Apri i ${k} gruppi`, openLine: "Apri la voce", lines: (k) => `${k} ${k === 1 ? "voce" : "voci"}`, path: "Percorso", back: "Torna al cielo",
@@ -306,7 +293,6 @@ const T = {
       eyebrow: "Municipal tax · 2025 accounts",
       lede: "How much municipal tax did you pay in Lugano? Enter it and see how it splits across the City's services, based on the 2025 accounts.",
       privacy: "The calculation runs in your browser. No amount is sent, saved or recorded.",
-      modes: { bill: "I have my tax bill", estimate: "Estimate it for me (experimental)" },
       amountLabel: "Municipal tax paid (CHF)",
       amountHelp: "You find it in the municipal tax calculation the City sends you: it shows the cantonal base tax, the multiplier and the municipal tax. Not the cantonal or federal tax.",
       amountPlaceholder: "for example 4,200",
@@ -358,19 +344,7 @@ const T = {
       shareNote: "The link contains your amount: anyone who opens it will see it.",
       srcT: "Sources of this calculation",
       basisName: { net: "net cost", gross: "gross spending" },
-      srcLine: (year, basis, m, v) => `City of Lugano ${year} accounts (data version ${v}), split by ${basis}. Multiplier ${m.year}: ${m.pf}% for individuals, ${m.pg}% for companies.`,
-      est: {
-        title: "Estimate from taxable amounts (experimental)",
-        warn: "This is a rough estimate. It applies the 2025 cantonal rates to taxable income and taxable wealth, the figures on your assessment notice, not your salary. It ignores the tax brake, the personal tax and the municipal property tax. For an exact figure use the Canton's calculator.",
-        income: "Taxable income (CHF)",
-        wealth: "Taxable wealth (CHF)",
-        category: "Situation",
-        cats: { A: "Single person, no dependants", B: "Married couple, or with children or dependants" },
-        result: (base, mult, muni) => `Estimated cantonal base tax: CHF ${base}. × ${mult}% = estimated municipal tax: CHF ${muni}.`,
-        useIt: "Use this figure",
-        official: "The Canton's official calculator ↗",
-        officialUrl: "https://www4.ti.ch/dfe/dc/sportello/calcolatori-dimposta/"
-      }
+      srcLine: (year, basis, m, v) => `City of Lugano ${year} accounts (data version ${v}), split by ${basis}. Multiplier ${m.year}: ${m.pf}% for individuals, ${m.pg}% for companies.`
     },
     sources: "Sources", how: "How to read it", doc: "document", row: "row", facts: "Other figures in this sector", trend: "Spending 2023–2027 (CHF million)", trendKey: "Solid: actual. Dashed: budget.",
     openFn: (k) => `Open its ${k} groups`, openLine: "Open this line", lines: (k) => `${k} ${k === 1 ? "line" : "lines"}`, path: "Path", back: "Back to the sky",
