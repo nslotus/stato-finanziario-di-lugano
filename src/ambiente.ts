@@ -4,7 +4,7 @@
 // activity (the City's energy plan says so); wastewater runs through regional consortia.
 
 import { type Datum, type Source, type Star, type Text } from "./catalog";
-import { fail, norm, num, sheet, type Row } from "./adapters/common";
+import { fail, findPage, norm, num, sheet, type Row } from "./adapters/common";
 import { AGE_FILE, matcher, type Municipality } from "./adapters/municipalities";
 import { APPENDICE } from "./adapters/sel";
 import { readPdf } from "./adapters/pdf";
@@ -38,10 +38,6 @@ const WASTE: [string, string, string, boolean][] = [
 const N = String.raw`\d{1,3}(?:[’'] ?\d{3})*`, DEC = String.raw`\d{1,3}(?:['’]\d{3})*\.\d`;
 const int = (s: string) => Number(s.replace(/[\s’']/g, ""));
 const dec = (s: string) => Number(s.replace(/[\s’']/g, ""));
-function findPage(pages: string[], re: RegExp, file: string) {
-  for (let i = 0; i < pages.length; i++) { const m = pages[i]?.match(re); if (m) return { p: i + 1, m }; }
-  return fail(`${file}: phrase not found ${re}`);
-}
 
 export async function ambiente(register: Municipality[], src: Src) {
   // ---- function 7 by line

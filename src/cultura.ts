@@ -3,7 +3,7 @@
 // phrases by page; every figure is checked against a total, a sum or a printed difference.
 
 import { compare, type Datum, type Source, type Star, type Text } from "./catalog";
-import { fail, norm, num, sheet, type Row } from "./adapters/common";
+import { fail, findPage, norm, num, sheet, type Row } from "./adapters/common";
 import { AGE_FILE, AGE_SHEET, matcher, type Municipality } from "./adapters/municipalities";
 import { APPENDICE } from "./adapters/sel";
 import { BUDGET27_MSG } from "./adapters/finance";
@@ -48,10 +48,6 @@ const int = (s: string) => Number(s.replace(/[\s’']/g, ""));
 const dec = (s: string) => Number(s.replace(/[’'\s]/g, "").replace(",", "."));
 /** Page texts of the given pages (all when omitted), as a sparse array by page number − 1. */
 const pdfPages = async (file: string, wanted?: number[]) => (await readPdf(file, wanted)).pages;
-function findPage(pages: string[], re: RegExp, file: string) {
-  for (let i = 0; i < pages.length; i++) { const m = pages[i]?.match(re); if (m) return { p: i + 1, m }; }
-  return fail(`${file}: phrase not found ${re}`);
-}
 /** the same, on text with every space removed (press releases whose words are split across text items) */
 const squeeze = (pages: string[]) => pages.map((s) => (s ?? "").replace(/\s+/g, ""));
 /**

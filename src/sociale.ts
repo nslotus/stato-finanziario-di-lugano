@@ -6,7 +6,7 @@
 import * as XLSX from "xlsx";
 import { readFileSync } from "node:fs";
 import { type Datum, type Source, type Star, type Text } from "./catalog";
-import { fail, norm, num, rawPath, sheet, type Row } from "./adapters/common";
+import { fail, findPage, norm, num, rawPath, sheet, type Row } from "./adapters/common";
 import { matcher, type Municipality } from "./adapters/municipalities";
 import { APPENDICE } from "./adapters/sel";
 import { readPdf } from "./adapters/pdf";
@@ -33,10 +33,6 @@ const N = String.raw`\d{1,3}(?:[’'] ?\d{3})*`;
 type Item = { s: string; x: number; y: number };
 /** Page texts and positioned items of the given pages (all when omitted). */
 const pdfRead = (file: string, wanted?: number[]) => readPdf(file, wanted);
-function findPage(pages: string[], re: RegExp, file: string) {
-  for (let i = 0; i < pages.length; i++) { const m = pages[i]?.match(re); if (m) return { p: i + 1, m }; }
-  return fail(`${file}: phrase not found ${re}`);
-}
 /**
  * A column chart printed as loose labels: year labels on one baseline, value labels above their columns.
  * Pairs each year with the one value label centred over it (within 6 points); fails on a missing or double match.

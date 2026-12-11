@@ -4,7 +4,7 @@
 // the police call-out chart by position; every figure is checked against a printed total or a second source.
 
 import { type Datum, type Source, type Star, type Text } from "./catalog";
-import { fail, norm, num, sheet, type Row } from "./adapters/common";
+import { fail, findPage, norm, num, sheet, type Row } from "./adapters/common";
 import { matcher, type Municipality } from "./adapters/municipalities";
 import { APPENDICE } from "./adapters/sel";
 import { readPdf, type Item } from "./adapters/pdf";
@@ -34,10 +34,6 @@ const CALLOUTS: Record<string, string> = {
 };
 const N = String.raw`\d{1,3}(?:[’'] ?\d{3})*`;
 const int = (s: string) => Number(s.replace(/[\s’']/g, ""));
-function findPage(pages: string[], re: RegExp, file: string) {
-  for (let i = 0; i < pages.length; i++) { const m = pages[i]?.match(re); if (m) return { p: i + 1, m }; }
-  return fail(`${file}: phrase not found ${re}`);
-}
 /** "name 2024 2025 change (pct)" rows ending in a "∑ total total" row; fails if the rows do not add up. */
 function twoYearTable(pages: string[], names: string[], file: string) {
   const re = new RegExp(names.map((nm) => `${nm} (${N}) (${N}) \\S+ \\([^)]*\\)`).join(" ") + ` [∑Σ] (${N}) (${N})`);

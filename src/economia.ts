@@ -4,7 +4,7 @@
 // Boundaries: the newest USTAT sheets use the 2025 municipalities (100); comparisons use each table's own set and say so.
 
 import { compare, type Source, type Star, type Text } from "./catalog";
-import { fail, norm, num, sheet, type Row } from "./adapters/common";
+import { fail, findPage, norm, num, sheet, type Row } from "./adapters/common";
 import { AGE_FILE, matcher, type Municipality } from "./adapters/municipalities";
 import { ALLEGATO, APPENDICE } from "./adapters/sel";
 import { readPdf } from "./adapters/pdf";
@@ -21,10 +21,6 @@ export const F = {
 /** Page texts of the given pages (all when omitted). */
 const pdfPages = async (file: string, wanted?: number[]) => (await readPdf(file, wanted)).pages;
 /** First page matching a phrase: its number (1-based) and the match. */
-function findPage(pages: string[], re: RegExp, file: string) {
-  for (let i = 0; i < pages.length; i++) { const m = pages[i]?.match(re); if (m) return { p: i + 1, m }; }
-  return fail(`${file}: phrase not found ${re}`);
-}
 /** "41’ 499" → 41499; "1 2.0" → 12.0 (the PDFs split digits into separate text items) */
 const int = (s: string) => Number(s.replace(/[\s’']/g, ""));
 const N = String.raw`\d{1,3}(?:[’'] ?\d{3})*`;

@@ -8,7 +8,7 @@
 import { readFileSync } from "node:fs";
 import * as XLSX from "xlsx";
 import type { Datum, Source, Star, Text } from "./catalog";
-import { fail, rawPath } from "./adapters/common";
+import { fail, findPage, rawPath } from "./adapters/common";
 import { readPdf, type Item } from "./adapters/pdf";
 import { BUDGET27_MSG } from "./adapters/finance";
 
@@ -27,10 +27,6 @@ const M = String.raw`\d{1,3}(?:[’']\d{3})*\.\d\d`, D = String.raw`-?\d{1,3}(?:
 const A = String.raw`\d{1,3}(?: \d{3})*,\d\d`; // account detail: 1 019 495,86
 const money = (s: string) => Number(s.replace(/[’'\s]/g, "").replace(",", "."));
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-function findPage(pages: string[], re: RegExp, file: string) {
-  for (let i = 0; i < pages.length; i++) { const m = pages[i]?.match(re); if (m) return { p: i + 1, m }; }
-  return fail(`${file}: phrase not found ${re}`);
-}
 const close = (a: number, b: number, what: string) => { if (Math.abs(a - b) > 0.011) fail(`${what}: ${a} vs ${b}`); };
 
 export async function iniziative(src: Src) {
