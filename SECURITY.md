@@ -11,3 +11,21 @@ under the repository's *Security* tab) rather than a public issue.
 
 In scope: the page in `docs/`, the build and verification code in `src/`, the workflow in `.github/`. Errors in figures
 are not security issues; please report them in a public issue so that everyone can see the correction.
+
+## What the page enforces, and what the hosting cannot
+
+The Content Security Policy in `docs/index.html` is `default-src 'none'; script-src 'self'; style-src 'self';
+font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'`: no inline script or style, no `eval`, no
+request to any other origin. `npm test` fails if it loosens, or if a style, script or event-handler attribute appears in
+the page or its scripts. The one way an amount reaches the address bar is the share link of *Le mie imposte*, made only
+when the visitor asks for it; the page reads it once and removes it from the address and the history.
+
+GitHub Pages serves the site and does not let a repository set HTTP response headers. Because the policy is a `<meta>`
+tag, it cannot carry `frame-ancestors`, `report-uri` or `sandbox`, and there is no `X-Frame-Options`,
+`Permissions-Policy` or `Cross-Origin-Opener-Policy` header. Another site can therefore frame the page. The page has no
+account, no form that submits and nothing to steal, so framing exposes no data; moving to a host that sets headers
+would close it.
+
+The build is reproducible offline: `npm run verify` rebuilds every generated file from the archived sources and checks
+it is byte-identical, every source is pinned by SHA-256 in `sources/MANIFEST.json`, npm packages are installed from
+the lockfile with their integrity hashes, pypdf by hash, and the GitHub Actions are pinned to commit SHAs.
