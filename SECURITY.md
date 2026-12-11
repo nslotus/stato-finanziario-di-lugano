@@ -18,7 +18,8 @@ The Content Security Policy in `docs/index.html` is `default-src 'none'; script-
 font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'`: no inline script or style, no `eval`, no
 request to any other origin. `npm test` fails if it loosens, or if a style, script or event-handler attribute appears in
 the page or its scripts. The one way an amount reaches the address bar is the share link of *Le mie imposte*, made only
-when the visitor asks for it; the page reads it once and removes it from the address and the history.
+when the visitor asks for it; the page reads it once and replaces it with plain `#imposte` in the address bar and in the tab's back/forward entry. The
+browser's own history list still records the link that was opened, as it does any address.
 
 GitHub Pages serves the site and does not let a repository set HTTP response headers. Because the policy is a `<meta>`
 tag, it cannot carry `frame-ancestors`, `report-uri` or `sandbox`, and there is no `X-Frame-Options`,
