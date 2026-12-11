@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- Handover clean-up, nothing on the page changes:
+  - The CSP drops `style-src 'unsafe-inline'`. Markup strings carry computed styles as `data-css`, set through the
+    CSSOM by `inlineCss` after each render. `tests/csp.test.mjs` fails if the policy loosens or an inline style,
+    script or event-handler attribute comes back. `SECURITY.md` says what the policy enforces and what GitHub Pages
+    cannot (no response headers, so no `frame-ancestors`).
+  - `npm test` runs the tax calculator's tests and the CSP tests, in CI too. The stale reference calculator in
+    `spec/reference/` is removed; `docs/assets/tax-calc.js` is the one copy.
+  - New `CONTRIBUTING.md` (data flow, scripts, common changes); `CLAUDE.md` brought up to date; Dependabot proposes
+    updates to the pinned GitHub Actions.
+  - Dead code removed: 20 unused declarations in `src/`, three functions, two strings and one CSS rule on the page;
+    the six copies of `findPage` are one, in `src/adapters/common.ts`. The rebuild is byte-identical.
+
 - The experimental estimator (taxable income and wealth to municipal tax) is deleted: `estimate()` and its tests,
   the 2025 tariff and the `estimator` block of `tax.js`, the two sources only it cited (Bollettino ufficiale 36/2024,
   ESTV Foglio cantonale; they were listed under "Come è calcolato" as if the calculation used them), its Italian
