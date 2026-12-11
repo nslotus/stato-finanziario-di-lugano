@@ -22,6 +22,7 @@
     "verify:selftest": "tsx src/selftest.ts",
     "verify:online": "tsx src/online.ts",
     "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
     "serve": "node scripts/serve.js"
   },
   "dependencies": {

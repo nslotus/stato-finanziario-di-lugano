@@ -1,4 +1,4 @@
-// Run: node --test tests/tax-calc.test.mjs   (Node >= 18, no dependencies)
+// Run: npm test   (node:test, no dependencies)
 // TAX comes from docs/data/tax.js (window.TAX). The sibling tax.json is generated and not committed.
 import test from "node:test"; import assert from "node:assert/strict";
 import fs from "node:fs"; import vm from "node:vm"; import { createRequire } from "node:module";

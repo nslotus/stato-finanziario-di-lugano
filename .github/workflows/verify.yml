@@ -1,7 +1,8 @@
-# Runs every check of npm run verify on each push and pull request: source fingerprints, citations, sums, ranks,
-# printed values (read with pdf.js and again with pypdf), translations, a full rebuild from the archived sources and the
-# generated docs; then npm run verify:selftest, which plants known errors and requires the checks to catch them. No
-# keys, no network beyond installing the locked dependencies (npm by lockfile, pypdf by hash). Actions are pinned.
+# Runs the typecheck, the unit tests (npm test) and every check of npm run verify on each push and pull request:
+# source fingerprints, citations, sums, ranks, printed values (read with pdf.js and again with pypdf), translations, a
+# full rebuild from the archived sources and the generated docs; then npm run verify:selftest, which plants known errors
+# and requires the checks to catch them. No keys, no network beyond installing the locked dependencies (npm by
+# lockfile, pypdf by hash). Actions are pinned.
 name: verify
 on:
   push:
@@ -24,6 +25,7 @@ jobs:
           "$RUNNER_TEMP/venv/bin/python" -m pip install --quiet --require-hashes --only-binary=:all: -r requirements-verify.txt
           echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
       - run: npm run typecheck
+      - run: npm test
       - run: npm run verify
       - run: npm run verify:selftest
       - name: The committed files are the ones the build produces
