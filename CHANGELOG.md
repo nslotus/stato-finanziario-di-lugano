@@ -13,6 +13,11 @@
     updates to the pinned GitHub Actions.
   - Dead code removed: 20 unused declarations in `src/`, three functions, two strings and one CSS rule on the page;
     the six copies of `findPage` are one, in `src/adapters/common.ts`. The rebuild is byte-identical.
+  - Integrity wording, for a reader who knows what a hash is: `SECURITY.md` and `METHOD.md` §3 say what the SHA-256
+    fingerprints prove (a file is the one recorded) and what they do not (who archived it, or when; the manifest is in
+    the same repository, commits are unsigned). `PROVENANCE.md` gives the full commit IDs of the `dati-di-lugano`
+    pins; `SOURCES.md` and `FONTI.md` label their hash column as a 16-digit prefix; the share-link helpers are
+    `shareFragment` and `amountFromFragment`, since they build an address fragment, not a hash.
 
 - The experimental estimator (taxable income and wealth to municipal tax) is deleted: `estimate()` and its tests,
   the 2025 tariff and the `estimator` block of `tax.js`, the two sources only it cited (Bollettino ufficiale 36/2024,
