@@ -50,6 +50,7 @@ Same data, same addresses: a link shared from a phone opens the same line on a c
 | [`method/`](method/) | The source map of each sector: what was looked for, found, read and rejected |
 | [`METHOD.md`](METHOD.md) | How numbers are read, defined, calculated and checked ([`METODO.md`](METODO.md) in Italian) |
 | [`PROVENANCE.md`](PROVENANCE.md) | Where the code and data come from, and what changed |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How the repository fits together, what each script does, and how to change it |
 
 ## Two languages, updated together
 
@@ -64,13 +65,16 @@ The documents exist in English and in Italian and **must be updated together, in
 
 The page itself is in both languages; the Italian source notes are in
 [`translations/sources-it.json`](translations/sources-it.json) (check 9). [`CHANGELOG.md`](CHANGELOG.md),
-[`PROVENANCE.md`](PROVENANCE.md), the source maps in [`method/`](method/) and the code's comments are in English only.
+[`PROVENANCE.md`](PROVENANCE.md), [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md), `CLAUDE.md`, the source maps in
+[`method/`](method/) and the code's comments are in English only.
 
 ## Commands
 
 ```
 npm ci                 # install the locked dependencies (Node.js 25.9.0, see .nvmrc; CI uses the same)
 python -m pip install --require-hashes --only-binary=:all: -r requirements-verify.txt   # pypdf, for check 15
+npm run typecheck      # type-check the build code in src/
+npm test               # unit tests of the tax calculator and of the page's CSP rules
 npm run verify         # every check, including a full rebuild from the archived sources
 npm run verify:quick   # every check except the rebuild
 npm run verify:selftest  # plants known errors and requires the checks to catch them

@@ -52,6 +52,7 @@ condiviso da un telefono apre la stessa voce su un computer.
 | [`method/`](method/) | La mappa delle fonti di ogni settore: che cosa è stato cercato, trovato, letto e scartato (in inglese) |
 | [`METODO.md`](METODO.md) | Come le cifre vengono lette, definite, calcolate e controllate ([`METHOD.md`](METHOD.md) in inglese) |
 | [`PROVENANCE.md`](PROVENANCE.md) | Da dove vengono il codice e i dati, e che cosa è cambiato (in inglese) |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Come si compone il repository, che cosa fa ogni script e come modificarlo (in inglese) |
 
 ## Due lingue, aggiornate insieme
 
@@ -66,13 +67,16 @@ I documenti esistono in inglese e in italiano e **vanno aggiornati insieme, nell
 
 La pagina stessa è in entrambe le lingue; le indicazioni delle fonti in italiano sono in
 [`translations/sources-it.json`](translations/sources-it.json) (controllo 9). [`CHANGELOG.md`](CHANGELOG.md),
-[`PROVENANCE.md`](PROVENANCE.md), le mappe delle fonti in [`method/`](method/) e i commenti del codice sono solo in inglese.
+[`PROVENANCE.md`](PROVENANCE.md), [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md), `CLAUDE.md`, le mappe delle fonti in
+[`method/`](method/) e i commenti del codice sono solo in inglese.
 
 ## Comandi
 
 ```
 npm ci                 # install the locked dependencies (Node.js 25.9.0, see .nvmrc; CI uses the same)
 python -m pip install --require-hashes --only-binary=:all: -r requirements-verify.txt   # pypdf, for check 15
+npm run typecheck      # type-check the build code in src/
+npm test               # unit tests of the tax calculator and of the page's CSP rules
 npm run verify         # every check, including a full rebuild from the archived sources
 npm run verify:quick   # every check except the rebuild
 npm run verify:selftest  # plants known errors and requires the checks to catch them
@@ -80,7 +84,8 @@ npm run all            # rebuild: build → staff → site → docs
 npm run serve          # view the page at http://127.0.0.1:8080/
 ```
 
-(Installare le dipendenze fissate con Node.js 25.9.0; installare pypdf per il controllo 15; tutti i controlli con la
+(Installare le dipendenze fissate con Node.js 25.9.0; installare pypdf per il controllo 15; verificare i tipi del codice in
+`src/`; i test del calcolatore delle imposte e delle regole CSP della pagina; tutti i controlli con la
 ricostruzione completa; tutti tranne la ricostruzione; il test dei controlli; ricostruire tutto; vedere la pagina in locale.)
 
 ## Licenze

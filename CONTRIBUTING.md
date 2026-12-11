@@ -78,4 +78,4 @@ npm run typecheck && npm test && npm run verify
 ```
 
 One concern per commit. Commit messages follow `type(scope): summary` (`fix`, `feat`, `copy`, `chore`, `docs`, `ci`,
-`data`, `verify`). Security reports go through [`SECURITY.md`](SECURITY.md); errors in figures go in a public issue.
+`data`, `verify`, `refactor`, `security`). Security reports go through [`SECURITY.md`](SECURITY.md); errors in figures go in a public issue.
