@@ -26,7 +26,7 @@ The documents remain under the terms of their publishers (see [\`sources/README.
 
 ${manifest.length} documents, ${kb(manifest.reduce((t, m) => t + m.bytes, 0))}.
 
-| File | Publisher | Original | Retrieved | Size | SHA-256 | Cited by |
+| File | Publisher | Original | Retrieved | Size | SHA-256, first 16 hex digits (full value in the manifest) | Cited by |
 |---|---|---|---|---|---|---|
 ${manifest.map((m) => `| [\`${cell(m.file.replace("sources/", ""))}\`](${encodeURI(m.file)}) | ${cell(m.publisher)} | [link](${m.url}) | ${m.retrieved.slice(0, 10)} | ${kb(m.bytes)} | \`${m.sha256.slice(0, 16)}…\` | ${(citedBy.get(m.file)?.size ?? 0)} |`).join("\n")}
 `;
@@ -73,7 +73,7 @@ SHA-256 e segnala un errore se un file è cambiato. I documenti restano soggetti
 
 ${manifest.length} documenti, ${kb(manifest.reduce((t, m) => t + m.bytes, 0))}.
 
-| File | Editore | Originale | Scaricato | Dimensione | SHA-256 | Citato da |
+| File | Editore | Originale | Scaricato | Dimensione | SHA-256, prime 16 cifre esadecimali (valore completo nel manifest) | Citato da |
 |---|---|---|---|---|---|---|
 ${manifest.map((m) => `| [\`${cell(m.file.replace("sources/", ""))}\`](${encodeURI(m.file)}) | ${cell(pubIt(m.publisher))} | [collegamento](${m.url}) | ${m.retrieved.slice(0, 10)} | ${kb(m.bytes)} | \`${m.sha256.slice(0, 16)}…\` | ${(citedBy.get(m.file)?.size ?? 0)} |`).join("\n")}
 `;

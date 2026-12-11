@@ -7,7 +7,7 @@ SHA-256 e segnala un errore se un file è cambiato. I documenti restano soggetti
 
 76 documenti, 134.1 MB.
 
-| File | Editore | Originale | Scaricato | Dimensione | SHA-256 | Citato da |
+| File | Editore | Originale | Scaricato | Dimensione | SHA-256, prime 16 cifre esadecimali (valore completo nel manifest) | Citato da |
 |---|---|---|---|---|---|---|
 | [`sel-2024-allegato.xlsx`](sources/sel-2024-allegato.xlsx) | Cantone Ticino, Sezione degli enti locali | [collegamento](https://www4.ti.ch/fileadmin/DI/DI_DI/SEL/Comuni/DatiFinanziari/StatisticaFinanziaria/2024-allegato.xlsx) | 2026-10-14 | 461 KB | `51b46683fcc10e4a…` | 25 |
 | [`sel-2024-appendice.xlsx`](sources/sel-2024-appendice.xlsx) | Cantone Ticino, Sezione degli enti locali | [collegamento](https://www4.ti.ch/fileadmin/DI/DI_DI/SEL/Comuni/DatiFinanziari/StatisticaFinanziaria/2024-appendice.xlsx) | 2026-10-14 | 376 KB | `c9b6c6bff7e249b6…` | 26 |
