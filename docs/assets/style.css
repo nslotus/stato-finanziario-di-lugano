@@ -91,7 +91,7 @@ img { max-width: 100%; }
   #table tr:hover td { background: rgba(190, 205, 255, 0.05); }
 
   /* the floating card next to a chosen star */
-  #peek { position: fixed; z-index: 6; width: 19rem; padding: 14px 16px 12px; border-radius: 14px; background: rgba(9, 12, 24, 0.86); border: 1px solid var(--line); backdrop-filter: blur(14px);
+  #peek { --hue: #fff; position: fixed; z-index: 6; width: 19rem; padding: 14px 16px 12px; border-radius: 14px; background: rgba(9, 12, 24, 0.86); border: 1px solid var(--line); backdrop-filter: blur(14px);
     display: grid; gap: 8px; cursor: pointer; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55); transition: opacity 0.2s, border-color 0.2s; }
   #peek:hover { border-color: color-mix(in srgb, var(--hue) 60%, transparent); }
   #peek .p-x { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; padding: 0; font-size: 16px; line-height: 1; background: none; }
@@ -255,6 +255,7 @@ img { max-width: 100%; }
   .ch { width: 100%; height: auto; display: block; overflow: visible; }
   .ch text { font: 500 11px var(--sans); fill: var(--muted); text-anchor: middle; }
   .ch .ch-v { fill: var(--ink); font-size: 11px; }
+  .ch text.ch-start { text-anchor: start; }
   .ch-zero { stroke: rgba(190, 205, 255, 0.3); }
   .b-a { fill: color-mix(in srgb, var(--ch) 80%, white); }
   .b-b { fill: none; stroke: color-mix(in srgb, var(--ch) 80%, white); stroke-dasharray: 3 2.5; }

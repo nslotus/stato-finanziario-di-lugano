@@ -78,6 +78,15 @@ const tr = (it) => (lang === "en" ? EN[it] ?? it : it);
 for (const sl of D.org.slices) { const en = EN[sl.name.it]; if (en) { sl.name.en = en; sl.account.en = sl.account.en.replace(sl.name.it, en); } }
 const n = (v, d = 1) => v.toLocaleString("de-CH", { minimumFractionDigits: d, maximumFractionDigits: d });
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+// The CSP allows no inline style (no style-src 'unsafe-inline'), so no markup string carries a style attribute: a
+// computed style travels as data-css="prop:value;…" and inlineCss(root) sets it through the CSSOM, which the CSP allows,
+// right after the string is rendered.
+const inlineCss = (root) => {
+  for (const el of root.querySelectorAll("[data-css]")) {
+    for (const d of el.dataset.css.split(";")) { const i = d.indexOf(":"); if (i > 0) el.style.setProperty(d.slice(0, i).trim(), d.slice(i + 1).trim()); }
+    el.removeAttribute("data-css");
+  }
+};
 const sgn = (v, d = 1) => `${v > 0 ? "+" : v < 0 ? "−" : "±"}${n(Math.abs(v), d)}`;
 const RAD = Math.PI / 180;
 
@@ -631,7 +640,7 @@ const side = (p) => (p == null || p >= 0 ? "up" : "down");
 // the City's departments text: the page of the 2025 accounts message it is on, and a cut at a word for the short cards
 const pageOf = (p) => (p ? ` <span class="small">(p. ${p})</span>` : "");
 const cutWords = (x, m) => { if (x.length <= m) return x; const y = x.slice(0, m - 1), sp = y.lastIndexOf(" "); return (sp > m * 0.6 ? y.slice(0, sp) : y).replace(/[\s,;:.…–-]+$/, "") + "…"; };
-const bars = (b, c) => { const m = Math.max(b, c, 1e-9); return `<div class="bars" aria-hidden="true"><span class="bb" style="width:${(b / m) * 100}%"></span><span class="ba" style="width:${(c / m) * 100}%"></span></div>`; };
+const bars = (b, c) => { const m = Math.max(b, c, 1e-9); return `<div class="bars" aria-hidden="true"><span class="bb" data-css="width:${(b / m) * 100}%"></span><span class="ba" data-css="width:${(c / m) * 100}%"></span></div>`; };
 // the net gap: the cost gap less the revenue gap (null where the revenue is not known)
 const netOf = (b, c, rb, rc) => (rb == null || rc == null ? null : (c - rc) - (b - rb));
 // the net-gap explanation is printed once per screen: on the small card (peek), the phone card (which covers the list and
@@ -696,7 +705,7 @@ function select(s, center) {
     ${netSummary(s, s.b, s.c, s.rb, s.rc)}
     ${s.whyNet ? whyHtml(s, 230, true, s.whyNet, t.whyNet) : ""}${s.why ? whyHtml(s, 230) : said ? `<p class="say"><b>${said[0]}:</b> «${esc(cutWords(said[1], 230))}»${pageOf(said[2])}</p>` : ""}
     <div class="open">${s.kind === "fn" ? Wd().open(V.groups.filter((x) => x.code[0] === s.f.code).length) : t.openLine} <span aria-hidden="true">→</span></div>`;
-  peek.hidden = false; placePeek();
+  inlineCss(peek); peek.hidden = false; placePeek();
 }
 // the card can be dragged anywhere on the sky; once moved it stays there (also for the next star) until ↺ puts it back
 let peekPinned = null, peekDrag = null, peekDragged = false;
@@ -775,7 +784,7 @@ function groupCard(g, current) {
     ${g.text?.length ? `<button class="more" data-say="${g.code}" aria-expanded="${!!sayOpen}">${t.say} <span aria-hidden="true">${sayOpen ? "▴" : "▾"}</span></button>` : ""}</div>
     ${sayOpen ? `<div class="sayall">${g.text.map((x, i) => `<p>${esc(x)}${pageOf(g.textPages?.[i])}</p>`).join("")}</div>` : ""}
     ${open ? `<ul class="lines">${kids.map((l) => `<li><button data-line="${l.code}" class="${current === l.code ? "cur" : ""}"><code>${l.code}</code><span>${esc(L(l.label))}</span>
-      <s class="${side(l.p)}" style="--w:${Math.min(1, Math.abs(l.p ?? 100) / 25) * 50}%"></s><em>${devText(l)}</em></button></li>`).join("")}</ul>` : ""}
+      <s class="${side(l.p)}" data-css="--w:${Math.min(1, Math.abs(l.p ?? 100) / 25) * 50}%"></s><em>${devText(l)}</em></button></li>`).join("")}</ul>` : ""}
   </article>`;
 }
 function fnCard(f) {
@@ -823,7 +832,7 @@ const solid = (st) => !st || st === "actual" || st === "paid";
 function hbarsHtml(c) {
   const rows = c.data, max = Math.max(...rows.map((r) => Math.abs(r.value)), 1e-9);
   return `<div class="hb">${rows.map((r) => `<div class="hb-row"><span class="hb-l">${r.star && XS[r.star] ? `<button class="lk" data-star="${r.star}">${esc(L(r.label))}</button>` : /^f\d$/.test(r.key ?? "") ? `<button class="lk" data-open-fn="${r.key.slice(1)}">${esc(L(r.label))}</button>` : esc(L(r.label))}</span>
-    <span class="hb-t"><i class="${solid(r.status) ? "" : "dash"}" style="width:${(Math.abs(r.value) / max) * 100}%"></i></span><b>${r.value < 0 ? "−" : ""}${val(Math.abs(r.value), c.unit, c.digits)}</b></div>`).join("")}</div>
+    <span class="hb-t"><i class="${solid(r.status) ? "" : "dash"}" data-css="width:${(Math.abs(r.value) / max) * 100}%"></i></span><b>${r.value < 0 ? "−" : ""}${val(Math.abs(r.value), c.unit, c.digits)}</b></div>`).join("")}</div>
     <p class="ch-cap">${esc(c.caption ? L(c.caption) : unitText(c.unit))}</p>`;
 }
 let stripeSeq = 0;   // each chart's stripe pattern needs its own id: a shared one would vanish with a hidden chart
@@ -910,7 +919,7 @@ function scatterHtml(rel, W = 560) {
   let g = `<line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}" class="ch-zero"/><line x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${H - m.b}" class="ch-zero"/>`;
   for (const p of pts) g += `<circle cx="${X_(p.x)}" cy="${Y_(p.y)}" r="${Math.min(9, 1.6 + Math.sqrt(p.pop) / 45)}" class="${p.name === "Lugano" ? "sc-l" : "sc"}"><title>${esc(p.name)}: ${val(p.x, a.unit)} · ${val(p.y, b.unit)}</title></circle>`;
   const lu = pts.find((p) => p.name === "Lugano");
-  if (lu) g += `<text x="${X_(lu.x) + 12}" y="${Y_(lu.y) + 4}" class="ch-v" style="text-anchor:start">Lugano</text>`;
+  if (lu) g += `<text x="${X_(lu.x) + 12}" y="${Y_(lu.y) + 4}" class="ch-v ch-start">Lugano</text>`;
   g += `<text x="${(m.l + W - m.r) / 2}" y="${H - 6}" class="ch-x">${esc(L(a.label))} (${esc(unitText(a.unit))})</text><text x="10" y="${(H - m.b) / 2}" class="ch-x" transform="rotate(-90 10 ${(H - m.b) / 2})">${esc(L(b.label))} (${esc(unitText(b.unit))})</text>`;
   return `<figure class="rel"><h4>${esc(L(rel.label))}</h4><svg class="ch" viewBox="0 0 ${W} ${H}" role="img">${g}</svg><figcaption class="ch-cap">${esc(L(rel.about))}</figcaption></figure>`;
 }
@@ -996,6 +1005,7 @@ function writeOverview() {
   ovEl.innerHTML = `<div class="ov-bar"><h1>${t.ovTitle}</h1><button id="ov-x">${phoneUI?.active() ? t.close : t.back}</button></div>
     <nav class="ov-nav">${nav.map(([id, label]) => `<button data-ov="${id}">${esc(label)}</button>`).join("")}</nav>
     <div class="ov-body">${chapters}${staff}${missing}</div>`;
+  inlineCss(ovEl);
   ovEl.querySelector("#ov-x").onclick = () => showOverview(false);
   ovEl.querySelectorAll("[data-ov]").forEach((b) => (b.onclick = () => { ovEl.querySelector(`#ov-${b.dataset.ov}`)?.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" }); history.replaceState(history.state, "", `#quadro/${b.dataset.ov}`); }));
 }
@@ -1045,11 +1055,11 @@ function renderFocus(from) {
       <button id="f-close">${phoneUI?.active() ? t.close : t.back}</button></header>
     <div class="f-line"><span>${hz()}</span></div><span class="f-tag up">↑ ${t.over}</span><span class="f-tag down">↓ ${t.under}</span>
     <svg class="f-links" aria-hidden="true"></svg>
-    <div class="orb" style="--r:${orbR}px"><div class="ball"></div><div class="orb-text"><div class="eyebrow">${s.kind === "fn" ? esc(L(f.account)) : `${Wd().unit} ${s.code}`}</div>
+    <div class="orb" data-css="--r:${orbR}px"><div class="ball"></div><div class="orb-text"><div class="eyebrow">${s.kind === "fn" ? esc(L(f.account)) : `${Wd().unit} ${s.code}`}</div>
       <h2>${esc(titleOf(s))}</h2><div class="dev ${side(s.p)}">${devText(s)}</div><div class="small">${t.budget} ${n(s.b, 2)} → ${t.actual} ${n(s.c, 2)} ${t.mio}</div>${netOf(s.b, s.c, s.rb, s.rc) == null ? "" : `<div class="small"><b>${t.net} ${sgn(netOf(s.b, s.c, s.rb, s.rc), 2)}</b></div>`}${netLineHtml(s.rnote)}
       ${s.only ? `<p class="small">${s.only === "actual" ? t.onlyActual : t.onlyBudget}</p>` : ""}${offScale(s) ? `<p class="small">${s.p > 0 ? "▲" : "▼"} ${t.offScale}</p>` : ""}${pagesOf(s)}</div></div>
     <div class="cards">${meaning.join("")}${context.join("")}</div>`;
-  focusEl.hidden = false; if (fresh) focusEl.scrollTop = 0;
+  inlineCss(focusEl); focusEl.hidden = false; if (fresh) focusEl.scrollTop = 0;
   // wire
   focusEl.querySelector("#f-close").onclick = closeFocus;
   const toSky = focusEl.querySelector('[data-crumb="sky"]'); if (toSky) toSky.onclick = closeFocus;   // phones have no sky to go back to
@@ -1137,8 +1147,9 @@ function layoutFocus(from) {
   links.innerHTML = all.map((it) => {
     const ctx = it.col === "C", ex = it.col === "L" ? it.x + cw : it.x, ey = it.y + 22, sx = cx + (it.col === "L" ? -r : r) * 0.92, sy = oy;
     const mx = (sx + ex) / 2;
-    return `<path d="M ${sx} ${sy} C ${mx} ${sy}, ${mx} ${ey}, ${ex} ${ey}" class="${ctx ? "ctx" : ""}" style="--d:${ctx ? 300 : 120}ms"/>`;
+    return `<path d="M ${sx} ${sy} C ${mx} ${sy}, ${mx} ${ey}, ${ex} ${ey}" class="${ctx ? "ctx" : ""}" data-css="--d:${ctx ? 300 : 120}ms"/>`;
   }).join("");
+  inlineCss(links);
 }
 addEventListener("resize", () => { if (focus) layoutFocus(null); writeSectors(); });
 

@@ -104,7 +104,7 @@
       // on a wide screen the tiles stay on the left and the chosen sector (or all sectors) is listed on the right
       main.innerHTML = behind === "franco" ? franco() : behind === "imposte" ? imposte() : behind === "tabella" ? table()
         : wide ? `<div class="ph-cols">${home(s?.f.code)}${s ? sector(s.f) : sectors()}</div>` : s ? sector(s.f) : home();
-      wire(behind);
+      inlineCss(main); wire(behind);
       root.scrollTop = scrolls.get(key) ?? 0;
       drawn = key; drawnTab = behind;
     }
@@ -148,7 +148,7 @@
       const rgb = gapRgb(f.pct), pw = w * ppu, ph = h * ppu, size = pw < 60 || ph < 46 ? "xs" : pw > 122 && ph > 107 ? "lg" : "";
       if (size === "xs") small.push({ f, rgb });
       const label = `${Wd().slice} ${f.code}, ${L(f.name)}: ${n(f.c25)} ${t.mio}, ${sgn(f.pct)}%`;
-      return `<button class="ph-tile ${size}${f.code === chosen ? " on" : ""}"${f.code === chosen ? ' aria-current="true"' : ""} data-go="${kOf()}/${f.code}" aria-label="${esc(label)}" style="left:${(x / WU) * 100}%;top:${(y / HU) * 100}%;width:${(w / WU) * 100}%;height:${(h / HU) * 100}%;--tf:rgb(${rgb});--tc:${inkOn(rgb)}">
+      return `<button class="ph-tile ${size}${f.code === chosen ? " on" : ""}"${f.code === chosen ? ' aria-current="true"' : ""} data-go="${kOf()}/${f.code}" aria-label="${esc(label)}" data-css="left:${(x / WU) * 100}%;top:${(y / HU) * 100}%;width:${(w / WU) * 100}%;height:${(h / HU) * 100}%;--tf:rgb(${rgb});--tc:${inkOn(rgb)}">
         ${size === "xs" ? (w >= 7 && h >= 7 ? `<b>${f.code}</b>` : "") : `<i class="c">${f.code}</i><b>${esc(L(f.name))}</b><span class="v">${n(f.c25)}</span><span class="g">${sgn(f.pct)}%</span>`}</button>`;
     }).join("");
     return `<section class="ph-screen">
@@ -157,8 +157,8 @@
       <p class="ph-sub">${p.budgetWas(n(b))} · ${gapSpan(b, c)}</p>
       ${Math.abs(bFn - b) > 0.005 ? `<p class="small ph-bfn">${p.byFn(n(bFn))}</p>` : ""}
       ${viewSeg()}
-      <div class="ph-tm" style="aspect-ratio:${WU} / ${HU}">${tiles}</div>
-      ${small.length ? `<div class="ph-small">${small.map(({ f, rgb }) => `<button data-go="${kOf()}/${f.code}"><i style="background:rgb(${rgb})"></i>${f.code} ${esc(L(f.name))} <b>${n(f.c25)}</b> <span class="${f.pct >= 0 ? "ph-up" : "ph-down"}">${sgn(f.pct)}%</span></button>`).join("")}</div>` : ""}
+      <div class="ph-tm" data-css="aspect-ratio:${WU} / ${HU}">${tiles}</div>
+      ${small.length ? `<div class="ph-small">${small.map(({ f, rgb }) => `<button data-go="${kOf()}/${f.code}"><i data-css="background:rgb(${rgb})"></i>${f.code} ${esc(L(f.name))} <b>${n(f.c25)}</b> <span class="${f.pct >= 0 ? "ph-up" : "ph-down"}">${sgn(f.pct)}%</span></button>`).join("")}</div>` : ""}
       <div class="ph-key" aria-hidden="true"><span class="ph-down">${p.less}</span><i></i><span class="ph-up">${p.more}</span><em>−${FULL}%</em><em>0</em><em>+${FULL}%</em></div>
       <p class="small">${p.tiles}</p>
       <details class="ph-how"><summary>${p.how}</summary>${p.howText.map((x) => `<p>${x}</p>`).join("")}<p>${t.neutral}</p><p><a href="${methodUrl()}" target="_blank" rel="noopener">${t.method} ↗</a></p></details>
@@ -181,7 +181,7 @@
       else {
         const w = Math.max(0.6, (Math.abs(v) / max) * SPAN), cls = onBudget(s) ? "on" : v > 0 ? "up" : "down";
         const txt = mode === "pct" ? `${sgn(v, 1)}%` : sgn(v, 2);
-        bar = `<span class="g-bar ${cls}" style="left:${v >= 0 ? 50 : 50 - w}%;width:${w}%"></span><span class="g-val" style="left:calc(${v >= 0 ? 50 + w : 50}% + 6px)">${txt}</span>`;
+        bar = `<span class="g-bar ${cls}" data-css="left:${v >= 0 ? 50 : 50 - w}%;width:${w}%"></span><span class="g-val" data-css="left:calc(${v >= 0 ? 50 + w : 50}% + 6px)">${txt}</span>`;
       }
       // screen readers hear the line and its figures; the drawn bar is hidden from them
       const name = s.kind === "fn" ? L(s.f.name) : L(s.label);
@@ -316,7 +316,7 @@
         <td>CHF ${n(r.chf, d)}</td>
         <td><button class="tx-see" data-go="${esc(it.hash)}" data-push>${esc(x.seeLine)}</button></td>
       </tr>
-      <tr class="tx-bar-row" aria-hidden="true"><td colspan="4"><div class="tx-bar" aria-hidden="true"><i style="--w:${((r.share / top) * 100).toFixed(1)}%"></i></div></td></tr></tbody>`;
+      <tr class="tx-bar-row" aria-hidden="true"><td colspan="4"><div class="tx-bar" aria-hidden="true"><i data-css="--w:${((r.share / top) * 100).toFixed(1)}%"></i></div></td></tr></tbody>`;
     }).join("");
     const table = `<table class="tx-table"><caption class="sr">${esc(x.title)}</caption>
       <colgroup><col class="tx-c-name"><col class="tx-c-share"><col class="tx-c-chf"><col class="tx-c-more"></colgroup>
@@ -340,6 +340,7 @@
       ${docs ? `<p class="small">${docs}</p>` : ""}<p class="small">${esc(x.disclaimer)}</p></div>`;
     body.innerHTML = `${toggles}${got.big ? `<p class="tx-err" role="alert">${esc(x.errors.big)}</p>` : ""}<p class="ph-sub">${esc(b ? x.lede2(n(got.value, d), a, b, d === 0 && got.value % 1 !== 0) : "")}</p>
       ${table}`;
+    inlineCss(body);
     more.innerHTML = `${notes.map((t) => `<p class="small">${esc(t)}</p>`).join("")}${srcBlock}${share}`;
     fillHow(got.value);
     const topIt = byCode.get(res.rows[0].code);
@@ -488,7 +489,7 @@
         <details class="mini"><summary>${t.sources}</summary>${srcHtml(V.source, view === "fn" ? s.code : null)}</details>
         <button class="ph-cta" data-full>${P().full} →</button>
       </div>`;
-    sheet.hidden = false; sheetCode = sheetKey(s);
+    inlineCss(sheet); sheet.hidden = false; sheetCode = sheetKey(s);
     if (fresh) sheet.querySelector(".sh-card").focus({ preventScroll: true });
   }
   function closeSheet() {
