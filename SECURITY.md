@@ -30,3 +30,9 @@ would close it.
 The build is reproducible offline: `npm run verify` rebuilds every generated file from the archived sources and checks
 it is byte-identical, every source is pinned by SHA-256 in `sources/MANIFEST.json`, npm packages are installed from
 the lockfile with their integrity hashes, pypdf by hash, and the GitHub Actions are pinned to commit SHAs.
+
+The SHA-256 values detect a changed file; they do not authenticate it. The manifest is in the same repository as the
+files, so anyone with commit access can change a file and its fingerprint together; the record of that is the
+repository's commit history, and the commits are not signed. The retrieval times in the manifest are stated, not
+timestamped. The seven files from `dati-di-lugano` are named after abbreviated commits; the full commit IDs are in
+[`PROVENANCE.md`](PROVENANCE.md), and the file's SHA-256, not the commit, is what pins it.

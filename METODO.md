@@ -124,6 +124,12 @@ l'impronta SHA-256. [`FONTI.md`](FONTI.md) li elenca con il numero di cifre che 
 - Alcuni collegamenti originali non restituiscono più lo stesso file (per esempio una pagina che è stata aggiornata). La
   copia archiviata e la sua impronta sono ciò da cui le cifre sono state lette; `npm run verify:online` (§6.4) mostra quali
   collegamenti la restituiscono ancora.
+- Che cosa provano le impronte: un file è, byte per byte, quello registrato nel manifest, quindi una modifica accidentale,
+  o la modifica di un file da solo, viene rilevata, e chiunque scarichi un documento può confermare che è quello da cui
+  sono state lette le cifre. Non provano chi l'ha archiviato né quando: il manifest sta nello stesso repository, quindi chi
+  può fare un commit può cambiare insieme un file e il suo SHA-256. Questo è visibile solo nella cronologia dei commit del
+  repository, che è la traccia di che cosa è stato archiviato e quando; i momenti di scaricamento nel manifest sono la
+  dichiarazione di chi ha archiviato, non una marca temporale.
 
 Ogni scheda di cifra cita almeno un file archiviato e una **indicazione di posizione**: il foglio, la riga e la colonna di
 un foglio di calcolo, oppure la pagina (numero di pagina del PDF, prima pagina = 1) e le parole stampate di un PDF.

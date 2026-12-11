@@ -110,6 +110,11 @@ fingerprint. [`SOURCES.md`](SOURCES.md) lists them with the number of figures th
   it are rebuilt.
 - Some original links no longer return the same file (for example a page that has been updated). The archived copy and
   its fingerprint are what the figures were read from; `npm run verify:online` (§6.4) shows which links still serve it.
+- What the fingerprints prove: a file is byte for byte the one recorded in the manifest, so an accidental change, or a
+  change to a file alone, is caught, and anyone who downloads a document can confirm it is the one the figures were read
+  from. They do not prove who archived it or when: the manifest sits in the same repository, so whoever can commit can
+  change a file and its SHA-256 together. That is visible only in the repository's commit history, which is the record
+  of what was archived and when; the retrieval times in the manifest are the archiver's statement, not a timestamp.
 
 Every figure record cites at least one archived file and a **locator**: the sheet, row and column of a spreadsheet, or
 the page (PDF page number, first page = 1) and the printed words of a PDF.
