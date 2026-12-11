@@ -88,7 +88,6 @@ const inlineCss = (root) => {
   }
 };
 const sgn = (v, d = 1) => `${v > 0 ? "+" : v < 0 ? "−" : "±"}${n(Math.abs(v), d)}`;
-const RAD = Math.PI / 180;
 
 const T = {
   it: {
@@ -192,7 +191,6 @@ const T = {
       },
       cols: { name: "Voce", share: "Quota", chf: "CHF", more: "La voce" },
       share: (p) => `${p}%`,
-      mandatedTag: "cantonale / consortile",
       mandated: (chf, p) => `CHF ${chf} (${p}%) corrispondono a voci il cui importo è fissato o calcolato dal Cantone o da un consorzio di comuni, non dal solo Municipio.`,
       mandatedNone: "Una voce senza il segno non è per forza una scelta del Municipio: la Città non pubblica la base legale di ogni spesa.",
       offsets: "Non ricevono quota le voci che incassano più di quanto costano (per esempio l'elettricità e gli interessi attivi). Anche le altre entrate non legate a un servizio, come le imposte alla fonte e le sopravvenienze d'imposta, non sono assegnate a nessuna voce: abbassano la quota di tutte nella stessa misura.",
@@ -223,7 +221,6 @@ const T = {
     sources: "Fonti", how: "Come leggerla", doc: "documento", row: "riga", facts: "Altre cifre del settore", trend: "Spesa 2023–2027 (mio CHF)", trendKey: "Pieno: consuntivo. Tratteggio: preventivo.",
     openFn: (k) => `Aprite i ${k} gruppi`, openLine: "Aprite la voce", lines: (k) => `${k} ${k === 1 ? "voce" : "voci"}`, path: "Percorso", back: "Tornate al cielo",
     cols: ["Codice", "Funzione", "Voce", "Preventivo", "Consuntivo", "Scarto", "Netto", "%"],
-    anchorText: (f) => `La funzione ${f.code} nel suo insieme: la stella più luminosa del suo spicchio di cielo. Le sue voci le stanno attorno, ciascuna alla propria altezza.`,
     onlyActual: "Questa voce non era nel preventivo 2025: la sua stella è allo zenit.", onlyBudget: "Questa voce era a preventivo ma nel 2025 non ha avuto costi: la sua stella è sul fondo del cielo, a −100%.",
   },
   en: {
@@ -327,7 +324,6 @@ const T = {
       },
       cols: { name: "Line", share: "Share", chf: "CHF", more: "The line" },
       share: (p) => `${p}%`,
-      mandatedTag: "cantonal / consortium",
       mandated: (chf, p) => `CHF ${chf} (${p}%) corresponds to lines whose amount is set or calculated by the Canton or by a consortium of municipalities, not by the Municipio alone.`,
       mandatedNone: "A line without the tag is not necessarily a choice of the Municipio: the City does not publish the legal basis of each expense.",
       offsets: "Lines that earn more than they cost (for example electricity and interest income) get no share. Other income not tied to a service, such as withholding taxes and tax windfalls, is not assigned to any line either: it lowers everyone's share by the same proportion.",
@@ -358,7 +354,6 @@ const T = {
     sources: "Sources", how: "How to read it", doc: "document", row: "row", facts: "Other figures in this sector", trend: "Spending 2023–2027 (CHF million)", trendKey: "Solid: actual. Dashed: budget.",
     openFn: (k) => `Open its ${k} groups`, openLine: "Open this line", lines: (k) => `${k} ${k === 1 ? "line" : "lines"}`, path: "Path", back: "Back to the sky",
     cols: ["Code", "Function", "Line", "Budget", "Actual", "Gap", "Net", "%"],
-    anchorText: (f) => `Function ${f.code} as a whole: the brightest star in its slice of sky. Its lines sit around it, each at its own height.`,
     onlyActual: "This line was not in the 2025 budget: its star is at the zenith.", onlyBudget: "This line was budgeted but had no costs in 2025: its star sits at the bottom of the sky, at −100%.",
   },
 };
@@ -1236,7 +1231,6 @@ const TOUR = {
 };
 const bigGap = (sign) => stars.filter((x) => x.kind === "line" && x.p != null && !x.only).sort((a, b) => sign * ((b.c - b.b) - (a.c - a.b)))[0];
 const elRect = (el) => { if (!el) return null; const r = el.getBoundingClientRect(); return r.width ? { x: r.left - 6, y: r.top - 6, w: r.width + 12, h: r.height + 12 } : null; };
-const starRect = (s) => (s && s._p ? { x: s._p.x - s._r - 16, y: s._p.y - s._r - 16, w: 2 * s._r + 32, h: 2 * s._r + 32, round: true } : null);
 function tourBase(v = "fn", m = "chf") {
   if (focus) { focusEl.classList.remove("on"); focusEl.hidden = true; focusEl.innerHTML = ""; focus = null; }
   toggleTable(false); intro.hidden = true; showLegend(false); showOverview(false);
@@ -1244,7 +1238,6 @@ function tourBase(v = "fn", m = "chf") {
   setView(v); select(null);
 }
 function showStar(c, s) { c.s = s; select(s, false); flyTo(s.az, s.alt, Math.min(fullSpan(), SLICE * 1.8)); }
-function showSlice(c) { const i = Math.min(2, V.slices.length - 1); c.f = V.slices[i]; c.s = stars.find((x) => x.kind === "fn" && x.f === c.f); flyTo(i * SLICE + SLICE / 2, 0, Math.min(fullSpan(), SLICE * 2.4)); select(c.s); }
 const mio = (s) => sgn(s.c - s.b, 2);
 // three steps, each moved on by the visitor: the horizon, the line furthest over budget with its card, and the way back
 const STEPS = [
