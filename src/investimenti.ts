@@ -44,13 +44,6 @@ export async function investimenti(src: Src) {
   const unschedSum = unsched.reduce((t, w) => t + unscheduled(w), 0) * 1000;
   const forecastOver = voted27.filter((w) => w.estimated > w.credit).sort((a, b) => (b.estimated - b.credit) - (a.estimated - a.credit));
   const yearTotal = (f: (w: PlanWork) => number) => voted27.reduce((t, w) => t + f(w), 0) * 1000;
-  const planNote = (w: Work): Text => {
-    const p = inPlan.get(w.code);
-    if (!p) return { it: "non è tra le opere del piano 2027", en: "not among the works in the 2027 plan" };
-    const k = (v: number) => n(v / 1000, 2);
-    return { it: `piano 2027: 2027–30 ${k(p.sum27_30)} · 2031–34 ${k(p.after30)} · mai previsti ${k(Math.max(0, unscheduled(p)))}`,
-      en: `2027 plan: 2027–30 ${k(p.sum27_30)} · 2031–34 ${k(p.after30)} · never scheduled ${k(Math.max(0, unscheduled(p)))}` };
-  };
   const tag = (name: string) => { const c = name.split(/:| - /)[0].trim(); const w = c.length >= 12 ? c : name; return w.length <= 40 ? w : w.split(" ").slice(0, 5).join(" ") + " …"; };
   const planLine = (w: Work, lang: "it" | "en") => {
     const p = inPlan.get(w.code), k = (v: number) => n(v / 1000, 2);

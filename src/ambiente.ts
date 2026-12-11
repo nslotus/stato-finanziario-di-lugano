@@ -3,7 +3,7 @@
 // waste includes businesses, tourists and secondary residences; energy and CO2 per person are inflated by economic
 // activity (the City's energy plan says so); wastewater runs through regional consortia.
 
-import { compare, type Datum, type Source, type Star, type Text } from "./catalog";
+import { type Datum, type Source, type Star, type Text } from "./catalog";
 import { fail, norm, num, sheet, type Row } from "./adapters/common";
 import { AGE_FILE, matcher, type Municipality } from "./adapters/municipalities";
 import { APPENDICE } from "./adapters/sel";
@@ -62,7 +62,7 @@ export async function ambiente(register: Municipality[], src: Src) {
   // ---- yearbook: waste (pp. 76–77), energy, air, water (p. 73)
   const lic = (await readPdf(F.lic, [73, 76, 77])).pages;
   const w = findPage(lic, new RegExp(`Totale rifiuti t (${N}) (${N}) \\S+ \\([^)]*\\) kg/ab (\\d+\\.\\d) (\\d+\\.\\d) .{0,30}?Rifiuti non riciclabili t (${N}) (${N}) .{0,60}?Rifiuti riciclabili t (${N}) (${N}) .{0,60}?Tasso di riciclaggio % (\\d+\\.\\d)% (\\d+\\.\\d)%`), F.lic);
-  const [tot24, tot25] = [int(w.m[1]), int(w.m[2])], [kg24, kg25] = [Number(w.m[3]), Number(w.m[4])];
+  const [tot24, tot25] = [int(w.m[1]), int(w.m[2])], [, kg25] = [Number(w.m[3]), Number(w.m[4])];
   const [non24, non25, rec24, rec25] = [5, 6, 7, 8].map((k) => int(w.m[k])), [rate24, rate25] = [Number(w.m[9]), Number(w.m[10])];
   if (non24 + rec24 !== tot24 || non25 + rec25 !== tot25) fail(`${F.lic}: waste categories do not add up`);
   if (Math.abs((rec25 / tot25) * 100 - rate25) > 0.06) fail(`${F.lic}: ${rec25} / ${tot25} does not give ${rate25}%`);

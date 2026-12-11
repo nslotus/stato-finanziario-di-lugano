@@ -5,7 +5,7 @@
 
 import * as XLSX from "xlsx";
 import { readFileSync } from "node:fs";
-import { compare, type Datum, type Source, type Star, type Text } from "./catalog";
+import { type Datum, type Source, type Star, type Text } from "./catalog";
 import { fail, norm, num, rawPath, sheet, type Row } from "./adapters/common";
 import { matcher, type Municipality } from "./adapters/municipalities";
 import { APPENDICE } from "./adapters/sel";
@@ -54,7 +54,6 @@ function chartSeries(items: Item[], yearRow: number, valueRe: RegExp, band: [num
 
 export async function sociale(register: Municipality[], src: Src) {
   const pop24 = new Map(register.map((m) => [m.bfs, m.population]));
-  const name = (bfs: number) => register.find((m) => m.bfs === bfs)!.name;
   const lugPop = pop24.get(5192)!;
 
   // ---- function 5 by line (appendice TabD spending, TabE revenue), every municipality

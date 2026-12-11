@@ -2,9 +2,8 @@
 // institutions, LAC, museums, shows and events, sport, and the sports and events hub (PSE). Tables by column, PDF
 // phrases by page; every figure is checked against a total, a sum or a printed difference.
 
-import { readFileSync } from "node:fs";
 import { compare, type Datum, type Source, type Star, type Text } from "./catalog";
-import { fail, norm, num, rawPath, sheet, type Row } from "./adapters/common";
+import { fail, norm, num, sheet, type Row } from "./adapters/common";
 import { AGE_FILE, AGE_SHEET, matcher, type Municipality } from "./adapters/municipalities";
 import { APPENDICE } from "./adapters/sel";
 import { BUDGET27_MSG } from "./adapters/finance";
@@ -169,7 +168,6 @@ export async function cultura(register: Municipality[], src: Src) {
   const mgOrig = int(findPage(mg, new RegExp(`credito di costruzione di fr\\. (${N})\\.-- \\(IVA inclusa\\)`), F.maglio).m[1]);
 
   const usc = (file: string, loc: string) => src(file, loc);
-  const yr = (y: number) => ({ it: String(y), en: String(y) });
   const anchorDetail = [
     { title: { it: "Cultura, sport e tempo libero nei conti della Città, 2024: spese per voce", en: "Culture, sport and leisure in the City's accounts, 2024: spending by line" } as Text,
       chart: { type: "hbars" as const, unit: "mio CHF", digits: 2, color: CC, caption: { it: "mio CHF · 2024 · spesa lorda", en: "CHF million · 2024 · gross spending" }, data: lineData(LINES.map(([c]) => c), ls) },

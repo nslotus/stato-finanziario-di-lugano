@@ -45,14 +45,14 @@ export async function iniziative(src: Src) {
   const [of3rd, ofSpec, of25b] = [1, 2, 3].map((k) => money(ofDet.m[k]));
   close(of25b, of25, "economic office 2025: detail vs division table");
   const of27 = at(new RegExp(`31991000 Progetti speciali e nuove iniziative (${A}) (${A}) 1240 Sviluppo economico (${A}) (${A})`));
-  const [ofSpec27, ofSpec26, ofTot27, ofTot26] = [1, 2, 3, 4].map((k) => money(of27.m[k]));
+  const [ofSpec27, , ofTot27, ofTot26] = [1, 2, 3, 4].map((k) => money(of27.m[k]));
   const of27t = at(new RegExp(`3 (${M}) (${M}) -?${D} -?\\d+\\.\\d\\d% ${M} 30 ${M} ${M} -?${D} -?\\d+\\.\\d\\d% ${M} 31 ${M} ${M} -?${D} -?\\d+\\.\\d\\d% ${M} 1240 Gruppo`));
   close(money(of27t.m[1]), ofTot27, "economic office 2027: detail vs division table");
   close(money(of27t.m[2]), ofTot26, "economic office 2026: detail vs division table");
 
   // ---- Lugano Living Lab (1230)
   const llTab = at(new RegExp(`3 (${M}) (${M}) ${D} -?\\d+\\.\\d\\d% (${M}) ${D} -?\\d+\\.\\d\\d% 30 (${M}) ${M} ${D} -?\\d+\\.\\d\\d% (${M}) ${D} -?\\d+\\.\\d\\d% 31 ${M} ${M} ${D} -?\\d+\\.\\d\\d% (${M})(?:(?!Gruppo).)*?1230 Gruppo`));
-  const [ll27, ll26, ll25, , ll30, ll31] = [1, 2, 3, 4, 5, 6].map((k) => money(llTab.m[k]));
+  const [ll27, , ll25, , ll30, ll31] = [1, 2, 3, 4, 5, 6].map((k) => money(llTab.m[k]));
   close(ll30 + ll31, ll25, "Living Lab 2025: staff + goods");
   const llDet = at(new RegExp(`31991100 Progetto Lugano Living Lab (${A}) (${A}) (${A}) 42600000 Rimborsi per stipendi dipendenti (${A}) 46340000 Contributi da imprese pubbliche (${A}) (${A}) (${A}) 46350000 Contributi da imprese private (${A}) 1230 Lugano Living Lab (${A}) (${A}) (${A}) (${A}) (${A}) (${A})`));
   const v = (k: number) => money(llDet.m[k]);
@@ -63,7 +63,7 @@ export async function iniziative(src: Src) {
 
   // ---- work and training sits in 'Prossimità e lavoro' (5121), with youth outreach
   const wkTab = at(new RegExp(`3 (${M}) (${M}) ${D} -?\\d+\\.\\d\\d% (${M}) ${D} -?\\d+\\.\\d\\d% 30 ${M} ${M} ${D} -?\\d+\\.\\d\\d% (${M}) ${D} -?\\d+\\.\\d\\d% 31 ${M} ${M} ${D} -?\\d+\\.\\d\\d% (${M}) ${D} -?\\d+\\.\\d\\d% 36 ${M} ${M} ${D} -?\\d+\\.\\d\\d% (${M}) ${D} -?\\d+\\.\\d\\d% 4 ${M} ${M} ${D} -?\\d+\\.\\d\\d% (${M})(?:(?!Gruppo).)*?5121 Gruppo`));
-  const [wk27, , wk25, wk30, wk31, wk36, wkRev25] = [1, 2, 3, 4, 5, 6, 7].map((k) => money(wkTab.m[k]));
+  const [, , wk25, wk30, wk31, wk36, wkRev25] = [1, 2, 3, 4, 5, 6, 7].map((k) => money(wkTab.m[k]));
   close(wk30 + wk31 + wk36, wk25, "Prossimità e lavoro 2025: 30 + 31 + 36");
   const wkDet = at(new RegExp(`5121 Prossimità e lavoro (${A}) (${A}) (${A}) (${A}) (${A}) (${A})`));
   close(money(wkDet.m[5]), wk25, "Prossimità e lavoro 2025: detail vs division table");
@@ -116,7 +116,7 @@ const plz = (who: string) => { const m = who.match(/(?:^|\s)(?:CH-)?(\d{4}) [^\d
   const types = [...new Set(chf.map((r) => r.type))].map((t) => ({ t, v: sum(chf.filter((r) => r.type === t)) / 1e6 })).sort((a, b) => b.v - a.v);
   const TYPE_EN: Record<string, string> = { "Prestazioni di servizi": "Services", "Fornitura": "Supplies", "Edile di altro genere e artigianale": "Other building and crafts", "Edile di impresario e pavimentazione stradale": "Construction and road paving" };
   const centre = (code: string) => chf.filter((r) => r.crb.startsWith(code));
-  const ofC = centre("215000"), llC = centre("212300"), wkC = centre("251210");
+  const llC = centre("212300");
   const myLugano = chf.filter((r) => /my ?lugano/i.test(r.what)), planB = rows.filter((r) => /plan ?(b|₿)\b|tether/i.test(r.what) || /plan ?(b|₿)\b/i.test(r.crb));
   const q = (await readPdf(F.q1503)).pages;
   const q24 = findPage(q, /Prestazioni di servizi (\d{1,3}(?:’\d{3})+) Totale (\d{1,3}(?:’\d{3})+)/, F.q1503);

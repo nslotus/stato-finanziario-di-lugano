@@ -33,7 +33,6 @@ ${manifest.map((m) => `| [\`${cell(m.file.replace("sources/", ""))}\`](${encodeU
 writeFileSync("SOURCES.md", sources);
 
 // ---- every figure on the page
-const sectorName = (code: string) => D.fns.find((f: any) => f.code === code)?.name.en ?? code;
 const loc = (src: any[]) => (src ?? []).map((x: any) => `\`${x.file.replace("sources/", "")}\`${x.locator ? `: ${cell(x.locator)}` : ""}`).join("<br>");
 const rows: string[] = [];
 const row = (where: string, st: any) => rows.push(`| ${cell(where)} | \`${st.id}\` | ${cell(st.label.en)} | ${num(st.value, st.digits)} | ${cell(st.unit)} | ${st.year} | ${st.kind ?? ""} | ${st.rank ? `${st.rank.rank}/${st.rank.of}` : ""} | ${loc(st.source)} |`);

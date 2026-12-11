@@ -42,7 +42,6 @@ async function main() {
   Object.assign(ORIGIN, LEDGER_ORIGINS, ISTRUZIONE_ORIGINS, TRASPORTI_ORIGINS, CONTRIBUENTI_ORIGINS, ISTRUZIONE_SUP_ORIGINS, IMPOSTE_AZIENDE_ORIGINS, ECONOMIA_ORIGINS, SOCIALE_ORIGINS, IMPRESE_ORIGINS, INIZIATIVE_ORIGINS, BILANCIO_FUNZIONI_ORIGINS, PIANO_ORIGINS, CULTURA_ORIGINS, SICUREZZA_ORIGINS, AMBIENTE_ORIGINS);
   const register = municipalities();
   const rows = sel(register);
-  const lugano = rows.find((r) => r.m.bfs === 5192)!;
 
   // per-resident spending comparison for one functional code (gross, CHF per resident)
   const perResident = (code: string | string[]): Comparison => compare(rows.map((r) => {

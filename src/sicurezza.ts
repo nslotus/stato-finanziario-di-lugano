@@ -3,7 +3,7 @@
 // police's own commuter caveat), police and fire spending (both serve beyond the City). Tables and phrases by page,
 // the police call-out chart by position; every figure is checked against a printed total or a second source.
 
-import { compare, type Datum, type Source, type Star, type Text } from "./catalog";
+import { type Datum, type Source, type Star, type Text } from "./catalog";
 import { fail, norm, num, sheet, type Row } from "./adapters/common";
 import { matcher, type Municipality } from "./adapters/municipalities";
 import { APPENDICE } from "./adapters/sel";

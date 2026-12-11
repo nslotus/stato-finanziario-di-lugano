@@ -3,9 +3,8 @@
 // phrases, read deterministically; series end values are checked against the stars, totals against the tables.
 // Boundaries: the newest USTAT sheets use the 2025 municipalities (100); comparisons use each table's own set and say so.
 
-import { readFileSync } from "node:fs";
 import { compare, type Source, type Star, type Text } from "./catalog";
-import { fail, norm, num, rawPath, sheet, type Row } from "./adapters/common";
+import { fail, norm, num, sheet, type Row } from "./adapters/common";
 import { AGE_FILE, matcher, type Municipality } from "./adapters/municipalities";
 import { ALLEGATO, APPENDICE } from "./adapters/sel";
 import { readPdf } from "./adapters/pdf";
@@ -48,7 +47,6 @@ function yearCols(header: Row) {
 
 export async function economia(register: Municipality[], src: Src) {
   const pop24 = new Map(register.map((m) => [m.bfs, m.population]));
-  const lugPop = pop24.get(5192)!;
 
   // ---- 1, 2: workplaces and jobs (STATENT 2024; series since 2011)
   const j24 = sheet(F.jobs, "2024");
@@ -142,7 +140,6 @@ export async function economia(register: Municipality[], src: Src) {
   const pub = new Map<number, { c446: number; c412: number }>();
   for (const r of t9d.slice(2)) if (isRow(r)) pub.set(match(r[0], "tab9d").bfs, { c446: num(r[i446]) ?? 0, c412: num(r[i412]) ?? 0 });
   if (pub.size !== 106) fail(`tab9d: ${pub.size} municipalities`);
-  const name = (bfs: number) => register.find((m) => m.bfs === bfs)!.name;
   const lp = pub.get(5192)!;
   const noPub = [...pub.values()].filter((v) => v.c446 <= 0).length;
 
