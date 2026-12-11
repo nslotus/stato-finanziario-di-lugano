@@ -190,7 +190,7 @@ Task: add a "Copia il link" button on the Imposte screen (T.tax.share_.copy).
 Default: copies location.origin + location.pathname + "#imposte" (NO amount). Show T.tax.share_.plain next to it.
 Opt-in: an unchecked checkbox T.tax.share_.withAmount; when checked, show the warning T.tax.share_.warn and copy "#imposte/<amount>" where <amount> is the parsed value with "." decimal (e.g. #imposte/4200.5). When the page opens with #imposte/<amount>, prefill the input via TaxCalc.parseAmount; a bad segment is ignored silently.
 Rules: while typing, the address bar and history must NOT change (no replaceState/pushState on input). The amount must never be written to localStorage, cookies, document.title or the console. Use navigator.clipboard.writeText inside the click handler with a fallback (select + document.execCommand("copy")) and announce T.tax.share_.copied in the live region.
-Add tests (node) for the tiny pure helper you write to build/parse the hash (put it in tax-calc.js: shareHash(amount|null) and amountFromHash(segment)).
+Add tests (node) for the tiny pure helper you write to build/parse the address fragment (put it in tax-calc.js: shareFragment(amount|null) and amountFromFragment(segment)).
 Show the diff and run the tests.
 ```
 

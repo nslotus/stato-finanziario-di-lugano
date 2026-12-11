@@ -3,7 +3,7 @@
 import test from "node:test"; import assert from "node:assert/strict";
 import fs from "node:fs"; import vm from "node:vm"; import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
-const { parseAmount, allocate, shareHash, amountFromHash } = require("../docs/assets/tax-calc.js");
+const { parseAmount, allocate, shareFragment, amountFromFragment } = require("../docs/assets/tax-calc.js");
 const TAX = (() => { const c = { window: {} }; vm.createContext(c); vm.runInContext(fs.readFileSync(new URL("../docs/data/tax.js", import.meta.url), "utf8"), c); return c.window.TAX; })();
 const V = JSON.parse(fs.readFileSync(new URL("./tax-vectors.json", import.meta.url), "utf8"));
 
@@ -30,16 +30,16 @@ test("allocate: lines with negative net cost get nothing on the net basis", () =
 test("data: shares sum to 1", () => { for (const k of ["shareNet", "shareGross"]) for (const L of ["lines", "functions"]) assert.ok(Math.abs(TAX[L].reduce((s, x) => s + x[k], 0) - 1) < 1e-9); });
 
 test("share link: whole francs 1..10'000'000, /lordo on gross; anything else gives no link or is ignored", () => {
-  assert.equal(shareHash(4200, "net"), "#imposte/4200");
-  assert.equal(shareHash(4200.5, "net"), "#imposte/4201");
-  assert.equal(shareHash(4200.49, "gross"), "#imposte/4200/lordo");
-  assert.equal(shareHash(1, "net"), "#imposte/1");
-  assert.equal(shareHash(10000000, "gross"), "#imposte/10000000/lordo");
-  for (const none of [0, 0.05, 0.49, 10000000.5, 1e9, -5, NaN, Infinity, null]) assert.equal(shareHash(none, "net"), null, String(none));
-  assert.equal(amountFromHash("4200"), 4200);
-  assert.equal(amountFromHash("1"), 1);
-  assert.equal(amountFromHash("10000000"), 10000000);
-  for (const bad of ["", "abc", "0", "-5", "1e9", "1e3", "4200.5", "04200", "10000001", "1000000000", "1'000", " 42", undefined]) assert.equal(amountFromHash(bad), null, String(bad));
+  assert.equal(shareFragment(4200, "net"), "#imposte/4200");
+  assert.equal(shareFragment(4200.5, "net"), "#imposte/4201");
+  assert.equal(shareFragment(4200.49, "gross"), "#imposte/4200/lordo");
+  assert.equal(shareFragment(1, "net"), "#imposte/1");
+  assert.equal(shareFragment(10000000, "gross"), "#imposte/10000000/lordo");
+  for (const none of [0, 0.05, 0.49, 10000000.5, 1e9, -5, NaN, Infinity, null]) assert.equal(shareFragment(none, "net"), null, String(none));
+  assert.equal(amountFromFragment("4200"), 4200);
+  assert.equal(amountFromFragment("1"), 1);
+  assert.equal(amountFromFragment("10000000"), 10000000);
+  for (const bad of ["", "abc", "0", "-5", "1e9", "1e3", "4200.5", "04200", "10000001", "1000000000", "1'000", " 42", undefined]) assert.equal(amountFromFragment(bad), null, String(bad));
 });
 
 // Step 11: the formats and edge cases a visitor can type or paste (the UI cases are in spec/QA.md)

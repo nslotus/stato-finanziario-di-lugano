@@ -69,15 +69,15 @@
   // Share link, made only when the visitor asks: "#imposte/<whole francs>", plus "/lordo" on the gross basis.
   // Amounts that round outside 1..SHARE_MAX get no link (null); a segment is read back only if it is such an integer.
   const SHARE_MAX = 1e7;
-  function shareHash(amount, basis) {
+  function shareFragment(amount, basis) {
     const v = Math.round(amount);
     if (!Number.isFinite(v) || v < 1 || v > SHARE_MAX) return null;
     return "#imposte/" + v + (basis === "gross" ? "/lordo" : "");
   }
-  function amountFromHash(segment) {
+  function amountFromFragment(segment) {
     if (typeof segment !== "string" || !/^[1-9][0-9]{0,7}$/.test(segment)) return null;
     const v = Number(segment); return v <= SHARE_MAX ? v : null;
   }
 
-  return { parseAmount, allocate, roundParts, shareHash, amountFromHash, MAX };
+  return { parseAmount, allocate, roundParts, shareFragment, amountFromFragment, MAX };
 });

@@ -77,7 +77,7 @@
   // neither in the address bar nor in the history. Anything that is not such a link falls back to #imposte, unfilled.
   function takeShared() {
     const r = here(); if (!r.startsWith("imposte/")) return;
-    const [, a, b, ...rest] = r.split("/"), v = TaxCalc.amountFromHash(a);
+    const [, a, b, ...rest] = r.split("/"), v = TaxCalc.amountFromFragment(a);
     if (v != null && !rest.length && (b === undefined || b === "lordo")) { txRaw = String(v); txBasis = b === "lordo" ? "gross" : null; drawn = ""; }
     history.replaceState(history.state, "", urlOf("imposte"));
     stack[stack.length - 1] = "imposte";
@@ -330,7 +330,7 @@
     // lines that earn more than they cost get no share only on the net basis
     const notes = [mandatedChf > 0 ? x.mandated(n(mandatedChf, d), n((mandatedChf / got.value) * 100, 0)) : "", x.mandatedNone, txBasis === "net" ? x.offsets : ""].filter(Boolean);
     // the share button only for an amount a link can carry (whole francs 1..10'000'000); the link is made on click
-    const link = TaxCalc.shareHash(got.value, txBasis);
+    const link = TaxCalc.shareFragment(got.value, txBasis);
     const share = link ? `<div class="tx-share"><button class="tx-share-btn" data-txshare="${esc(link)}">${esc(x.shareBtn)}</button><p class="small">${esc(x.shareNote)}</p></div>` : "";
     // what this result rests on, in one place that also prints: accounts year, data version, basis, multiplier, the City's
     // two documents (from TAX.sources), and that it is an estimate
