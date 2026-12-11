@@ -1,5 +1,7 @@
 # BUILD.md: build "Le mie imposte / My taxes" with Claude in Cursor
 
+> **Historical.** This pack has been applied: the calculator is `docs/assets/tax-calc.js`, its tests are `tests/tax-calc.test.mjs` (`npm test`). The reference copy it mentions was removed once the real one replaced it.
+
 Audience: you, on Windows, with Cursor (Terminal + Agents window) and Claude. Everything here is a sequence of **small, testable prompts**. Run them in order, one agent chat per step, review the diff, run the check, commit, next.
 Nothing in this pack has been applied to the repo. You push.
 

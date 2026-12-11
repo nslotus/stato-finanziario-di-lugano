@@ -128,7 +128,7 @@ Shares of **net** and **gross** cost by function, with the part that sits in can
 Top lines on the net basis: 412 Case medicalizzate, di riposo e di cura 10.26% (cantonal) · 930 Perequazione finanziaria 8.22% (cantonal) · 990 Voci non ripartite 6.78% (mostly depreciation) · 022 Servizi generali, altro 6.64% · 512 Riduzioni dei premi 6.57% (cantonal) · 421 Cure ambulatoriali 5.54% (cantonal) · 111 Polizia 4.70% · 212 Scuola elementare 4.33% · 622 Traffico regionale 4.33% · 615 Strade comunali 3.65%.
 
 **Worked example, a municipal tax bill of CHF 4'000** (net basis, lines level; rounded to francs by largest remainder so the rows add to exactly 4'000):
-412 → CHF 410 · 930 → 329 · 990 → 271 · 022 → 266 · 512 → 263 · 111 → 188 · 212 → 173 · 615 → 146 · 710 → 46. CHF 1'413 (35.3%) sits in lines the canton or a consortium sets. These values are fixtures in `fixtures/vectors.json` and are asserted by `reference/tax-calc.test.mjs`.
+412 → CHF 410 · 930 → 329 · 990 → 271 · 022 → 266 · 512 → 263 · 111 → 188 · 212 → 173 · 615 → 146 · 710 → 46. CHF 1'413 (35.3%) sits in lines the canton or a consortium sets. These values are fixtures in `tests/tax-vectors.json` and are asserted by `tests/tax-calc.test.mjs` (`npm test`).
 
 ## 5. The `estimator` block: not built
 

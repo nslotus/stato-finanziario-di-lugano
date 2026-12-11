@@ -1,5 +1,5 @@
 // Pure calculator for "Le mie imposte". No DOM. Browser: window.TaxCalc. Node: module.exports.
-// Behaviour matches spec/reference/tax-calc.js.
+// Tested by tests/tax-calc.test.mjs (npm test).
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
   else root.TaxCalc = factory();
