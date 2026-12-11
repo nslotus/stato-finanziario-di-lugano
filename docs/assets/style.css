@@ -258,6 +258,10 @@ img { max-width: 100%; }
   .ch-zero { stroke: rgba(190, 205, 255, 0.3); }
   .b-a { fill: color-mix(in srgb, var(--ch) 80%, white); }
   .b-b { fill: none; stroke: color-mix(in srgb, var(--ch) 80%, white); stroke-dasharray: 3 2.5; }
+  /* the second of two alike series: striped (its fill is the chart's pattern); a budget one keeps the dashed outline */
+  .st-line { fill: color-mix(in srgb, var(--ch) 80%, white); }
+  .b-as { stroke: color-mix(in srgb, var(--ch) 80%, white); }
+  .b-bs { stroke: color-mix(in srgb, var(--ch) 80%, white); stroke-dasharray: 3 2.5; fill-opacity: 0.45; }
   .ln-a { fill: none; stroke: color-mix(in srgb, var(--ch) 80%, white); stroke-width: 2; }
   .ln-p { fill: none; stroke: color-mix(in srgb, var(--ch) 80%, white); stroke-width: 1.6; stroke-dasharray: 5 4; }
   .dot-a { fill: color-mix(in srgb, var(--ch) 80%, white); } .dot-p { fill: var(--night); stroke: color-mix(in srgb, var(--ch) 80%, white); stroke-width: 1.5; }
@@ -267,6 +271,8 @@ img { max-width: 100%; }
   .ch-key { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
   .ch-key i { display: inline-block; width: 11px; height: 11px; margin-right: 5px; vertical-align: -1px; border-radius: 2px; background: color-mix(in srgb, var(--ch) 80%, white); }
   .ch-key i.dash { background: none; border: 1.5px dashed color-mix(in srgb, var(--ch) 80%, white); }
+  .ch-key i.striped { background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--ch) 80%, white) 0 2px, transparent 2px 4px); border: 1px solid color-mix(in srgb, var(--ch) 80%, white); }
+  .ch-key i.dash.striped { border: 1.5px dashed color-mix(in srgb, var(--ch) 80%, white); }
   .ch-key i.ring { background: none; border: 2px solid var(--accent); border-radius: 50%; }
   .ch-notes { margin: 4px 0 0; padding-left: 14px; font-size: 11px; color: var(--muted); }
   .hb { display: grid; gap: 3px; }

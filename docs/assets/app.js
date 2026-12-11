@@ -826,26 +826,34 @@ function hbarsHtml(c) {
     <span class="hb-t"><i class="${solid(r.status) ? "" : "dash"}" style="width:${(Math.abs(r.value) / max) * 100}%"></i></span><b>${r.value < 0 ? "−" : ""}${val(Math.abs(r.value), c.unit, c.digits)}</b></div>`).join("")}</div>
     <p class="ch-cap">${esc(c.caption ? L(c.caption) : unitText(c.unit))}</p>`;
 }
+let stripeSeq = 0;   // each chart's stripe pattern needs its own id: a shared one would vanish with a hidden chart
 function columnsHtml(c, W) {
   const series = c.series ?? [{ label: null, data: c.data }], cats = [];
   for (const s of series) for (const p of s.data) if (!cats.includes(L(p.label))) cats.push(L(p.label));
   const vals = series.flatMap((s) => s.data.map((p) => p.value)), mx = Math.max(0, ...vals), mn = Math.min(0, ...vals);
   const H = 160, top = 16, bot = cats.some((x) => x.length > 7) ? 30 : 20, ph = H - top - bot, y = (v) => top + ((mx - v) / (mx - mn || 1)) * ph;
   const gw = (W - 6) / cats.length, ns = series.length, bw = Math.min(30, (gw - 6) / ns), notes = [];
+  // two series that would look the same (both actual, or the same mix of actual and budget): the second one is striped.
+  // An actual series next to a budget one already differs, solid against dashed
+  const look = (s) => cats.map((cat) => { const p = s.data.find((q) => L(q.label) === cat); return p ? (solid(p.status) ? "a" : "b") : ""; }).join();
+  const striped = (j) => j % 2 === 1 && look(series[j]) === look(series[j - 1]);
+  const pat = series.some((s, j) => striped(j)) ? `stripes${++stripeSeq}` : null;
   let g = `<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" class="ch-zero"/>`;
+  if (pat) g += `<defs><pattern id="${pat}" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><rect width="2.4" height="5" class="st-line"/></pattern></defs>`;
   cats.forEach((cat, i) => {
     const gx = 3 + i * gw + (gw - bw * ns) / 2;
     series.forEach((s, j) => {
       const p = s.data.find((q) => L(q.label) === cat); if (!p) return;
       const x = gx + j * bw, yt = y(Math.max(0, p.value)), h = Math.max(1, Math.abs(y(p.value) - y(0)));
       if (p.note) notes.push(`${esc(cat)}: ${esc(L(p.note))}`);
-      g += `<rect x="${x + 1}" y="${yt}" width="${Math.max(2, bw - 2)}" height="${h}" class="${solid(p.status) ? "b-a" : "b-b"}"/>`;
+      const look1 = striped(j) ? `class="${solid(p.status) ? "b-as" : "b-bs"}" fill="url(#${pat})"` : `class="${solid(p.status) ? "b-a" : "b-b"}"`;
+      g += `<rect x="${x + 1}" y="${yt}" width="${Math.max(2, bw - 2)}" height="${h}" ${look1}/>`;
       if (ns * cats.length <= 14) g += `<text x="${x + bw / 2}" y="${p.value >= 0 ? yt - 3 : yt + h + 10}" class="ch-v">${p.value < 0 ? "−" : ""}${val(Math.abs(p.value), c.unit, c.digits)}${p.note ? "*" : ""}</text>`;
     });
     const words = cat.split(" "), two = cat.length > 7 && words.length > 1;
     g += `<text x="${3 + i * gw + gw / 2}" y="${H - bot + 12}" class="ch-x">${two ? `<tspan x="${3 + i * gw + gw / 2}">${esc(words[0])}</tspan><tspan x="${3 + i * gw + gw / 2}" dy="10">${esc(words.slice(1).join(" "))}</tspan>` : esc(cat)}</text>`;
   });
-  const key = ns > 1 || series[0].label ? `<div class="ch-key">${series.map((s) => `<span><i class="${solid(s.data[0]?.status) ? "" : "dash"}"></i>${esc(L(s.label) || "")}</span>`).join("")}</div>` : "";
+  const key = ns > 1 || series[0].label ? `<div class="ch-key">${series.map((s, j) => `<span><i class="${solid(s.data[0]?.status) ? "" : "dash"}${striped(j) ? " striped" : ""}"></i>${esc(L(s.label) || "")}</span>`).join("")}</div>` : "";
   return `${key}<svg class="ch" viewBox="0 0 ${W} ${H}" role="img">${g}</svg><p class="ch-cap">${esc(c.caption ? L(c.caption) : unitText(c.unit))}</p>${notes.length ? `<ul class="ch-notes">${notes.map((x) => `<li>* ${x}</li>`).join("")}</ul>` : ""}`;
 }
 function lineHtml(c, W) {
