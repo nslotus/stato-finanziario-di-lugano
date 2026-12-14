@@ -364,8 +364,9 @@ img { max-width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { #b-ov { animation: none; box-shadow: 0 0 10px rgba(255, 217, 160, 0.3); } }
 
-/* ---------- phones (assets/phone.js): up to 720px the sky gives way to tiles, lists and cards ---------- */
-body.phone #sky, body.phone .top, body.phone .bottom, body.phone #peek, body.phone #tour, body.phone #intro, body.phone #table { display: none !important; }
+/* ---------- phones (assets/phone.js): up to 720px (and wide tiles) the sky gives way to tiles, lists and cards ---------- */
+/* Hide sky chrome until JS explicitly enables .sky, so mobile and tiles never flash the desktop header/bottom bar on load. */
+body:not(.sky) #sky, body:not(.sky) .top, body:not(.sky) .bottom, body:not(.sky) #peek, body:not(.sky) #tour, body:not(.sky) #intro, body:not(.sky) #table { display: none !important; }
 body.phone #focus, body.phone .ov-body { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 92px); }
 body.phone #focus { background: var(--night); }
 #phone { position: fixed; inset: 0; z-index: 5; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; background: var(--night);

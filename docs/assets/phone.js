@@ -585,6 +585,7 @@
     shown = want();
     document.body.classList.toggle("phone", shown);
     document.body.classList.toggle("wide", shown && !mq.matches);
+    document.body.classList.toggle("sky", !shown);
     root.hidden = !shown; tabsEl.hidden = !shown;
     if (!shown) { closeSheet(); endPt(); hint.hidden = true; }
   }
@@ -595,7 +596,7 @@
     if (want() === shown) { if (shown && document.body.classList.contains("wide") === mq.matches) { apply(); drawn = ""; render(); } return; }
     apply();
     if (shown) { if (tour) stopTour(); intro.hidden = true; peek.hidden = true; sel = null; drawn = ""; start(); }
-    else { stack = [here()]; applyRoute(); placeTopButtons(); resize(); redraw(); }
+    else { stack = [here()]; placeTopButtons(); resize(); writeText(); watchSlice(); applyRoute(); }
   }
   mq.addEventListener("change", swap);
   addEventListener("resize", () => { if (shown && main.querySelector(".ph-tm")) fitTiles(); });

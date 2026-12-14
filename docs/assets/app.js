@@ -554,7 +554,7 @@ function drawStars() {
 }
 
 let raf = 0;
-function frame() { raf = 0; if (!dirty) return; dirty = false; measureChrome(); drawSky(); drawStars(); placePeek(); watchSlice(); }
+function frame() { raf = 0; if (!dirty || phoneUI?.active()) return; dirty = false; measureChrome(); drawSky(); drawStars(); placePeek(); watchSlice(); }
 const redraw = () => { dirty = true; if (!raf) raf = requestAnimationFrame(frame); };
 
 // decorative field stars (seeded)
@@ -1355,7 +1355,6 @@ document.getElementById("v-org").onclick = () => setView("org");
 document.getElementById("m-chf").onclick = () => setMode("chf");
 document.getElementById("m-pct").onclick = () => setMode("pct");
 placeStars();
-resize(); writeText(); watchSlice();
 // ---------- the second data file ----------
 function joinMore(M) {
   for (const [id, v] of Object.entries(M.stars)) Object.assign(XS[id], v);
@@ -1378,7 +1377,15 @@ else {
 }
 let seen = false; try { seen = localStorage.getItem("cupola-intro") === "1"; } catch {}
 // after every script has run, so that the phone layout can take over first
-document.addEventListener("DOMContentLoaded", () => { started = true; if (phoneUI?.active()) phoneUI.start(); else if (location.hash.length > 1) applyRoute(); else if (!seen) firstVisit(); });
+document.addEventListener("DOMContentLoaded", () => {
+  started = true;
+  if (phoneUI?.active()) phoneUI.start();
+  else {
+    document.body.classList.add("sky");
+    resize(); writeText(); watchSlice();
+    if (location.hash.length > 1) applyRoute(); else if (!seen) firstVisit();
+  }
+});
 // the sky is the explore mode: it never starts its tour by itself; "▶ Tour" and "?" stay one click away
 function firstVisit() { try { localStorage.setItem("cupola-intro", "1"); } catch {} }
 document.fonts?.ready.then(redraw);
