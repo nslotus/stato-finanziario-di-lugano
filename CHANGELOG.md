@@ -2,6 +2,28 @@
 
 ## Unreleased
 
+- Dependencies, runtime and housekeeping:
+  - `.nvmrc` moved from Node.js `25.9.0` (EOL) to `26.15.0` (Active LTS), synced across `README.md`, `LEGGIMI.md`,
+    `METHOD.md` and `METODO.md`.
+  - Dev/verification dependencies updated: `@types/node` `26.6.12`, `pdf-parse` `1.1.4`, `tsx` `4.23.16`, `pypdf`
+    `7.4.0` (hash-pinned in `requirements-verify.txt`).
+  - Docs & git metadata: `CONTRIBUTING.md` notes `tests/csp.test.mjs` under `npm test`; `spec/BUILD.md` cleaned up as a
+    historical build log; `.gitattributes` marks generated `docs/data/*.js` bundles `linguist-generated=true`.
+  - `npm run verify:online` re-run on 14 December 2026 (recorded in `METHOD.md` / `METODO.md` §6.4): 68 of 76 same
+    (all 7 `dati-di-lugano` pins match), `ustat-T_030204_040.xlsx` revised by USTAT (Lugano 2025: 15'698 → 15'699;
+    archived snapshot kept unchanged).
+
+- Page hardening and mobile load fix:
+  - Sky chrome stays hidden (`body:not(.sky)`) until JavaScript explicitly enables the sky view, preventing a brief flash
+    of desktop header/bottom controls on phones and in the default tiles layout.
+  - `esc()` also escapes single quotes (`&#39;`), hash decoding is guarded against malformed percent-encoding
+    (`decodeHash()`), and `tests/csp.test.mjs` also rejects `eval(`, `new Function`, `document.write(` and `javascript:`
+    URIs.
+  - Local dev server (`scripts/serve.js`) tightens the root prefix check (`root + path.sep`), returns HTTP 400 on
+    malformed request URIs, and sets `X-Content-Type-Options: nosniff`.
+  - `METHOD.md`, `METODO.md` and `src/online.ts` wording for the `dati-di-lugano` pins aligned with `SECURITY.md` (the
+    manifest SHA-256 pins each file; the commit records its origin).
+
 - Handover clean-up, nothing on the page changes:
   - The CSP drops `style-src 'unsafe-inline'`. Markup strings carry computed styles as `data-css`, set through the
     CSSOM by `inlineCss` after each render. `tests/csp.test.mjs` fails if the policy loosens or an inline style,

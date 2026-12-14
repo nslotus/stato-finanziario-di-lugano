@@ -43,7 +43,7 @@ sources/MANIFEST.json + docs/data ───────────────�
 | `npm run docs` | `SOURCES.md`, `FIGURES.md` and their Italian versions |
 | `npm run all` | `build` → `staff` → `site` → `docs` |
 | `npm run typecheck` | `tsc --noEmit` over `src/` |
-| `npm test` | Unit tests (`node:test`) for the tax calculator, `docs/assets/tax-calc.js` |
+| `npm test` | Unit tests (`node:test`) for the tax calculator (`docs/assets/tax-calc.js`) and the page's CSP rules (`tests/csp.test.mjs`) |
 | `npm run verify` | The 17 checks, including a byte-identical rebuild from `sources/` ([`METHOD.md`](METHOD.md#6-checks)) |
 | `npm run verify:quick` | The same without the rebuild, for iterating |
 | `npm run verify:selftest` | Plants known errors and requires the checks to catch each one |

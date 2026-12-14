@@ -1,9 +1,8 @@
-# BUILD.md: build "Le mie imposte / My taxes" with Claude in Cursor
+# BUILD.md: build log for "Le mie imposte / My taxes"
 
-> **Historical.** This pack has been applied: the calculator is `docs/assets/tax-calc.js`, its tests are `tests/tax-calc.test.mjs` (`npm test`). The reference copy it mentions was removed once the real one replaced it.
+> **Historical.** This build guide was executed in November 2026: the calculator is `docs/assets/tax-calc.js`, its tests are `tests/tax-calc.test.mjs` (`npm test`), and the design notes live in `spec/` (`COPY.md`, `SCHEMA.md`, `QA.md`, `SOURCES.md`, `schema.json`). The reference copy mentioned during the original build (`spec/reference/`) was removed once the real implementation replaced it. For current repository conventions and scripts, see `CONTRIBUTING.md` and `CLAUDE.md`.
 
-Audience: you, on Windows, with Cursor (Terminal + Agents window) and Claude. Everything here is a sequence of **small, testable prompts**. Run them in order, one agent chat per step, review the diff, run the check, commit, next.
-Nothing in this pack has been applied to the repo. You push.
+Original workflow notes: written for Windows with Cursor (Terminal + Agents window) and Claude as a sequence of **small, testable prompts** (one agent chat per step, review the diff, run the check, commit, next).
 
 ## 0. Read first: the decisions already made (change them knowingly)
 
@@ -87,7 +86,7 @@ assets/tax-calc.js must work in the browser (set window.TaxCalc) AND in Node (mo
 Run `node --test tests\tax-calc.test.mjs` and show me the output. Do not touch index.html, app.js, phone.js.
 ```
 
-Check: all tests green. (A working reference exists in this pack: `reference/tax-calc.js` + `reference/tax-calc.test.mjs`. Do **not** hand it to Claude up front; if Claude's tests fail, diff its behaviour against the reference to find which of the two is wrong.)
+Check: all tests green. *(Historical note: the pack originally included a reference copy in `reference/tax-calc.js` + `reference/tax-calc.test.mjs`, later removed once `docs/assets/tax-calc.js` and `tests/tax-calc.test.mjs` became the single copy.)*
 Commit: `feat(tax): pure parseAmount/allocate with node tests`
 
 ## Step 4. Load the files without breaking the CSP
@@ -259,4 +258,4 @@ Dropped in December 2026, and removed from the code, the data and the copy. The 
 
 ## When the 2026 accounts arrive (spring 2027)
 
-Load them into `data/data.js` as usual, update the constants and sources at the top of `tools/build-tax.mjs` (gettito, fabbisogno, multiplier, pages), run `npm run tax` (it throws if Σ net ≠ the fabbisogno you typed), bump `dataVersion`, update COPY strings that say 2025/2026, re-run the QA. The 2026 multiplier is 80% (PF) / 85% (PG), so `multiplier.year` becomes 2026 and the "next" block is 2027's if the Council has set it.
+Load them into `docs/data/data.js` as usual (`npm run all`), update the constants and sources at the top of `tools/build-tax.mjs` (gettito, fabbisogno, multiplier, pages), run `npm run tax` (it throws if Σ net ≠ the fabbisogno you typed), bump `dataVersion`, update the strings in `docs/assets/app.js` (and `spec/COPY.md`) that say 2025/2026, and re-run `npm test` plus `spec/QA.md`. The 2026 multiplier is 80% (PF) / 85% (PG), so `multiplier.year` becomes 2026 and the "next" block is 2027's if the Council has set it.
