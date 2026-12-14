@@ -101,8 +101,10 @@ di dati e non contiene alcuna cifra.
 
 Sette file vengono da un progetto pubblico separato, [`nslotus/dati-di-lugano`](https://github.com/nslotus/dati-di-lugano),
 che legge i PDF finanziari della Città (debito, risultati, obbligazioni, scuole, mobilità). Sono archiviati qui con nomi che
-riportano il commit da cui sono stati presi (per esempio `dati-di-lugano@8c1fd28-debt-profile.json`): i file di un commit
-non possono cambiare, e `npm run verify:online` (§6.4) li scarica di nuovo da quel commit e li confronta. Come sono stati prodotti è documentato in
+riportano il commit abbreviato da cui sono stati presi (per esempio `dati-di-lugano@8c1fd28-debt-profile.json`; gli
+identificativi completi dei commit sono in [`PROVENANCE.md`](PROVENANCE.md)): il commit indica la provenienza di
+ciascun file, il suo SHA-256 nel manifest lo fissa, e `npm run verify:online` (§6.4) li scarica di nuovo da quel commit e
+ne confronta lo SHA-256. Come sono stati prodotti è documentato in
 [`METHODOLOGY.md`](https://github.com/nslotus/dati-di-lugano/blob/main/METHODOLOGY.md) e
 [`TRACE.md`](https://github.com/nslotus/dati-di-lugano/blob/main/TRACE.md) di quel progetto. Dal 22 ottobre 2026 quel
 progetto è archiviato (in sola lettura), quindi i collegamenti fissati continuano a funzionare; le sue domande aperte sui
@@ -294,7 +296,7 @@ che cosa restituiscono oggi gli indirizzi. `npm run verify:online` lo fa: scaric
 nuova va letta prima di aggiornare qualsiasi cifra); *live* (una pagina web o un'esportazione di dati che cambia per
 natura, di cui l'archivio è una fotografia datata); *unreachable* (non raggiungibile); oppure *not fetched* (il punto di
 interrogazione del registro di commercio, la cui interrogazione è archiviata come file `.rq`). Fallisce solo se un file
-fissato a un commit di `dati-di-lugano` è diverso o non si può scaricare, perché quelli non possono cambiare. GitHub
+fissato a un commit di `dati-di-lugano` differisce dal suo SHA-256 o non si può scaricare, perché quelli sono fissati a commit specifici. GitHub
 Actions non lo esegue, perché un server di un editore fuori servizio non blocchi una modifica.
 
 Ultima esecuzione, 2 dicembre 2026: dei 76 file, 68 erano uguali, tra cui i 7 file fissati. Un foglio di calcolo era

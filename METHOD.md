@@ -89,8 +89,9 @@ SOURCES.md, FIGURES.md   generated tables (and FONTI.md, CIFRE.md in Italian)
 
 Seven files come from a separate public project, [`nslotus/dati-di-lugano`](https://github.com/nslotus/dati-di-lugano),
 which reads the City's financial PDFs (debt, results, bonds, schools, mobility). They are archived here under names that
-carry the commit they were taken from (for example `dati-di-lugano@8c1fd28-debt-profile.json`): a commit's files cannot
-change, and `npm run verify:online` (§6.4) downloads them again from that commit and compares them. How they were made is documented in that project's
+carry the abbreviated commit they were taken from (for example `dati-di-lugano@8c1fd28-debt-profile.json`; full commit IDs
+are in [`PROVENANCE.md`](PROVENANCE.md)): the commit records where each file came from, its SHA-256 in the manifest
+pins it, and `npm run verify:online` (§6.4) downloads them again from that commit and compares their SHA-256. How they were made is documented in that project's
 [`METHODOLOGY.md`](https://github.com/nslotus/dati-di-lugano/blob/main/METHODOLOGY.md) and
 [`TRACE.md`](https://github.com/nslotus/dati-di-lugano/blob/main/TRACE.md). That project is archived (read-only) since
 22 October 2026, so the pinned links keep working; its open questions about missing data are now this repository's issues.
@@ -267,7 +268,7 @@ its SHA-256 with the manifest. Each file is *same*; *changed* (the publisher rep
 stays the evidence for the figures, and the new one has to be read before any figure is updated); *live* (a web page or
 a data export that changes by design, of which the archive is a dated snapshot); *unreachable*; or *not fetched* (the
 query endpoint of the commercial register, whose query is archived as a `.rq` file). It fails only if a file pinned to a
-commit of `dati-di-lugano` differs or cannot be fetched, since those cannot change. GitHub Actions does not run it, so
+commit of `dati-di-lugano` differs from its SHA-256 or cannot be fetched, since those are pinned to specific commits. GitHub Actions does not run it, so
 that a publisher's server being down does not block a change.
 
 Last run, 2 December 2026: of the 76 files, 68 were the same, among them the 7 pinned files. One spreadsheet had been

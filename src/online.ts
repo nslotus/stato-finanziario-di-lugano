@@ -11,7 +11,7 @@
 //   unreachable  no answer, or an HTTP error (the document was moved or removed)
 //   not fetched  a query endpoint, which serves nothing without its query (the query is archived as a .rq file)
 //
-// A file pinned to a commit of github.com/nslotus/dati-di-lugano cannot change: if it differs, or cannot be fetched,
+// A file pinned to a commit of github.com/nslotus/dati-di-lugano is expected to match its manifest SHA-256: if it differs, or cannot be fetched,
 // this exits with 1. Everything else is reported and exits with 0.
 //   --file=<text>       only the files whose name contains <text>
 //   --manifest=<path>   another manifest (to see a failure: a copy with one fingerprint changed)
