@@ -73,7 +73,7 @@ La pagina stessa è in entrambe le lingue; le indicazioni delle fonti in italian
 ## Comandi
 
 ```
-npm ci                 # install the locked dependencies (Node.js 25.9.0, see .nvmrc; CI uses the same)
+npm ci                 # install the locked dependencies (Node.js 26.15.0, see .nvmrc; CI uses the same)
 python -m pip install --require-hashes --only-binary=:all: -r requirements-verify.txt   # pypdf, for check 15
 npm run typecheck      # type-check the build code in src/
 npm test               # unit tests of the tax calculator and of the page's CSP rules
@@ -84,7 +84,7 @@ npm run all            # rebuild: build → staff → site → docs
 npm run serve          # view the page at http://127.0.0.1:8080/
 ```
 
-(Installare le dipendenze fissate con Node.js 25.9.0; installare pypdf per il controllo 15; verificare i tipi del codice in
+(Installare le dipendenze fissate con Node.js 26.15.0; installare pypdf per il controllo 15; verificare i tipi del codice in
 `src/`; i test del calcolatore delle imposte e delle regole CSP della pagina; tutti i controlli con la
 ricostruzione completa; tutti tranne la ricostruzione; il test dei controlli; ricostruire tutto; vedere la pagina in locale.)
 

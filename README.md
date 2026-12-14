@@ -71,7 +71,7 @@ The page itself is in both languages; the Italian source notes are in
 ## Commands
 
 ```
-npm ci                 # install the locked dependencies (Node.js 25.9.0, see .nvmrc; CI uses the same)
+npm ci                 # install the locked dependencies (Node.js 26.15.0, see .nvmrc; CI uses the same)
 python -m pip install --require-hashes --only-binary=:all: -r requirements-verify.txt   # pypdf, for check 15
 npm run typecheck      # type-check the build code in src/
 npm test               # unit tests of the tax calculator and of the page's CSP rules

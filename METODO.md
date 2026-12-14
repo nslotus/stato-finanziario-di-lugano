@@ -220,7 +220,7 @@ tabella della spesa 2025 non usa alcuna posizione di colonna: in ogni riga i cos
 riga stessa (costi − ricavi = −saldo) consente. Un difetto in uno dei due lettori dovrebbe quindi produrre lo stesso numero
 sbagliato in due programmi indipendenti per passare. Il controllo 11 dimostra che i file possono essere riprodotti
 esattamente dalle fonti archiviate; da solo non dimostra che siano corretti, ed è a questo che servono gli altri controlli. I
-file nel repository sono stati generati con Node.js 25.9.0 (`.nvmrc`), e GitHub Actions usa la stessa versione.
+file nel repository sono stati generati con Node.js 26.15.0 (`.nvmrc`), e GitHub Actions usa la stessa versione.
 
 **Copertura.** Ogni cifra ufficiale letta da un PDF (36: 27 schede di cifra e 9 cifre del quadro), ogni voce, gruppo e funzione della tabella 2025 e il totale della
 Città in entrambi i messaggi (252 valori), e ogni dicastero, divisione e centro di responsabilità del consuntivo 2025 (111
@@ -299,10 +299,11 @@ interrogazione del registro di commercio, la cui interrogazione è archiviata co
 fissato a un commit di `dati-di-lugano` differisce dal suo SHA-256 o non si può scaricare, perché quelli sono fissati a commit specifici. GitHub
 Actions non lo esegue, perché un server di un editore fuori servizio non blocchi una modifica.
 
-Ultima esecuzione, 2 dicembre 2026: dei 76 file, 68 erano uguali, tra cui i 7 file fissati. Un foglio di calcolo era
-stato sostituito dal suo editore (`ustat-T_030204_040.xlsx`, l'Ufficio di statistica del Cantone); 2 pagine web erano
-cambiate, come fanno le pagine; 3 server quel giorno non hanno restituito il file (HTTP 503, 500 e 403); i 2 file
-dell'interrogazione del registro di commercio non sono stati scaricati.
+Ultima esecuzione, 14 dicembre 2026: dei 76 file, 68 erano uguali, tra cui i 7 file fissati. Un foglio di calcolo era
+stato sostituito dal suo editore (`ustat-T_030204_040.xlsx`, l'Ufficio di statistica del Cantone: lieve revisione STAF
+dei valori 2024–2025, Lugano 2025 da 15'698 a 15'699); 2 pagine web erano cambiate, come fanno le pagine; 3 server quel
+giorno non hanno restituito il file (errore di certificato TLS, HTTP 500 e 403); i 2 file dell'interrogazione del
+registro di commercio non sono stati scaricati.
 
 ## 7. Dove è stato usato un assistente informatico
 

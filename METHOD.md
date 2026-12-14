@@ -200,7 +200,7 @@ pdf.js, and for the table of 2025 spending it uses no column positions at all: i
 that the row's own arithmetic (costs − revenue = −balance) allows. A fault in either reader would therefore have to
 produce the same wrong number in two unrelated programs to pass. Check 11 proves that the files can be reproduced
 exactly from the archived sources; it does not by itself prove that they are correct, which is what the other checks
-are for. The committed files were generated with Node.js 25.9.0 (`.nvmrc`), and GitHub Actions uses the same version.
+are for. The committed files were generated with Node.js 26.15.0 (`.nvmrc`), and GitHub Actions uses the same version.
 
 **Coverage.** Every official figure read from a PDF (36: 27 figure records and 9 figures of the overview), every line, group and function of the 2025 table and the
 City's total in both messages (252 values), and every department, division and cost centre of the 2025 accounts (111
@@ -271,10 +271,10 @@ query endpoint of the commercial register, whose query is archived as a `.rq` fi
 commit of `dati-di-lugano` differs from its SHA-256 or cannot be fetched, since those are pinned to specific commits. GitHub Actions does not run it, so
 that a publisher's server being down does not block a change.
 
-Last run, 2 December 2026: of the 76 files, 68 were the same, among them the 7 pinned files. One spreadsheet had been
-replaced by its publisher (`ustat-T_030204_040.xlsx`, the Canton's statistics office); 2 web pages had changed, as
-pages do; 3 servers did not serve the file that day (HTTP 503, 500 and 403); the 2 files of the commercial register's
-query were not fetched.
+Last run, 14 December 2026: of the 76 files, 68 were the same, among them the 7 pinned files. One spreadsheet had been
+replaced by its publisher (`ustat-T_030204_040.xlsx`, the Canton's statistics office: minor STAF revision of 2024–2025
+values, Lugano 2025 from 15'698 to 15'699); 2 web pages had changed, as pages do; 3 servers did not serve the file that
+day (TLS certificate error, HTTP 500 and 403); the 2 files of the commercial register's query were not fetched.
 
 ## 7. Where software assistance was used
 
