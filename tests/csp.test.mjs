@@ -20,6 +20,8 @@ test("no inline style, script or event-handler attributes in the page or its scr
     assert.doesNotMatch(src, /\sstyle=["'$]/, `${f}: style attribute (use data-css and inlineCss)`);
     assert.doesNotMatch(src, /<style[\s>]/, `${f}: <style> element`);
     assert.doesNotMatch(src, /\son[a-z]+=["']/, `${f}: inline event handler`);
+    assert.doesNotMatch(src, /\b(?:eval\s*\(|new\s+Function\b|document\.write\s*\()/, `${f}: dynamic code or document.write`);
+    assert.doesNotMatch(src, /javascript:/i, `${f}: javascript: URI`);
   }
   assert.doesNotMatch(html.replace(/<script src="[^"]+"><\/script>/g, ""), /<script/, "inline <script>");
 });

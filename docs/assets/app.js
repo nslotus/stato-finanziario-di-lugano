@@ -77,7 +77,8 @@ const EN = window.CIELO.EN;
 const tr = (it) => (lang === "en" ? EN[it] ?? it : it);
 for (const sl of D.org.slices) { const en = EN[sl.name.it]; if (en) { sl.name.en = en; sl.account.en = sl.account.en.replace(sl.name.it, en); } }
 const n = (v, d = 1) => v.toLocaleString("de-CH", { minimumFractionDigits: d, maximumFractionDigits: d });
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const decodeHash = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ""; } };
 // The CSP allows no inline style (no style-src 'unsafe-inline'), so no markup string carries a style attribute: a
 // computed style travels as data-css="prop:value;…" and inlineCss(root) sets it through the CSSOM, which the CSP allows,
 // right after the string is rendered.
@@ -1295,7 +1296,7 @@ function doSync() {
   if (routing || !started) return;
   if (phoneUI?.active()) return phoneUI.sync();
   if (tour) return;
-  const h = routeOf(), cur = decodeURIComponent(location.hash.slice(1)).split("/").slice(0, h === "quadro" ? 1 : 2).join("/");
+  const h = routeOf(), cur = decodeHash().split("/").slice(0, h === "quadro" ? 1 : 2).join("/");
   const name = focus ? (focus.s.kind === "fn" ? L(focus.s.f.name) : L(focus.s.label)) : h === "quadro" ? T[lang].ovTitle : h === "tabella" ? T[lang].table : "";
   document.title = name ? `${name} · ${T[lang].h1}` : T[lang].h1;
   if (h === cur) return;
@@ -1305,7 +1306,7 @@ function doSync() {
 }
 function applyRoute() {
   if (phoneUI?.active()) return phoneUI.route();
-  const [k, a] = decodeURIComponent(location.hash.slice(1)).split("/");
+  const [k, a] = decodeHash().split("/");
   // "Le mie imposte" exists only in the tiles: an #imposte address opened on the sky switches to them (#franco does not)
   if (k === "imposte") { phoneUI?.setTiles(true); return; }
   routing = true;

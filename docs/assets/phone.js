@@ -34,7 +34,7 @@
   }
 
   // ---------- addresses and the Back button ----------
-  const here = () => decodeURIComponent(location.hash.slice(1));
+  const here = decodeHash;
   const parse = (r) => { const [k = "", a = "", b = ""] = r.split("/"); return { k, a, deep: b === "scheda" }; };
   const isSky = (k) => k === "settore" || k === "dicastero";
   const depth = (r) => { const { k, a, deep } = parse(r); return !k ? 0 : isSky(k) ? (a.length > 1 ? 2 : 1) + (deep ? 1 : 0) : 1; };
