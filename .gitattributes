@@ -4,3 +4,5 @@
 sources/** -text
 sources/MANIFEST.json text eol=lf
 *.woff2 binary
+# Generated data bundles (built from catalog/*.json and docs/data/data.js) so GitHub language stats and diffs reflect hand-written source.
+docs/data/*.js linguist-generated=true
