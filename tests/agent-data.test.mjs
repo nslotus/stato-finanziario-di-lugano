@@ -64,6 +64,8 @@ test("explorer CLI emits valid JSON for all workflow commands", () => {
     ["tools/explore.mjs", "business", "--json"],
     ["tools/explore.mjs", "tax", "4000", "--json"],
     ["tools/explore.mjs", "brief", "--limit", "5", "--json"],
+    ["tools/explore.mjs", "calendar", "--json"],
+    ["tools/explore.mjs", "programs", "--for", "residents", "--json"],
     ["tools/explore.mjs", "gaps", "--issue", "6", "--json"],
   ]) {
     const out = execFileSync(process.execPath, argv, { cwd: ROOT, encoding: "utf8" });
@@ -72,11 +74,41 @@ test("explorer CLI emits valid JSON for all workflow commands", () => {
   }
 });
 
+test("calendar, programs, diff CLI, and MCP server work end-to-end", () => {
+  const cal = readJson("docs/data/agent/calendar.json");
+  const ics = readText("docs/calendar.ics");
+  const programs = readJson("docs/data/agent/programs.json");
+  const srcPrograms = readJson("src/programs.json");
+
+  assert.ok(cal.events.length >= 10, "expected calendar milestones");
+  assert.ok(ics.includes("BEGIN:VCALENDAR") && ics.includes("BEGIN:VALARM"), "valid ICS with alarms");
+  assert.equal(programs.items.length, srcPrograms.length);
+
+  const diffOut = execFileSync(process.execPath, ["tools/diff.mjs", "docs/data/agent/catalog.json", "--json"], { cwd: ROOT, encoding: "utf8" });
+  const diffParsed = JSON.parse(diffOut);
+  assert.equal(diffParsed.summary.isIdentical, true);
+
+  const reqs = [
+    JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2024-11-05", capabilities: {}, clientInfo: { name: "test", version: "1.0.0" } } }),
+    JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }),
+    JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list" }),
+    JSON.stringify({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "lugano_programs", arguments: {} } }),
+    JSON.stringify({ jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "lugano_calendar", arguments: {} } }),
+  ].join("\n") + "\n";
+  const mcpOut = execFileSync(process.execPath, ["tools/mcp.mjs"], { cwd: ROOT, input: reqs, encoding: "utf8" });
+  const msgs = mcpOut.trim().split("\n").map((l) => JSON.parse(l));
+  assert.equal(msgs.length, 4, "notification produces no reply");
+  assert.equal(msgs[1].result.tools.length, 7);
+});
+
 test("export script is deterministic (byte-identical re-run)", () => {
   const files = [
     "docs/data/agent/catalog.json",
     "docs/data/agent/gaps.json",
+    "docs/data/agent/programs.json",
+    "docs/data/agent/calendar.json",
     "docs/data/agent/schema.json",
+    "docs/calendar.ics",
     "docs/llms.txt",
   ];
   const before = files.map((f) => readText(f));

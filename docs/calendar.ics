@@ -1,0 +1,227 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//stato-finanziario-di-lugano//Budget Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Lugano Budget & Data Calendar
+X-WR-TIMEZONE:Europe/Zurich
+BEGIN:VEVENT
+UID:city-stats-unemployment-2026@stato-finanziario-di-lugano
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270301
+SUMMARY:2026 City statistical & unemployment reports
+DESCRIPTION:IT: Rapporti statistici e disoccupazione 2026 (Città di Lugano
+ )\nWindow: Late January – mid February 2027 (2025 editions were publishe
+ d 29 January and 13 February 2026)\nDate precision: window\nAction: Check 
+ lugano.ch for 2026 annual statistical and unemployment reports and update 
+ repository indicators.\nSource: FUTURE_REMINDER.md (checked on lugano.ch o
+ n 14 December 2026)
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:2026 City statistical & unemployment reports
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:preventivo-2027-session@stato-finanziario-di-lugano
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270303
+SUMMARY:Preventivo 2027 — first regular 2027 Consiglio Comunale session
+DESCRIPTION:IT: Preventivo 2027 — prima seduta ordinaria CC 2027\nWindow:
+  February / early March 2027 (first regular 2027 session: 1–2 March 2027
+ )\nDate precision: day\nAction: Monitor Consiglio Comunale vote on Prevent
+ ivo 2027 (postponed from December 2026) and archive approved resolution.\n
+ Source: FUTURE_REMINDER.md (checked on lugano.ch on 14 December 2026)
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Preventivo 2027 — first regular 2027 Consiglio Comunale sessi
+ on
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sel-comparisons-2025@stato-finanziario-di-lugano
+DTSTAMP:20270301T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270601
+SUMMARY:Cantonal inter-municipal comparisons — SEL 2025 (allegato / appen
+ dice)
+DESCRIPTION:IT: Confronti intercomunali cantonali SEL 2025 (allegato / appe
+ ndice)\nWindow: Spring 2027 (~14 months after year-end)\nDate precision: s
+ eason\nAction: Check cantonal SEL publication for 2025 allegato and append
+ ice spreadsheets.\nSource: FUTURE_REMINDER.md (checked on lugano.ch on 14 
+ December 2026)
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cantonal inter-municipal comparisons — SEL 2025 (allegato / a
+ ppendice)
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:consuntivo-2026-publication@stato-finanziario-di-lugano
+DTSTAMP:20270401T000000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270501
+SUMMARY:Consuntivo 2026 — expected publication by the Municipio
+DESCRIPTION:IT: Consuntivo 2026 — pubblicazione del Municipio\nWindow: Ap
+ ril 2027 (Consuntivo 2024 published 3–4 April 2025\; Consuntivo 2025 / M
+ M 12700 published 23 April 2026)\nDate precision: month\nAction: Follow CO
+ NTRIBUTING.md (Load a new year's accounts) and spec/BUILD.md (When the 202
+ 6 accounts arrive\, including updating tools/build-tax.mjs multipliers to 
+ 80% PF / 85% PG).\nSource: FUTURE_REMINDER.md (checked on lugano.ch on 14 
+ December 2026)
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Consuntivo 2026 — expected publication by the Municipio
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:consuntivo-2026-cc-april@stato-finanziario-di-lugano
+DTSTAMP:20270419T000000Z
+DTSTART;VALUE=DATE:20270419
+DTEND;VALUE=DATE:20270421
+SUMMARY:Consuntivo 2026 — Consiglio Comunale session (April 2027)
+DESCRIPTION:IT: Consuntivo 2026 — seduta Consiglio Comunale (aprile 2027)
+ \nWindow: 19–20 April 2027\nDate precision: day\nAction: Check Consiglio
+  Comunale agenda and approval status for Consuntivo 2026.\nSource: FUTURE_
+ REMINDER.md (checked on lugano.ch on 14 December 2026)
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Consuntivo 2026 — Consiglio Comunale session (April 2027)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:consuntivo-2026-loc-deadline@stato-finanziario-di-lugano
+DTSTAMP:20270430T000000Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Consuntivo 2026 — ordinary approval deadline (Ticino LOC art. 49)
+DESCRIPTION:IT: Consuntivo 2026 — scadenza ordinaria approvazione LOC art
+ . 49\nWindow: 30 April 2027 (ordinary deadline under Ticino LOC art. 49)\n
+ Date precision: day\nAction: Verify whether Council approval occurred by o
+ rdinary deadline or was extended by 2 months to 30 June 2027.\nSource: FUT
+ URE_REMINDER.md (checked on lugano.ch on 14 December 2026)
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Consuntivo 2026 — ordinary approval deadline (Ticino LOC art.
+  49)
+TRIGGER:-P14D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:consuntivo-2026-cc-may-june@stato-finanziario-di-lugano
+DTSTAMP:20270531T000000Z
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270602
+SUMMARY:Consuntivo 2026 — Consiglio Comunale session (31 May–1 June 202
+ 7)
+DESCRIPTION:IT: Consuntivo 2026 — seduta Consiglio Comunale (31 maggio–
+ 1 giugno 2027)\nWindow: 31 May–1 June 2027\nDate precision: day\nAction:
+  Check Consiglio Comunale agenda and approval status for Consuntivo 2026.\
+ nSource: FUTURE_REMINDER.md (checked on lugano.ch on 14 December 2026)
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Consuntivo 2026 — Consiglio Comunale session (31 May–1 June
+  2027)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:lugano-in-cifre-2027@stato-finanziario-di-lugano
+DTSTAMP:20270601T000000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270701
+SUMMARY:Lugano in cifre 2027
+DESCRIPTION:IT: Lugano in cifre 2027\nWindow: June 2027 (2026 edition publi
+ shed June 2026)\nDate precision: month\nAction: Archive Lugano in cifre 20
+ 27 PDF when published and refresh derived statistical indicators.\nSource:
+  FUTURE_REMINDER.md (checked on lugano.ch on 14 December 2026)
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lugano in cifre 2027
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:consuntivo-2026-cc-june@stato-finanziario-di-lugano
+DTSTAMP:20270621T000000Z
+DTSTART;VALUE=DATE:20270621
+DTEND;VALUE=DATE:20270623
+SUMMARY:Consuntivo 2026 — Consiglio Comunale session (21–22 June 2027)
+DESCRIPTION:IT: Consuntivo 2026 — seduta Consiglio Comunale (21–22 giug
+ no 2027)\nWindow: 21–22 June 2027\nDate precision: day\nAction: Check Co
+ nsiglio Comunale agenda and approval status for Consuntivo 2026.\nSource: 
+ FUTURE_REMINDER.md (checked on lugano.ch on 14 December 2026)
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Consuntivo 2026 — Consiglio Comunale session (21–22 June 20
+ 27)
+TRIGGER:-P7D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:consuntivo-2026-loc-extended-deadline@stato-finanziario-di-lugano
+DTSTAMP:20270630T000000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Consuntivo 2026 — extended approval deadline (Ticino LOC art. 49\
+ , +2 months)
+DESCRIPTION:IT: Consuntivo 2026 — scadenza prorogata approvazione LOC art
+ . 49\nWindow: 30 June 2027 (2-month extension under Ticino LOC art. 49)\nD
+ ate precision: day\nAction: Confirm final Consuntivo 2026 approval and ver
+ ify archived records against approved resolution.\nSource: FUTURE_REMINDER
+ .md (checked on lugano.ch on 14 December 2026)
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Consuntivo 2026 — extended approval deadline (Ticino LOC art.
+  49\, +2 months)
+TRIGGER:-P14D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:sel-comparisons-2026@stato-finanziario-di-lugano
+DTSTAMP:20280301T000000Z
+DTSTART;VALUE=DATE:20280301
+DTEND;VALUE=DATE:20280601
+SUMMARY:Cantonal inter-municipal comparisons — SEL 2026 (allegato / appen
+ dice)
+DESCRIPTION:IT: Confronti intercomunali cantonali SEL 2026 (allegato / appe
+ ndice)\nWindow: Spring 2028 (~14 months after year-end)\nDate precision: s
+ eason\nAction: Check cantonal SEL publication for 2026 allegato and append
+ ice spreadsheets.\nSource: FUTURE_REMINDER.md (checked on lugano.ch on 14 
+ December 2026)
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cantonal inter-municipal comparisons — SEL 2026 (allegato / a
+ ppendice)
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+END:VCALENDAR

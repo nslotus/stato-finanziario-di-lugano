@@ -7,6 +7,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -25,6 +26,7 @@ const tax = readJson("docs/data/tax.json");
 const missingRaw = readJson("src/missing.json");
 const perche = readJson("src/perche.json");
 const vincoli = readJson("src/vincoli.json");
+const programsRaw = readJson("src/programs.json");
 
 // Metadata enrichment for the 7 documented data gaps in src/missing.json.
 // Contains zero invented figures; only structured fields, release windows
@@ -396,6 +398,9 @@ const llmsTxt = `# Stato finanziario di Lugano
 ## Machine-Readable Endpoints (static, no auth, no rate limits)
 - [data/agent/catalog.json](data/agent/catalog.json): ${spendingLines.length} spending lines (2025 budget vs. actual, gap, revenue, page citations), ${starsData.stars.length} sourced indicators (contracts, investment pipeline, unspent credits, assets to sell, real estate, economy, taxes, schools, transport, safety, health, culture, social), City explanations for large gaps (\`reasonsForLargeGaps\`), cantonal/consortium constraints (\`mandatedAndConsortiumConstraints\`), department summaries, and staff counts.
 - [data/agent/gaps.json](data/agent/gaps.json): ${missingRaw.length} documented structural data gaps with holders, missing field identifiers, expected release windows, commercial/decision relevance, and IT/EN FOI request templates.
+- [data/agent/calendar.json](data/agent/calendar.json): Upcoming budget, accounts, and statistical release milestones derived from \`FUTURE_REMINDER.md\`.
+- [calendar.ics](calendar.ics): Subscribable RFC 5545 iCalendar feed with built-in alarm reminders (zero accounts, zero tracking).
+- [data/agent/programs.json](data/agent/programs.json): ${programsRaw.length} repo-verified public programs, subsidies, training services, and initiatives linked to official \`.ch\` URLs and budget lines.
 - [data/agent/schema.json](data/agent/schema.json): JSON Schema (draft 2020-12) for the agent data contract.
 - [data/tax.json](data/tax.json): Municipal tax allocation model, tax multipliers, and net-cost shares across lines.
 
@@ -404,7 +409,7 @@ const llmsTxt = `# Stato finanziario di Lugano
 - Gap sign convention: \`gap2025 = actual2025 - budget2025\` (positive = spent more than budgeted; negative = spent less than budgeted).
 - Tone: factual and non-judgmental. Check original archived sources before relying on a figure for legal or financial decisions.
 
-## Local Explorer CLI (zero dependencies)
+## Local Tools (zero dependencies, read-only)
 Run from the repository root (add \`--json\` for machine-readable output):
 - \`node tools/explore.mjs summary --json\`
 - \`node tools/explore.mjs lines --over --sort gap --limit 10 --json\`
@@ -414,19 +419,40 @@ Run from the repository root (add \`--json\` for machine-readable output):
 - \`node tools/explore.mjs business --json\`
 - \`node tools/explore.mjs tax 4000 --json\`
 - \`node tools/explore.mjs brief --json\`
+- \`node tools/explore.mjs calendar --json\`
+- \`node tools/explore.mjs programs --for residents --json\`
 - \`node tools/explore.mjs search "edilizi" --json\`
 - \`node tools/explore.mjs gaps --json\`
+- \`node tools/diff.mjs docs/data/agent/catalog.json <new-catalog.json> --json\` (year-over-year diff)
+- \`node tools/mcp.mjs\` (read-only stdio MCP server exposing 7 tools)
+
+## Public Contributions & Issue Flagging
+- Flag a missing dataset or FOI response via GitHub Issue template \`.github/ISSUE_TEMPLATE/data-gap.yml\`.
+- Suggest or correct an official grant/program link via \`.github/ISSUE_TEMPLATE/program-link.yml\`.
+- Automated weekly release watcher (\`.github/workflows/watch-releases.yml\`) only opens deduplicated maintainer Issues; it never auto-commits unverified data.
 
 ## Verification
 - Sources as of: ${starsData.sourcesAsOf ?? "unknown"}
 - Full offline verification: \`npm run verify\` and \`npm run verify:selftest\`
 `;
 
+const programsExport = {
+  schemaVersion: "1.0.0",
+  project: "stato-finanziario-di-lugano",
+  sourcesAsOf: starsData.sourcesAsOf ?? null,
+  license: "CC-BY-4.0",
+  note: "Repo-verified public programs, subsidies, training services, and initiatives linked to official URLs from sources/MANIFEST.json and repository budget lines. Always verify current eligibility and deadlines on the official source.",
+  programCount: programsRaw.length,
+  items: programsRaw,
+};
+
 writeFile("docs/data/agent/catalog.json", `${JSON.stringify(catalogExport, null, 2)}\n`);
 writeFile("docs/data/agent/gaps.json", `${JSON.stringify(gapsExport, null, 2)}\n`);
+writeFile("docs/data/agent/programs.json", `${JSON.stringify(programsExport, null, 2)}\n`);
 writeFile("docs/data/agent/schema.json", `${JSON.stringify(schemaExport, null, 2)}\n`);
 writeFile("docs/llms.txt", llmsTxt);
+execFileSync(process.execPath, [path.join(ROOT, "tools/build-calendar.mjs")], { cwd: ROOT, stdio: "inherit" });
 
 console.log(
-  `Exported agent data: ${spendingLines.length} lines, ${starsData.stars.length} indicators, ${missingRaw.length} data gaps -> docs/data/agent/ & docs/llms.txt`
+  `Exported agent data: ${spendingLines.length} lines, ${starsData.stars.length} indicators, ${missingRaw.length} data gaps, ${programsRaw.length} programs -> docs/data/agent/ & docs/llms.txt`
 );

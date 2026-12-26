@@ -1,0 +1,99 @@
+name: Program, grant, or subsidy link / Segnalazione bando o contributo
+description: Suggest or flag a correction to a municipal, cantonal, or federal grant, subsidy, training program, or initiative.
+title: "[Program] "
+labels: ["program-link"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to suggest a public **grant, subsidy, training program, or support initiative** relevant to residents, workers, or businesses in Lugano, or to flag a correction to an existing link.
+
+        Submissions must link to an **official `.ch` domain** (e.g. `lugano.ch`, `ti.ch`, `admin.ch`, `supsi.ch`, `usi.ch`).
+
+  - type: dropdown
+    id: action
+    attributes:
+      label: Action / Tipo di segnalazione
+      options:
+        - "Add new official program or grant link"
+        - "Update or correct existing program link / details"
+        - "Report broken or outdated official link"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: level
+    attributes:
+      label: Authority level / Livello istituzionale
+      options:
+        - "Municipal (Città di Lugano)"
+        - "Cantonal (Cantone Ticino)"
+        - "Federal (Confederazione)"
+        - "Intermunicipal / Consortium / Public foundation"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category / Ambito
+      options:
+        - "Grants & subsidies (contributi / sussidi)"
+        - "Training & back-to-work (formazione / reinserimento)"
+        - "Business & economic promotion (promozione economica)"
+        - "Energy, climate & mobility (energia / mobilità)"
+        - "Social, family & housing (sociale / famiglia)"
+        - "Culture, sport & education (cultura / sport / scuola)"
+        - "Other public initiative"
+    validations:
+      required: true
+
+  - type: input
+    id: program_name
+    attributes:
+      label: Program / initiative name
+      placeholder: e.g. LuganoNetWork, Contributi risparmio energetico, ...
+    validations:
+      required: true
+
+  - type: input
+    id: official_url
+    attributes:
+      label: Official `.ch` URL (required)
+      description: Must be an official `.ch` page where the program terms and current status can be verified.
+      placeholder: https://www.lugano.ch/... or https://www4.ti.ch/... or https://www.admin.ch/...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: status
+    attributes:
+      label: Program status / Stato del bando o programma
+      description: Indicate whether applications or participation are currently open, closed, or recurring annually.
+      options:
+        - "Open (aperto)"
+        - "Closed (chiuso)"
+        - "Annual / Recurring (annuale / ricorrente)"
+        - "Unknown / Needs verification"
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Summary & verification notes
+      description: Who is eligible, any published deadline or funding window, and what needs to be added or corrected.
+      placeholder: |
+        Target group: ...
+        Deadline / cycle: ...
+        Correction / notes: ...
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: The URL points to an official `.ch` source (not a private marketing page or reseller).
+          required: true

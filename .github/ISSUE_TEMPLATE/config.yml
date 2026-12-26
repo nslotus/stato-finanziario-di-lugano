@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Project README & verification guide
+    url: https://github.com/nslotus/stato-finanziario-di-lugano/blob/main/README.md
+    about: Overview of the dataset, methodology, sources, and how to reproduce checks offline with npm run verify.
+  - name: Machine-readable agent catalog (docs/llms.txt)
+    url: https://github.com/nslotus/stato-finanziario-di-lugano/blob/main/docs/llms.txt
+    about: Entry point to static JSON endpoints, schemas, units, sign conventions, and CLI commands for researchers and agents.
+  - name: Documented data gaps (docs/data/agent/gaps.json)
+    url: https://github.com/nslotus/stato-finanziario-di-lugano/blob/main/docs/data/agent/gaps.json
+    about: Structured list of the 7 documented data gaps, holders, missing fields, expected release windows, and IT/EN FOI templates.

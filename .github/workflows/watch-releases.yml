@@ -1,0 +1,252 @@
+# Weekly read-only monitor for official City of Lugano budget, accounts, and statistical releases.
+# Privacy & verification first: this workflow NEVER modifies files or commits data automatically.
+# It only performs read-only HTTP HEAD/GET checks with a transparent User-Agent against official
+# lugano.ch public pages, reads FUTURE_REMINDER.md, and opens a single deduplicated checklist Issue
+# when a page returns an error, appears newly updated within the last 7 days, or during the
+# Jan-Jun municipal release window.
+name: watch-releases
+
+on:
+  schedule:
+    - cron: '0 7 * * 1' # Every Monday at 07:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: watch-releases
+  cancel-in-progress: false
+
+jobs:
+  check-official-releases:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check official lugano.ch pages and FUTURE_REMINDER.md
+        id: check
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          node << 'EOF'
+          const fs = require('node:fs');
+
+          const USER_AGENT =
+            'stato-finanziario-di-lugano-release-watcher/1.0 (read-only civic transparency monitor; +https://github.com/nslotus/stato-finanziario-di-lugano)';
+
+          // Verified official public URLs referenced in SOURCES.md / repository documentation
+          const TARGETS = [
+            {
+              label: 'City of Lugano homepage (www.lugano.ch)',
+              url: 'https://www.lugano.ch/',
+            },
+            {
+              label: 'City of Lugano Statistics portal (statistica.lugano.ch)',
+              url: 'https://statistica.lugano.ch/',
+            },
+            {
+              label: 'Preventivo 2027 municipal message PDF (MM)',
+              url: 'https://www.lugano.ch/dam/jcr:5b2703d5-bf4c-446d-85d9-20bfdc2b2fc6/Messaggio%20generale_Preventivo%202027.pdf',
+            },
+            {
+              label: 'Consuntivo 2025 municipal message PDF (MM 12700)',
+              url: 'https://www.lugano.ch/dam/jcr:ba72012d-214d-44e7-b29c-f94db736fe98/20260423-consuntivo-2025-messaggio.pdf',
+            },
+            {
+              label: 'Piano finanziario 2026-2033 PDF (MM 12521)',
+              url: 'https://www.lugano.ch/dam/jcr:0ed3bd5e-4927-4a75-9ec0-3956cc7d090d',
+            },
+            {
+              label: 'Public procurement contracts list 2025 (XLSX)',
+              url: 'https://www.lugano.ch/dam/jcr:dd115cd0-f784-4e0f-9cc2-62ee95e004ce/Lista%20commesse%20pubbliche%202025.xlsx',
+            },
+          ];
+
+          const now = new Date();
+          const year = now.getUTCFullYear();
+          const month = now.getUTCMonth() + 1; // 1..12
+          const isoDate = now.toISOString().slice(0, 10);
+          const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
+          const inReleaseWindow = month >= 1 && month <= 6;
+          const forceReport = process.env.EVENT_NAME === 'workflow_dispatch';
+
+          const reminderText = fs.existsSync('FUTURE_REMINDER.md')
+            ? fs.readFileSync('FUTURE_REMINDER.md', 'utf8').trim()
+            : '';
+
+          const reminderBullets = reminderText
+            .split(/\r?\n/)
+            .filter((line) => line.startsWith('- **'))
+            .map((line) => line.trim());
+
+          async function probeUrl(target) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 15000);
+            try {
+              let res = await fetch(target.url, {
+                method: 'HEAD',
+                redirect: 'follow',
+                signal: controller.signal,
+                headers: { 'User-Agent': USER_AGENT },
+              });
+
+              if (res.status === 405 || res.status === 501) {
+                res = await fetch(target.url, {
+                  method: 'GET',
+                  redirect: 'follow',
+                  signal: controller.signal,
+                  headers: {
+                    'User-Agent': USER_AGENT,
+                    Range: 'bytes=0-0',
+                  },
+                });
+              }
+
+              const lastModifiedRaw = res.headers.get('last-modified');
+              const etag = res.headers.get('etag');
+              const lastModifiedDate = lastModifiedRaw ? new Date(lastModifiedRaw) : null;
+              const recentlyModified =
+                lastModifiedDate && !Number.isNaN(lastModifiedDate.valueOf())
+                  ? now.getTime() - lastModifiedDate.getTime() <= sevenDaysMs
+                  : false;
+
+              return {
+                ...target,
+                ok: res.ok || res.status === 206,
+                status: res.status,
+                lastModified: lastModifiedRaw || null,
+                etag: etag || null,
+                recentlyModified,
+                error: null,
+              };
+            } catch (err) {
+              return {
+                ...target,
+                ok: false,
+                status: null,
+                lastModified: null,
+                etag: null,
+                recentlyModified: false,
+                error: err && err.message ? err.message : String(err),
+              };
+            } finally {
+              clearTimeout(timer);
+            }
+          }
+
+          (async () => {
+            const results = [];
+            for (const target of TARGETS) {
+              results.push(await probeUrl(target));
+            }
+
+            const errors = results.filter((r) => !r.ok);
+            const updated = results.filter((r) => r.ok && r.recentlyModified);
+
+            const shouldOpenIssue =
+              errors.length > 0 || updated.length > 0 || inReleaseWindow || forceReport;
+
+            const monthTag = `${year}-${String(month).padStart(2, '0')}`;
+            let issueKey = `release-check-${monthTag}`;
+            let issueTitle = `[Release watch] Scheduled check & upcoming windows (${monthTag})`;
+            let triggerSummary = inReleaseWindow
+              ? `Scheduled Jan-Jun release window reminder (${monthTag}).`
+              : 'Manual workflow_dispatch check.';
+
+            if (errors.length > 0) {
+              issueKey = `release-watch-errors-${monthTag}`;
+              issueTitle = `[Release watch] Official source check errors (${monthTag})`;
+              triggerSummary = `${errors.length} official endpoint(s) returned an HTTP or network error.`;
+            } else if (updated.length > 0) {
+              issueKey = `release-watch-updated-${monthTag}`;
+              issueTitle = `[Release watch] Official document possibly updated (${monthTag})`;
+              triggerSummary = `${updated.length} official endpoint(s) reported a Last-Modified header within the last 7 days.`;
+            }
+
+            const tableRows = results.map((r) => {
+              const statusText = r.error ? `ERROR (${r.error})` : `HTTP ${r.status}`;
+              const modifiedText = r.lastModified || '—';
+              const flag = !r.ok ? 'Check error' : r.recentlyModified ? 'Recently updated' : 'Unchanged/OK';
+              return `| ${r.label} | [link](${r.url}) | ${statusText} | ${modifiedText} | ${flag} |`;
+            });
+
+            const body = [
+              `<!-- watch-releases-key: ${issueKey} -->`,
+              `## Automated Release Watch Report (${isoDate})`,
+              '',
+              `**Trigger:** ${triggerSummary}`,
+              '',
+              '> This workflow is strictly read-only. It never downloads, commits, or edits data files automatically.',
+              '',
+              '### Checked Official Endpoints',
+              '',
+              '| Target | URL | Status | Last-Modified | Note |',
+              '|---|---|---|---|---|',
+              ...tableRows,
+              '',
+              '### Upcoming Windows (`FUTURE_REMINDER.md`)',
+              '',
+              ...(reminderBullets.length > 0
+                ? reminderBullets
+                : ['- See `FUTURE_REMINDER.md` for upcoming publication windows.']),
+              '',
+              '### Maintainer Verification Checklist',
+              '',
+              '- [ ] Inspect the official `lugano.ch` page(s) manually to confirm whether a new or revised document has been published.',
+              '- [ ] If a new edition is confirmed, download it unchanged and archive it in `sources/` (updating `sources/MANIFEST.json` with SHA-256 and original URL).',
+              '- [ ] Update the relevant reader/config (e.g. following `CONTRIBUTING.md` and `spec/BUILD.md`).',
+              '- [ ] Rebuild and verify locally:',
+              '  ```bash',
+              '  npm run all && npm run verify && npm run agent:export',
+              '  ```',
+              '- [ ] Close this issue once reviewed (even if no update was required).',
+            ].join('\n');
+
+            fs.writeFileSync('release-watch-body.md', body, 'utf8');
+
+            const output = [
+              `should_open_issue=${shouldOpenIssue ? 'true' : 'false'}`,
+              `issue_key=${issueKey}`,
+              `issue_title=${issueTitle}`,
+              `error_count=${errors.length}`,
+              `updated_count=${updated.length}`,
+              `in_release_window=${inReleaseWindow ? 'true' : 'false'}`,
+            ].join('\n');
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `${output}\n`, 'utf8');
+
+            console.log(`Checked ${results.length} URLs: ${errors.length} errors, ${updated.length} recently updated, inReleaseWindow=${inReleaseWindow}`);
+          })();
+          EOF
+
+      - name: Open deduplicated checklist issue if needed
+        if: steps.check.outputs.should_open_issue == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_KEY: ${{ steps.check.outputs.issue_key }}
+          ISSUE_TITLE: ${{ steps.check.outputs.issue_title }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          # Deduplicate: skip creating an issue if an open issue already carries the same marker or exact title
+          EXISTING_NUMBER="$(gh issue list \
+            --repo "$REPO" \
+            --state open \
+            --search "in:title,body \"$ISSUE_KEY\" OR \"$ISSUE_TITLE\"" \
+            --json number,title,body \
+            --jq ".[] | select((.title == \"$ISSUE_TITLE\") or (.body | contains(\"watch-releases-key: $ISSUE_KEY\"))) | .number" \
+            | head -n 1 || true)"
+
+          if [ -n "$EXISTING_NUMBER" ]; then
+            echo "Deduplicated: open issue #$EXISTING_NUMBER already covers '$ISSUE_KEY'."
+            exit 0
+          fi
+
+          gh issue create \
+            --repo "$REPO" \
+            --title "$ISSUE_TITLE" \
+            --body-file release-watch-body.md

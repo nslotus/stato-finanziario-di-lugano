@@ -1,0 +1,74 @@
+name: Data gap or FOI response / Lacuna dati o risposta LTrasp
+description: Flag one of the 7 documented data gaps, share an FOI (LTrasp) response, or submit an official source URL.
+title: "[Data gap] "
+labels: ["data-gap"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve public financial transparency for Lugano.
+        This form covers the **7 documented data gaps** in [`docs/data/agent/gaps.json`](https://github.com/nslotus/stato-finanziario-di-lugano/blob/main/docs/data/agent/gaps.json).
+
+        **Please only submit public, official documents or URLs** (no private personal data).
+
+  - type: dropdown
+    id: gap_item
+    attributes:
+      label: Related data gap (from docs/data/agent/gaps.json)
+      description: Select the documented gap this report relates to.
+      options:
+        - "#1 — staff-and-workload: Personale e carico di lavoro / Staff and workload"
+        - "#2 — mandated-vs-discretionary: Spesa vincolata e spesa libera / Mandated and discretionary spending"
+        - "#3 — consortia-and-agreements: Consorzi e convenzioni / Consortia and agreements"
+        - "#4 — subsidies-and-concessions: Contributi e concessioni / Subsidies and concessions"
+        - "#5 — recovery-plan-and-investment: Risanamento e investimenti / Recovery plan and investment"
+        - "#6 — permits-procurement-companies: Permessi, appalti, imprese / Permits, procurement, companies"
+        - "#7 — training-and-back-to-work: Formazione e reinserimento / Training and back to work"
+        - "Other / Unlisted data gap"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: submission_type
+    attributes:
+      label: Type of report / Tipo di segnalazione
+      options:
+        - "Official source URL found (publicly published)"
+        - "FOI / LTrasp request filed or response received"
+        - "Missing field or correction to existing gap description"
+        - "New data gap suggestion"
+    validations:
+      required: true
+
+  - type: input
+    id: official_url
+    attributes:
+      label: Official source URL (if available)
+      description: Link to the official document or page (e.g. `lugano.ch`, `ti.ch`, `admin.ch`, `data.sbb.ch`).
+      placeholder: https://www.lugano.ch/...
+    validations:
+      required: false
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details / Dettagli
+      description: |
+        Describe what the source contains, which missing fields it addresses, or summarize the FOI / LTrasp response (holder, date, status, reference number if public).
+      placeholder: |
+        Publisher: ...
+        Document title / date: ...
+        Relevant pages or tables: ...
+        Notes: ...
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Verification checklist
+      options:
+        - label: This submission contains only public information (no personal/private data).
+          required: true
+        - label: I understand figures are only added after archiving the original source document and passing `npm run verify`.
+          required: false

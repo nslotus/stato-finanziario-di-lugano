@@ -11,6 +11,8 @@
 //   node tools/explore.mjs business [--json]
 //   node tools/explore.mjs tax <amount-chf> [--basis net|gross] [--level functions|lines] [--limit N] [--json]
 //   node tools/explore.mjs brief [--limit N] [--json]
+//   node tools/explore.mjs calendar [--json]
+//   node tools/explore.mjs programs [--category cat] [--for group] [--json]
 //   node tools/explore.mjs search <query> [--limit N] [--json]
 //   node tools/explore.mjs gaps [--issue N] [--holder text] [--json]
 
@@ -371,6 +373,36 @@ const cmdBrief = () => {
   }
 };
 
+const cmdCalendar = () => {
+  const cal = exists("docs/data/agent/calendar.json")
+    ? readJson("docs/data/agent/calendar.json").events
+    : readJson("src/calendar.json");
+  if (asJson) return outJson({ count: cal.length, ics: "docs/calendar.ics", events: cal });
+  console.log(`Lugano Budget & Data Release Calendar (${cal.length} milestones; subscribe: docs/calendar.ics):`);
+  for (const e of cal) {
+    const alarm = e.alarmDaysBefore ? ` [alarm: ${e.alarmDaysBefore}d before]` : "";
+    console.log(`  • ${e.window} — ${pickText(e.title)}${alarm}`);
+  }
+};
+
+const cmdPrograms = () => {
+  const raw = exists("docs/data/agent/programs.json")
+    ? readJson("docs/data/agent/programs.json").items
+    : readJson("src/programs.json");
+  const cat = getOpt("category");
+  const audience = getOpt("for");
+  let items = raw;
+  if (cat !== null) items = items.filter((p) => p.category === cat);
+  if (audience !== null) items = items.filter((p) => (p.eligibility ?? []).includes(audience));
+  if (asJson) return outJson({ count: items.length, total: raw.length, items });
+  console.log(`Verified public programs & initiatives (${items.length} of ${raw.length}; always confirm on official source):`);
+  for (const p of items) {
+    console.log(`\n[${p.category}] ${pickText(p.title)}`);
+    console.log(`  For:    ${(p.eligibility ?? []).join(", ")} | Link: ${p.linkedIndicator ?? p.linkedLine ?? "—"}`);
+    if (p.officialUrl) console.log(`  Source: ${p.officialUrl}`);
+  }
+};
+
 switch (cmd) {
   case "summary":
     cmdSummary();
@@ -411,6 +443,12 @@ switch (cmd) {
   case "brief":
     cmdBrief();
     break;
+  case "calendar":
+    cmdCalendar();
+    break;
+  case "programs":
+    cmdPrograms();
+    break;
   case "search":
     cmdSearch();
     break;
@@ -429,6 +467,8 @@ Commands:
   business      Company tax, profits, legal forms, jobs, workplaces & promotion
   tax <chf>     Allocate a municipal tax amount (--basis net|gross, --level functions|lines, --limit N)
   brief         City explanations for large gaps, mandated/consortium constraints & data gaps
+  calendar      Upcoming budget, accounts & stats milestones (ICS feed: docs/calendar.ics)
+  programs      Repo-verified programs & initiatives (--category, --for residents|businesses|...)
   search <q>    Search across spending lines, indicators, and data gaps
   gaps          List documented data gaps & FOI templates (--issue, --holder)
 
