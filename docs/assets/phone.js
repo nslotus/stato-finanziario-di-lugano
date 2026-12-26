@@ -161,6 +161,11 @@
       ${small.length ? `<div class="ph-small">${small.map(({ f, rgb }) => `<button data-go="${kOf()}/${f.code}"><i data-css="background:rgb(${rgb})"></i>${f.code} ${esc(L(f.name))} <b>${n(f.c25)}</b> <span class="${f.pct >= 0 ? "ph-up" : "ph-down"}">${sgn(f.pct)}%</span></button>`).join("")}</div>` : ""}
       <div class="ph-key" aria-hidden="true"><span class="ph-down">${p.less}</span><i></i><span class="ph-up">${p.more}</span><em>−${FULL}%</em><em>0</em><em>+${FULL}%</em></div>
       <p class="small">${p.tiles}</p>
+      <div class="ph-cal">
+        <p class="ph-cal-t">${esc(p.calTitle)}</p>
+        <p class="small">${esc(p.calWhy)}</p>
+        <p class="ph-cal-acts"><a class="ph-cal-btn" href="calendar.ics" download="lugano-budget-calendar.ics">${esc(p.calBtn)} ↓</a><a href="data/agent/calendar.json" target="_blank" rel="noopener">${esc(p.calJson)} ↗</a></p>
+      </div>
       <details class="ph-how"><summary>${p.how}</summary>${p.howText.map((x) => `<p>${x}</p>`).join("")}<p>${t.neutral}</p><p><a href="${methodUrl()}" target="_blank" rel="noopener">${t.method} ↗</a></p><p>${esc(p.openData)}: <a href="data/agent/catalog.json" target="_blank" rel="noopener">${esc(p.openDataCatalog)} ↗</a> · <a href="data/agent/gaps.json" target="_blank" rel="noopener">${esc(p.openDataGaps)} ↗</a> · <a href="data/agent/programs.json" target="_blank" rel="noopener">${esc(p.openDataPrograms)} ↗</a> · <a href="calendar.ics" target="_blank" rel="noopener">${esc(p.openDataCal)} ↗</a> · <a href="llms.txt" target="_blank" rel="noopener">${esc(p.openDataIndex)} ↗</a></p></details>
       <p class="small ph-wide">${p.wide}</p>
     </section>`;

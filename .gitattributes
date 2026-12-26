@@ -3,6 +3,8 @@
 # Archived source documents must stay byte-identical so their SHA-256 values in MANIFEST.json match.
 sources/** -text
 sources/MANIFEST.json text eol=lf
+# RFC 5545 iCalendar feed requires CRLF line endings everywhere (Windows, macOS, Linux CI).
+docs/calendar.ics text eol=crlf
 *.woff2 binary
 # Generated data bundles (built from catalog/*.json and docs/data/data.js) so GitHub language stats and diffs reflect hand-written source.
 docs/data/*.js linguist-generated=true

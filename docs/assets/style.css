@@ -413,6 +413,12 @@ body.phone #focus { background: var(--night); }
 .ph-how { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: 10px; font-size: 14px; color: #cfd5e8; }
 .ph-how summary { cursor: pointer; color: var(--ink); font-weight: 500; }
 .ph-how p { margin: 8px 0 0; }
+.ph-cal { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 6px; }
+.ph-cal-t { margin: 0; font-size: 14px; font-weight: 500; color: var(--ink); }
+.ph-cal .small { margin: 0; }
+.ph-cal-acts { margin: 4px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 14px; }
+.ph-cal-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--accent); border-radius: 8px; color: var(--ink); text-decoration: none; font-weight: 500; }
+.ph-cal-btn:hover, .ph-cal-btn:focus-visible { border-color: var(--ink); }
 .ph-wide { font-style: italic; }
 .ph-back { justify-self: start; padding: 6px 12px; color: var(--muted); }
 .ph-h { font: 400 2.3rem/1.05 var(--serif); text-wrap: balance; }
