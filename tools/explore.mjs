@@ -1,0 +1,303 @@
+// Zero-dependency decision & financial explorer CLI for humans and AI agents.
+// Reads strictly from verified repository data (catalog/*.json, docs/data/tax.json,
+// docs/data/agent/*.json, src/missing.json) — no hard-coded numbers, no network.
+//
+// Usage:
+//   node tools/explore.mjs summary [--json]
+//   node tools/explore.mjs lines [--sector 0..9] [--over|--under] [--min-gap N] [--sort gap|abs-gap|actual|budget|pct] [--limit N] [--json]
+//   node tools/explore.mjs contracts [--json]
+//   node tools/explore.mjs investments [--json]
+//   node tools/explore.mjs search <query> [--limit N] [--json]
+//   node tools/explore.mjs gaps [--issue N] [--holder text] [--json]
+
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
+const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
+
+const args = process.argv.slice(2);
+const cmd = args[0] && !args[0].startsWith("-") ? args[0] : "help";
+const rest = cmd === "help" ? [] : args.slice(1);
+
+const hasFlag = (name) => rest.includes(`--${name}`);
+const getOpt = (name, fallback = null) => {
+  const idx = rest.indexOf(`--${name}`);
+  if (idx === -1 || idx + 1 >= rest.length) return fallback;
+  return rest[idx + 1];
+};
+const asJson = hasFlag("json");
+
+const fmtNum = (v, d = 2) => {
+  if (typeof v !== "number" || !Number.isFinite(v)) return "—";
+  const sign = v < 0 ? "−" : "";
+  const abs = Math.abs(v).toFixed(d);
+  const [i, f] = abs.split(".");
+  return `${sign}${i.replace(/\B(?=(\d{3})+(?!\d))/g, "'")}${f ? `.${f}` : ""}`;
+};
+const outJson = (obj) => console.log(JSON.stringify(obj, null, 2));
+const pickText = (v) => (typeof v === "string" ? v : v && typeof v === "object" ? v.en || v.it || "" : "");
+
+const loadLines = () => {
+  const f = readJson("catalog/funzioni.json");
+  return f.lines25.map((row) => {
+    const budget = row.p25;
+    const actual = row.c25;
+    const gap = actual - budget;
+    const gapPct = budget ? (gap / budget) * 100 : null;
+    return {
+      code: row.code,
+      sector: row.code.slice(0, 1),
+      label: row.label,
+      budget2025: budget,
+      actual2025: actual,
+      gap2025: gap,
+      gapPct2025: gapPct,
+      revBudget2025: row.rp25,
+      revActual2025: row.rc25,
+      pagesP: row.pagesP,
+      pagesC: row.pagesC,
+    };
+  });
+};
+
+const loadStars = () => readJson("catalog/stars.json");
+
+const loadGaps = () => {
+  if (exists("docs/data/agent/gaps.json")) return readJson("docs/data/agent/gaps.json").items;
+  return readJson("src/missing.json");
+};
+
+const printTable = (headers, rows) => {
+  const widths = headers.map((h, i) => Math.max(h.length, ...rows.map((r) => String(r[i] ?? "").length)));
+  const fmtRow = (r) => r.map((c, i) => String(c ?? "").padEnd(widths[i])).join("  ");
+  console.log(fmtRow(headers));
+  console.log(widths.map((w) => "-".repeat(w)).join("  "));
+  for (const r of rows) console.log(fmtRow(r));
+};
+
+const cmdSummary = () => {
+  const lines = loadLines();
+  const starsData = loadStars();
+  const tax = readJson("docs/data/tax.json");
+  const totalBudget = lines.reduce((a, r) => a + r.budget2025, 0);
+  const totalActual = lines.reduce((a, r) => a + r.actual2025, 0);
+  const totalGap = totalActual - totalBudget;
+  const totalRevActual = lines.reduce((a, r) => a + (r.revActual2025 ?? 0), 0);
+  const topOver = [...lines].sort((a, b) => b.gap2025 - a.gap2025).slice(0, 5);
+  const topUnder = [...lines].sort((a, b) => a.gap2025 - b.gap2025).slice(0, 5);
+  const commesse = starsData.stars.find((s) => s.id === "economia.commesse");
+  const invPlan = starsData.stars.find((s) => s.id === "finanze.piano-investimenti");
+  const opere = starsData.stars.find((s) => s.id === "finanze.opere");
+
+  const payload = {
+    sourcesAsOf: starsData.sourcesAsOf ?? null,
+    currency: "CHF",
+    unit: "mio CHF",
+    spendingLinesCount: lines.length,
+    totalBudget2025: totalBudget,
+    totalActual2025: totalActual,
+    totalGap2025: totalGap,
+    totalRevenueActual2025: totalRevActual,
+    taxYear: tax.year ?? null,
+    taxMultiplier: tax.multiplier ?? null,
+    keyCommercialIndicators: {
+      contracts2025: commesse ? { value: commesse.value, unit: commesse.unit, year: commesse.year } : null,
+      plannedInvestments: invPlan ? { value: invPlan.value, unit: invPlan.unit, year: invPlan.year } : null,
+      unspentInvestmentCredit: opere ? { value: opere.value, unit: opere.unit, year: opere.year } : null,
+    },
+    topOverBudget: topOver,
+    topUnderBudget: topUnder,
+    dataGapCount: loadGaps().length,
+  };
+
+  if (asJson) return outJson(payload);
+
+  console.log("Stato finanziario di Lugano — Decision Summary");
+  console.log(`Sources as of: ${payload.sourcesAsOf ?? "unknown"} | Unit: mio CHF`);
+  console.log(`2025 Budget:   ${fmtNum(totalBudget)} mio CHF`);
+  console.log(`2025 Actual:   ${fmtNum(totalActual)} mio CHF`);
+  console.log(`2025 Gap:      ${fmtNum(totalGap)} mio CHF (actual − budget)`);
+  console.log(`2025 Revenue:  ${fmtNum(totalRevActual)} mio CHF`);
+  console.log(`Indicators:    ${starsData.stars.length} sourced | Documented data gaps: ${payload.dataGapCount}`);
+  if (commesse) console.log(`Contracts 2025 (direct/invited): ${fmtNum(commesse.value)} ${commesse.unit}`);
+  if (invPlan) console.log(`Planned investment (to ${invPlan.year}): ${fmtNum(invPlan.value)} ${invPlan.unit}`);
+  if (opere) console.log(`Unspent investment credit:       ${fmtNum(opere.value)} ${opere.unit}`);
+
+  console.log("\nLargest over-budget lines (2025):");
+  printTable(
+    ["Code", "Line", "Budget", "Actual", "Gap", "Pages"],
+    topOver.map((r) => [r.code, r.label.slice(0, 38), fmtNum(r.budget2025), fmtNum(r.actual2025), fmtNum(r.gap2025), `p.${r.pagesP}/${r.pagesC}`])
+  );
+  console.log("\nLargest under-budget lines (2025):");
+  printTable(
+    ["Code", "Line", "Budget", "Actual", "Gap", "Pages"],
+    topUnder.map((r) => [r.code, r.label.slice(0, 38), fmtNum(r.budget2025), fmtNum(r.actual2025), fmtNum(r.gap2025), `p.${r.pagesP}/${r.pagesC}`])
+  );
+};
+
+const cmdLines = () => {
+  let lines = loadLines();
+  const sector = getOpt("sector");
+  const minGap = getOpt("min-gap");
+  const sort = getOpt("sort", "abs-gap");
+  const limit = Number(getOpt("limit", "20"));
+
+  if (sector !== null) lines = lines.filter((r) => r.sector === String(sector));
+  if (hasFlag("over")) lines = lines.filter((r) => r.gap2025 > 0);
+  if (hasFlag("under")) lines = lines.filter((r) => r.gap2025 < 0);
+  if (minGap !== null) {
+    const threshold = Number(minGap);
+    if (Number.isFinite(threshold)) lines = lines.filter((r) => Math.abs(r.gap2025) >= threshold);
+  }
+
+  const comparators = {
+    gap: (a, b) => b.gap2025 - a.gap2025,
+    "abs-gap": (a, b) => Math.abs(b.gap2025) - Math.abs(a.gap2025),
+    actual: (a, b) => b.actual2025 - a.actual2025,
+    budget: (a, b) => b.budget2025 - a.budget2025,
+    pct: (a, b) => Math.abs(b.gapPct2025 ?? 0) - Math.abs(a.gapPct2025 ?? 0),
+  };
+  lines.sort(comparators[sort] ?? comparators["abs-gap"]);
+  const sliced = Number.isFinite(limit) && limit > 0 ? lines.slice(0, limit) : lines;
+
+  if (asJson) return outJson({ unit: "mio CHF", count: sliced.length, totalMatched: lines.length, items: sliced });
+  console.log(`Showing ${sliced.length} of ${lines.length} spending lines (mio CHF, sort=${sort}):`);
+  printTable(
+    ["Code", "Line", "Budget", "Actual", "Gap", "Gap %", "Pages"],
+    sliced.map((r) => [
+      r.code,
+      r.label.slice(0, 36),
+      fmtNum(r.budget2025),
+      fmtNum(r.actual2025),
+      fmtNum(r.gap2025),
+      r.gapPct2025 !== null ? `${fmtNum(r.gapPct2025, 1)}%` : "—",
+      `p.${r.pagesP}/${r.pagesC}`,
+    ])
+  );
+};
+
+const cmdIndicator = (ids, title) => {
+  const starsData = loadStars();
+  const found = ids.map((id) => starsData.stars.find((s) => s.id === id)).filter(Boolean);
+  if (asJson) return outJson({ title, count: found.length, items: found });
+
+  console.log(title);
+  for (const s of found) {
+    console.log(`\n[${s.id}] ${pickText(s.label)} — ${fmtNum(s.value)} ${s.unit} (${s.year})`);
+    if (s.source?.ref || s.source?.title) {
+      console.log(`  Source: ${s.source.title ?? ""} ${s.source.ref ?? ""}`.trim());
+    }
+    for (const block of s.detail ?? []) {
+      const bTitle = pickText(block.title);
+      const unit = block.chart?.unit ?? s.unit;
+      console.log(`  • ${bTitle} (${unit})`);
+      if (Array.isArray(block.chart?.data)) {
+        for (const d of block.chart.data.slice(0, 12)) {
+          console.log(`      ${pickText(d.label)}: ${fmtNum(d.value)} ${unit}`);
+        }
+        if (block.chart.data.length > 12) console.log(`      ... (${block.chart.data.length - 12} more rows; use --json)`);
+      } else if (Array.isArray(block.chart?.series)) {
+        console.log(`      ${block.chart.series.length} series available (use --json for full breakdown)`);
+      }
+    }
+  }
+};
+
+const cmdSearch = () => {
+  const query = rest.filter((a, i) => !a.startsWith("-") && rest[i - 1] !== "--limit").join(" ").trim();
+  const limit = Number(getOpt("limit", "15"));
+  if (!query) {
+    console.error("Usage: node tools/explore.mjs search <query> [--limit N] [--json]");
+    process.exit(1);
+  }
+  const q = query.toLowerCase();
+  const lineHits = loadLines().filter((r) => `${r.code} ${r.label}`.toLowerCase().includes(q));
+  const starHits = loadStars().stars.filter((s) =>
+    `${s.id} ${s.constellation} ${pickText(s.label)} ${pickText(s.about)}`.toLowerCase().includes(q)
+  );
+  const gapHits = loadGaps().filter((g) => JSON.stringify(g).toLowerCase().includes(q));
+
+  const payload = {
+    query,
+    lines: lineHits.slice(0, limit),
+    indicators: starHits.slice(0, limit).map((s) => ({
+      id: s.id,
+      constellation: s.constellation,
+      label: pickText(s.label),
+      value: s.value,
+      unit: s.unit,
+      year: s.year,
+      source: s.source ?? null,
+    })),
+    gaps: gapHits.map((g) => ({ issue: g.issue, title: pickText(g.title), holder: pickText(g.holder) })),
+  };
+
+  if (asJson) return outJson(payload);
+  console.log(`Search results for "${query}":`);
+  console.log(`- Spending lines: ${lineHits.length} (showing ${payload.lines.length})`);
+  for (const r of payload.lines) {
+    console.log(`    ${r.code} ${r.label} | Actual: ${fmtNum(r.actual2025)} mio CHF | Gap: ${fmtNum(r.gap2025)} (p.${r.pagesP}/${r.pagesC})`);
+  }
+  console.log(`- Indicators: ${starHits.length} (showing ${payload.indicators.length})`);
+  for (const s of payload.indicators) {
+    console.log(`    [${s.id}] ${s.label}: ${fmtNum(s.value)} ${s.unit} (${s.year})`);
+  }
+  console.log(`- Data gaps: ${gapHits.length}`);
+  for (const g of payload.gaps) {
+    console.log(`    #${g.issue} ${g.title} (holder: ${g.holder})`);
+  }
+};
+
+const cmdGaps = () => {
+  let gaps = loadGaps();
+  const issue = getOpt("issue");
+  const holder = getOpt("holder");
+  if (issue !== null) gaps = gaps.filter((g) => String(g.issue) === String(issue));
+  if (holder !== null) gaps = gaps.filter((g) => pickText(g.holder).toLowerCase().includes(holder.toLowerCase()));
+
+  if (asJson) return outJson({ count: gaps.length, items: gaps });
+  console.log(`Documented data gaps (${gaps.length}):`);
+  for (const g of gaps) {
+    console.log(`\n#${g.issue} ${pickText(g.title)} [${g.commercialRelevance ?? "documented"}]`);
+    console.log(`  Holder:   ${pickText(g.holder)}`);
+    if (g.expectedReleaseWindow) console.log(`  Window:   ${g.expectedReleaseWindow}`);
+    console.log(`  Missing:  ${pickText(g.missing)}`);
+    if (g.foiTemplate?.en) console.log(`  FOI (EN): ${g.foiTemplate.en}`);
+  }
+};
+
+switch (cmd) {
+  case "summary":
+    cmdSummary();
+    break;
+  case "lines":
+    cmdLines();
+    break;
+  case "contracts":
+    cmdIndicator(["economia.commesse"], "Lugano 2025 Direct and Invited Contracts");
+    break;
+  case "investments":
+    cmdIndicator(["finanze.piano-investimenti", "finanze.opere"], "Lugano Investment Plan & Unspent Credits");
+    break;
+  case "search":
+    cmdSearch();
+    break;
+  case "gaps":
+    cmdGaps();
+    break;
+  default:
+    console.log(`Stato finanziario di Lugano — Local Decision Explorer CLI
+
+Commands:
+  summary       2025 budget vs actual, top variances, key commercial indicators
+  lines         Filter/sort 72 spending lines (--sector, --over, --under, --min-gap, --sort, --limit)
+  contracts     2025 direct and invited contracts breakdown (economia.commesse)
+  investments   2026-2033 investment plan & unspent credits (finanze.piano-investimenti, finanze.opere)
+  search <q>    Search across spending lines, indicators, and data gaps
+  gaps          List documented data gaps & FOI templates (--issue, --holder)
+
+Add --json to any command for structured agent-ready output.`);
+}

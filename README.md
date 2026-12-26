@@ -42,10 +42,11 @@ Same data, same addresses: a link shared from a phone opens the same line on a c
 
 | Path | What it is |
 |---|---|
-| [`docs/`](docs/) | The page (served by GitHub Pages). `data/data.js` and `data/data-more.js` are generated; `assets/app.js` (the sky) and `assets/phone.js` (phones, tiles) contain no numbers |
+| [`docs/`](docs/) | The page (served by GitHub Pages). `data/data.js` and `data/data-more.js` are generated; `data/agent/` and `llms.txt` expose the agent-ready JSON catalog, schema and data gaps; `assets/app.js` (the sky) and `assets/phone.js` (phones, tiles) contain no numbers |
 | [`sources/`](sources/) | The archived documents and [`MANIFEST.json`](sources/MANIFEST.json) |
 | [`src/`](src/) | The readers (`adapters/`), one module per sector, the builders (`build.ts`, `personale.ts`, `site.ts`, `docs.ts`) and `verify.ts` |
 | [`catalog/`](catalog/) | The figures read from the sources: the machine-readable data of this project |
+| [`tools/`](tools/) | Utility scripts: tax builder/checker, `export-agent-data.mjs` (generates `docs/data/agent/` and `docs/llms.txt`) and `explore.mjs` (zero-dependency CLI explorer for humans and agents) |
 | [`translations/`](translations/) | English names of the accounts' lines and departments, and the Italian version of each source note (both unofficial) |
 | [`method/`](method/) | The source map of each sector: what was looked for, found, read and rejected |
 | [`METHOD.md`](METHOD.md) | How numbers are read, defined, calculated and checked ([`METODO.md`](METODO.md) in Italian) |
@@ -79,6 +80,8 @@ npm run verify         # every check, including a full rebuild from the archived
 npm run verify:quick   # every check except the rebuild
 npm run verify:selftest  # plants known errors and requires the checks to catch them
 npm run all            # rebuild: build → staff → site → docs
+npm run agent:export   # generate docs/data/agent/ (catalog, gaps, schema) and docs/llms.txt
+npm run explore -- summary   # query 2025 lines, contracts, investments and gaps (--json for agents)
 npm run serve          # view the page at http://127.0.0.1:8080/
 ```
 

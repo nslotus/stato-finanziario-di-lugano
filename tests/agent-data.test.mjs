@@ -1,0 +1,78 @@
+// Run: npm test   (node:test, no dependencies)
+// Checks the generated agent data contract (docs/data/agent/*, docs/llms.txt)
+// and the local explorer CLI (tools/explore.mjs).
+
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
+const readText = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
+
+test("agent exports match catalog and missing.json counts", () => {
+  const catalog = readJson("docs/data/agent/catalog.json");
+  const gaps = readJson("docs/data/agent/gaps.json");
+  const schema = readJson("docs/data/agent/schema.json");
+  const funzioni = readJson("catalog/funzioni.json");
+  const stars = readJson("catalog/stars.json");
+  const missing = readJson("src/missing.json");
+
+  assert.equal(catalog.project, "stato-finanziario-di-lugano");
+  assert.equal(catalog.spendingLines2025.items.length, funzioni.lines25.length);
+  assert.equal(catalog.indicators.length, stars.stars.length);
+  assert.equal(gaps.items.length, missing.length);
+  assert.ok(schema.$schema.includes("json-schema.org"));
+  for (const g of gaps.items) {
+    assert.ok(g.slug, `gap #${g.issue} slug`);
+    assert.ok(g.missingFields.length > 0, `gap #${g.issue} missingFields`);
+    assert.ok(g.foiTemplate.it && g.foiTemplate.en, `gap #${g.issue} bilingual FOI template`);
+  }
+});
+
+test("spending line gaps equal actual2025 minus budget2025", () => {
+  const catalog = readJson("docs/data/agent/catalog.json");
+  for (const row of catalog.spendingLines2025.items) {
+    const expected = Math.round((row.actual2025 - row.budget2025) * 1e6) / 1e6;
+    assert.ok(Math.abs(row.gap2025 - expected) < 1e-5, `line ${row.code} gap mismatch`);
+  }
+});
+
+test("llms.txt links resolve to existing files in docs/", () => {
+  const llms = readText("docs/llms.txt");
+  const matches = [...llms.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]);
+  assert.ok(matches.length >= 4, "expected links to data/agent/* and data/tax.json");
+  for (const rel of matches) {
+    assert.ok(fs.existsSync(path.join(ROOT, "docs", rel)), `missing target docs/${rel}`);
+  }
+});
+
+test("explorer CLI emits valid JSON for summary, contracts, investments, and gaps", () => {
+  for (const argv of [
+    ["tools/explore.mjs", "summary", "--json"],
+    ["tools/explore.mjs", "lines", "--over", "--limit", "5", "--json"],
+    ["tools/explore.mjs", "contracts", "--json"],
+    ["tools/explore.mjs", "investments", "--json"],
+    ["tools/explore.mjs", "gaps", "--issue", "6", "--json"],
+  ]) {
+    const out = execFileSync(process.execPath, argv, { cwd: ROOT, encoding: "utf8" });
+    const parsed = JSON.parse(out);
+    assert.ok(parsed && typeof parsed === "object", `${argv.join(" ")} must return JSON object`);
+  }
+});
+
+test("export script is deterministic (byte-identical re-run)", () => {
+  const files = [
+    "docs/data/agent/catalog.json",
+    "docs/data/agent/gaps.json",
+    "docs/data/agent/schema.json",
+    "docs/llms.txt",
+  ];
+  const before = files.map((f) => readText(f));
+  execFileSync(process.execPath, ["tools/export-agent-data.mjs"], { cwd: ROOT, stdio: "ignore" });
+  const after = files.map((f) => readText(f));
+  assert.deepEqual(after, before);
+});

@@ -16,6 +16,8 @@
     "site": "tsx src/site.ts",
     "docs": "tsx src/docs.ts",
     "tax": "node tools/build-tax.mjs docs docs/data && node tools/check-tax.mjs docs/data/tax.js",
+    "agent:export": "node tools/export-agent-data.mjs",
+    "explore": "node tools/explore.mjs",
     "all": "npm run build && npm run staff && npm run site && npm run docs",
     "verify": "tsx src/verify.ts && npm run tax",
     "verify:quick": "tsx src/verify.ts --quick",

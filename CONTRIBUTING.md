@@ -40,6 +40,8 @@ sources/MANIFEST.json + docs/data ───────────────�
 | `npm run staff` | City staff by department and cost centre → `catalog/personale.json` |
 | `npm run site` | The page's data → `docs/data/data.js`, `docs/data/data-more.js` |
 | `npm run tax` | Shares for "Le mie imposte" → `docs/data/tax.js`, then checks its invariants |
+| `npm run agent:export` | Agent-ready static data contract → `docs/data/agent/{catalog,gaps,schema}.json` and `docs/llms.txt` |
+| `npm run explore` | Zero-dependency CLI explorer over `catalog/*.json`, `tax.json` and data gaps (`--json` for agents) |
 | `npm run docs` | `SOURCES.md`, `FIGURES.md` and their Italian versions |
 | `npm run all` | `build` → `staff` → `site` → `docs` |
 | `npm run typecheck` | `tsc --noEmit` over `src/` |

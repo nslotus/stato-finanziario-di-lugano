@@ -27,6 +27,7 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run verify
+      - run: npm run agent:export
       - run: npm run verify:selftest
       - name: The committed files are the ones the build produces
         run: git diff --exit-code

@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nslotus.github.io/stato-finanziario-di-lugano/data/agent/schema.json",
+  "title": "Stato finanziario di Lugano — Agent Data Contract",
+  "type": "object",
+  "description": "Schemas for docs/data/agent/catalog.json and docs/data/agent/gaps.json.",
+  "$defs": {
+    "bilingualText": {
+      "type": "object",
+      "required": [
+        "it",
+        "en"
+      ],
+      "properties": {
+        "it": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        }
+      }
+    },
+    "spendingLine": {
+      "type": "object",
+      "required": [
+        "code",
+        "sectorCode",
+        "label",
+        "unit",
+        "year",
+        "budget2025",
+        "actual2025",
+        "gap2025",
+        "sourcePages"
+      ],
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "sectorCode": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "unit": {
+          "const": "mio CHF"
+        },
+        "year": {
+          "type": "integer"
+        },
+        "budget2025": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "actual2025": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "gap2025": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "gapPct2025": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "revenueBudget2025": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "revenueActual2025": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "netActual2025": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "sourcePages": {
+          "type": "object",
+          "properties": {
+            "budget": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "actual": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "gapItem": {
+      "type": "object",
+      "required": [
+        "issue",
+        "slug",
+        "title",
+        "question",
+        "holder",
+        "have",
+        "missing",
+        "missingFields",
+        "expectedReleaseWindow",
+        "commercialRelevance",
+        "decisionUseCases",
+        "foiTemplate"
+      ],
+      "properties": {
+        "issue": {
+          "type": "integer"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "title": {
+          "$ref": "#/$defs/bilingualText"
+        },
+        "question": {
+          "$ref": "#/$defs/bilingualText"
+        },
+        "holder": {
+          "$ref": "#/$defs/bilingualText"
+        },
+        "have": {
+          "$ref": "#/$defs/bilingualText"
+        },
+        "missing": {
+          "$ref": "#/$defs/bilingualText"
+        },
+        "missingFields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "expectedReleaseWindow": {
+          "type": "string"
+        },
+        "commercialRelevance": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "very_high",
+            "unknown"
+          ]
+        },
+        "decisionUseCases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "foiTemplate": {
+          "$ref": "#/$defs/bilingualText"
+        }
+      }
+    }
+  },
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "project": {
+      "const": "stato-finanziario-di-lugano"
+    },
+    "sourcesAsOf": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "summary": {
+      "type": "object"
+    },
+    "spendingLines2025": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/spendingLine"
+          }
+        }
+      }
+    },
+    "indicators": {
+      "type": "array"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/gapItem"
+      }
+    }
+  }
+}

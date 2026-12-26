@@ -1,0 +1,294 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "stato-finanziario-di-lugano",
+  "sourcesAsOf": "2026-11-01T22:36:33.321Z",
+  "license": "CC-BY-4.0",
+  "note": "Structured specification of data gaps documented in src/missing.json. No missing values are fabricated; holders and expected publication windows are listed for contributors, journalists, researchers, and businesses.",
+  "gapCount": 7,
+  "items": [
+    {
+      "issue": 1,
+      "slug": "staff-and-workload",
+      "title": {
+        "it": "Personale e carico di lavoro",
+        "en": "Staff and workload"
+      },
+      "question": {
+        "it": "Quali compiti servono ancora, e il personale segue il lavoro?",
+        "en": "Which tasks are still needed, and does staffing follow the work?"
+      },
+      "holder": {
+        "it": "Città di Lugano",
+        "en": "City of Lugano"
+      },
+      "have": {
+        "it": "Personale per centro di costo: consuntivo 2024 e 2025, preventivo 2025–2027, con la ragione di ogni scarto dal preventivo (consuntivo 2025, pp. 76–77 e 85–86). Il consuntivo stampa anche conteggi di attività per alcuni servizi, quasi sempre solo 2024 e 2025: licenze edilizie (1'321 nel 2025, 22.7 unità), interventi e controlli della polizia, interventi dei pompieri, pratiche sociali, tonnellate di rifiuti, allievi. Due volte la Città lega lei stessa personale e lavoro: la centrale operativa ridotta da 20 a 19 unità dal 2025 «per ragioni di risparmio»; per le licenze edilizie 15 architetti e ingegneri per circa 1'300 domande l'anno.",
+        "en": "Staff per cost centre: actual 2024 and 2025, budget 2025–2027, with the reason for each gap from the budget (2025 accounts, pp. 76–77 and 85–86). The accounts also print activity counts for some services, mostly for 2024 and 2025 only: building permits (1,321 in 2025, 22.7 units), police interventions and controls, fire-brigade call-outs, social-office files, tonnes of waste, pupils. Twice the City itself ties staff to work: the police operations room cut from 20 to 19 units from 2025 'for savings'; for building permits, 15 architects and engineers for about 1,300 applications a year."
+      },
+      "missing": {
+        "it": "Un conteggio del lavoro per i servizi più grandi che non ne stampano: pulizia (50 unità), strade e zone collinari (70), manutenzione e gestione degli immobili (36), servizi finanziari e contribuzioni (29); per gli altri, lo stesso conteggio ogni anno, su più anni, legato al centro di costo; la revisione del «perimetro di attività» dell'Amministrazione annunciata nel 2024, non pubblicata.",
+        "en": "A count of the work for the largest services that print none: cleaning (50 units), roads and hill zones (70), building maintenance and management (36), finance and tax offices (29); for the others, the same count every year, over several years, tied to the cost centre; the review of the administration's 'perimetro di attività' announced in 2024, not published."
+      },
+      "missingFields": [
+        "activity_count_cleaning_service",
+        "activity_count_roads_and_hills",
+        "activity_count_building_maintenance",
+        "activity_count_finance_and_tax",
+        "multi_year_activity_by_cost_centre",
+        "perimetro_di_attivita_review"
+      ],
+      "expectedReleaseWindow": "2027-04 (Consuntivo 2026) — partial; full review unpublished",
+      "commercialRelevance": "medium",
+      "decisionUseCases": [
+        "Benchmark outsourcing vs. in-house municipal service delivery",
+        "Identify services with staffing growth or contraction relative to workload"
+      ],
+      "foiTemplate": {
+        "it": "Si richiede l'accesso ai conteggi annuali di attività (serie pluriennale, collegati al centro di costo) per i servizi di pulizia, strade e zone collinari, manutenzione/gestione immobili e servizi finanziari/contribuzioni, nonché all'eventuale revisione del «perimetro di attività» annunciata nel 2024.",
+        "en": "Requesting multi-year annual activity counts (linked by cost centre) for cleaning, roads and hill zones, building maintenance/management, and finance/tax services, plus the review of the administration's 'perimetro di attività' announced in 2024."
+      }
+    },
+    {
+      "issue": 2,
+      "slug": "mandated-vs-discretionary",
+      "title": {
+        "it": "Spesa vincolata e spesa libera",
+        "en": "Mandated and discretionary spending"
+      },
+      "question": {
+        "it": "Quali obblighi si potrebbero togliere, e quanto decide davvero la Città?",
+        "en": "Which obligations could go, and how much does the City actually decide?"
+      },
+      "holder": {
+        "it": "Città di Lugano, Cantone",
+        "en": "City of Lugano, Canton"
+      },
+      "have": {
+        "it": "Alcune voci fissate dalla legge cantonale: costi sociali (CHF 36.0 mio), perequazione (CHF 31.0 mio). Il Municipio ha dichiarato in Consiglio comunale (25.11.2024) che il 60% della spesa è indotto da basi legali superiori, senza pubblicarne il dettaglio.",
+        "en": "Some items fixed by cantonal law: social costs (CHF 36.0M), equalisation (CHF 31.0M). The Municipio told the City Council (25.11.2024) that 60% of spending is set by higher law, without publishing the breakdown."
+      },
+      "missing": {
+        "it": "La spesa della Città per base legale: legge federale, legge cantonale, regolamento comunale o scelta del Municipio; la mappatura dei servizi annunciata nel 2024.",
+        "en": "City spending by legal basis: federal law, cantonal law, City regulation or choice of the Municipio; the mapping of services announced in 2024."
+      },
+      "missingFields": [
+        "spending_by_legal_basis_federal",
+        "spending_by_legal_basis_cantonal",
+        "spending_by_legal_basis_municipal_regulation",
+        "spending_by_legal_basis_discretionary",
+        "service_mapping_2024"
+      ],
+      "expectedReleaseWindow": "Unscheduled",
+      "commercialRelevance": "high",
+      "decisionUseCases": [
+        "Separate policy-changeable spending from legally mandated costs",
+        "Assess fiscal flexibility and tax-multiplier risk for residents and businesses"
+      ],
+      "foiTemplate": {
+        "it": "Si richiede il dettaglio della spesa comunale suddivisa per base legale (legge federale, legge cantonale, regolamento comunale, scelta discrezionale del Municipio) e la mappatura dei servizi annunciata nel 2024.",
+        "en": "Requesting the line-by-line breakdown of City spending by legal basis (federal law, cantonal law, municipal regulation, discretionary Municipio choice) and the service mapping announced in 2024."
+      }
+    },
+    {
+      "issue": 3,
+      "slug": "consortia-and-agreements",
+      "title": {
+        "it": "Consorzi e convenzioni",
+        "en": "Consortia and agreements"
+      },
+      "question": {
+        "it": "Quali funzioni sono già condivise con altri comuni, e quali potrebbero esserlo?",
+        "en": "Which functions are already shared with other municipalities, and which could be?"
+      },
+      "holder": {
+        "it": "Città di Lugano, Cantone",
+        "en": "City of Lugano, Canton"
+      },
+      "have": {
+        "it": "Il consuntivo 2025 (p. 33) elenca 11 consorzi con comuni membri, diritti di voto e quota di Lugano delle spese correnti, dal 2.00% al 65.6%; gli importi in franchi sono nelle voci di trasferimento (es. protezione civile CHF 1.96 mio). Altri casi: regione di polizia (44 comuni), autorità regionale di protezione.",
+        "en": "The 2025 accounts (p. 33) list 11 consortia with member municipalities, voting rights and Lugano's share of current costs, from 2.00% to 65.6%; the franc amounts are on the transfer lines (e.g. civil protection CHF 1.96M). Other cases: police region (44 municipalities), regional protection authority."
+      },
+      "missing": {
+        "it": "Le convenzioni intercomunali (servizi che la Città svolge per altri comuni o riceve da altri), con partner, costi e ricavi; per ogni consorzio, l'importo in franchi accanto alla quota.",
+        "en": "Intermunicipal agreements (services the City provides to or receives from other municipalities), with partners, costs and revenue; for each consortium, the franc amount next to its share."
+      },
+      "missingFields": [
+        "intermunicipal_agreements_list",
+        "agreement_partners",
+        "agreement_costs_and_revenues_chf",
+        "consortium_amount_chf_next_to_share"
+      ],
+      "expectedReleaseWindow": "2027-04 (Consuntivo 2026) — partial",
+      "commercialRelevance": "medium",
+      "decisionUseCases": [
+        "Evaluate cross-municipal market size for shared services and tenders",
+        "Compare governance voting share vs. financial exposure in consortia"
+      ],
+      "foiTemplate": {
+        "it": "Si richiede l'elenco completo delle convenzioni intercomunali (servizi prestati o ricevuti, comuni partner, costi e ricavi annui in CHF) e, per ciascun consorzio, l'importo effettivo in CHF accanto alla quota percentuale di Lugano.",
+        "en": "Requesting the complete list of intermunicipal agreements (services provided or received, partner municipalities, annual costs and revenue in CHF) and, for each consortium, the exact CHF amount alongside Lugano's percentage share."
+      }
+    },
+    {
+      "issue": 4,
+      "slug": "subsidies-and-concessions",
+      "title": {
+        "it": "Contributi e concessioni",
+        "en": "Subsidies and concessions"
+      },
+      "question": {
+        "it": "Sussidi e concessioni a imprese e organizzazioni portano benefici dimostrabili?",
+        "en": "Do subsidies and concessions to companies and organisations bring demonstrable benefits?"
+      },
+      "holder": {
+        "it": "Città di Lugano, Cantone",
+        "en": "City of Lugano, Canton"
+      },
+      "have": {
+        "it": "Trasferimenti CHF 200.9 mio nel 2024, il 41% della spesa. I conti nominano molti beneficiari (Cantone, consorzi, TPL, USI, istituzioni culturali); la voce più grande senza nome è il finanziamento delle case per anziani, CHF 39.2 mio nel 2025 (43.7 a preventivo 2027). Le concessioni sono sei tipi di tassa: solo SGA è nominata.",
+        "en": "Transfers CHF 200.9M in 2024, 41% of spending. The accounts name many recipients (the Canton, consortia, TPL, USI, cultural institutions); the largest line with no name is care-home financing, CHF 39.2M in 2025 (43.7M in the 2027 budget). Concessions are six fee types: only SGA is named."
+      },
+      "missing": {
+        "it": "Il finanziamento delle case per anziani e dell'aiuto domiciliare (SPITEX) per istituto; ogni altro contributo per beneficiario, importo e scopo; le misure di promozione economica con obiettivi e risultati; le concessioni per titolare.",
+        "en": "Care-home and home-care (SPITEX) financing by institution; every other contribution by recipient, amount and purpose; economic-promotion measures with targets and results; concessions by holder."
+      },
+      "missingFields": [
+        "care_home_financing_by_institution",
+        "spitex_financing_by_institution",
+        "contributions_by_recipient_amount_purpose",
+        "economic_promotion_targets_and_results",
+        "concessions_by_holder"
+      ],
+      "expectedReleaseWindow": "Unscheduled",
+      "commercialRelevance": "high",
+      "decisionUseCases": [
+        "Map municipal subsidy ecosystems and funding criteria for local organizations",
+        "Identify concession holders and renewal timelines",
+        "Measure ROI of economic-promotion spending"
+      ],
+      "foiTemplate": {
+        "it": "Si richiede il dettaglio per beneficiario, importo e scopo dei finanziamenti a case per anziani e SPITEX, degli altri contributi e sussidi comunali, delle misure di promozione economica con obiettivi e risultati, e l'elenco delle concessioni con relativo titolare.",
+        "en": "Requesting recipient, amount, and purpose breakdowns for care-home and SPITEX financing, other municipal subsidies/contributions, economic-promotion measures with targets and results, and concessions listed by holder."
+      }
+    },
+    {
+      "issue": 5,
+      "slug": "recovery-plan-and-investment",
+      "title": {
+        "it": "Risanamento e investimenti",
+        "en": "Recovery plan and investment"
+      },
+      "question": {
+        "it": "Che cosa cambierà, entro quando e con quali risultati?",
+        "en": "What will change, by when, and with what results?"
+      },
+      "holder": {
+        "it": "Città di Lugano",
+        "en": "City of Lugano"
+      },
+      "have": {
+        "it": "Investimenti netti CHF 75.5 mio (2024) e 74.1 (2025), contro 262.4 a preventivo 2026. Ogni opera è elencata con il suo credito: nel preventivo 2027 (126 votate dal Consiglio comunale, 11 dal Municipio, 129 in pianificazione, con la spesa fino al 2034) e nel consuntivo 2025 (spesa e avanzamento in %). I 22 beni da vendere sono nominati nel piano finanziario.",
+        "en": "Net investment CHF 75.5M (2024) and 74.1M (2025), against 262.4M in the 2026 budget. Every work is listed with its credit: in the 2027 budget (126 voted by the Council, 11 by the Municipio, 129 planned, with spending to 2034) and in the 2025 accounts (spending and progress, %). The 22 assets to sell are named in the financial plan."
+      },
+      "missing": {
+        "it": "Le misure di risanamento da CHF 22.9 mio, con obiettivo, scadenza e avanzamento (la Città prevede una prima lista a dicembre 2026); un unico registro che unisca credito, spesa, avanzamento e calendario di ogni opera, aggiornato dopo il consuntivo 2025.",
+        "en": "The CHF 22.9M of recovery measures, with target, deadline and progress (the City expects a first list in December 2026); one register joining credit, spending, progress and schedule for each work, updated after the 2025 accounts."
+      },
+      "missingFields": [
+        "recovery_measures_22_9m_target_deadline_progress",
+        "unified_investment_register_credit_spend_progress_schedule"
+      ],
+      "expectedReleaseWindow": "2027-02/03 (Preventivo 2027 vote) and 2027-04 (Consuntivo 2026)",
+      "commercialRelevance": "high",
+      "decisionUseCases": [
+        "Track multi-year capital-works pipelines and slipped credits for contractors",
+        "Monitor the 22 municipal assets slated for sale and recovery-plan execution",
+        "Model future debt and tax-multiplier trajectories"
+      ],
+      "foiTemplate": {
+        "it": "Si richiede l'elenco aggiornato delle misure di risanamento da CHF 22.9 mio con obiettivo, scadenza e stato di avanzamento, e un registro unico delle opere d'investimento che unisca credito votato, spesa cumulata, avanzamento percentuale e calendario.",
+        "en": "Requesting the updated list of the CHF 22.9M recovery measures with target, deadline, and progress, plus a single unified register of investment works combining voted credit, cumulative spend, percent progress, and schedule."
+      }
+    },
+    {
+      "issue": 6,
+      "slug": "permits-procurement-companies",
+      "title": {
+        "it": "Permessi, appalti, imprese",
+        "en": "Permits, procurement, companies"
+      },
+      "question": {
+        "it": "Quali condizioni trovano le imprese a Lugano, dove ha sede molta economia del Ticino?",
+        "en": "What conditions do companies find in Lugano, home to much of Ticino's economy?"
+      },
+      "holder": {
+        "it": "Città di Lugano, UST, USTAT",
+        "en": "City of Lugano, BFS, USTAT"
+      },
+      "have": {
+        "it": "Imprese e forme giuridiche, imposta delle aziende (CHF 75.6 mio), utile per persona giuridica, posti di lavoro; licenze edilizie rilasciate (1'321 nel 2025, 1'386 nel 2024); commesse 2025 della Città da CHF 5'000 in su, con importo e fornitore.",
+        "en": "Companies and legal forms, company tax (CHF 75.6M), profit per legal entity, jobs; building permits issued (1,321 in 2025, 1,386 in 2024); the City's 2025 contracts of CHF 5,000 and more, with amount and supplier."
+      },
+      "missing": {
+        "it": "Tempi di rilascio di permessi e licenze; contratti sotto CHF 5'000 e degli anni precedenti; imprese nate, arrivate, partite e chiuse ogni anno.",
+        "en": "Permit and licence processing times; contracts under CHF 5,000 and for earlier years; companies founded, arrived, left and closed each year."
+      },
+      "missingFields": [
+        "permit_and_licence_processing_times",
+        "contracts_under_chf_5000",
+        "contracts_prior_years",
+        "company_births_arrivals_departures_closures_annual"
+      ],
+      "expectedReleaseWindow": "2027-01/02 (2026 City stats) and 2027-04 (Consuntivo 2026)",
+      "commercialRelevance": "very_high",
+      "decisionUseCases": [
+        "Benchmark municipal procurement pricing and win patterns for bidders",
+        "Estimate real estate / construction approval lead times",
+        "Track net business formation and relocation momentum in Lugano"
+      ],
+      "foiTemplate": {
+        "it": "Si richiede la pubblicazione dei tempi medi e mediani di rilascio di permessi e licenze edilizie, dell'elenco delle commesse comunali inferiori a CHF 5'000 e degli anni precedenti, nonché dei dati annuali su imprese nate, arrivate, trasferite e cessate.",
+        "en": "Requesting average and median processing times for building permits and licences, lists of municipal contracts below CHF 5,000 and for prior years, and annual counts of companies founded, arrived, relocated, and closed."
+      }
+    },
+    {
+      "issue": 7,
+      "slug": "training-and-back-to-work",
+      "title": {
+        "it": "Formazione e reinserimento",
+        "en": "Training and back to work"
+      },
+      "question": {
+        "it": "Le risorse vanno dove servono, a partire da formazione e sostegno?",
+        "en": "Do resources go where they are needed, starting with training and support?"
+      },
+      "holder": {
+        "it": "Città di Lugano, Cantone",
+        "en": "City of Lugano, Canton"
+      },
+      "have": {
+        "it": "LuganoNetWork e servizi collegati: 50 assunzioni, 34 corsi e 286 partecipanti nel 2025, serie dal 2022; centro di costo «Prossimità e lavoro» CHF 1.73 mio (2025). Programmi occupazionali: 23.72 unità e CHF 101'911 nel 2025 (35 unità e CHF 126'000 a preventivo).",
+        "en": "LuganoNetWork and related services: 50 hires, 34 courses and 286 participants in 2025, series from 2022; cost centre 'Prossimità e lavoro' CHF 1.73M (2025). Employment programmes: 23.72 units and CHF 101,911 in 2025 (35 units and CHF 126,000 budgeted)."
+      },
+      "missing": {
+        "it": "Il costo di ogni servizio (LuganoNetWork, Spazio lavoro e formazione, Punto digitale, eQuiD), separato dal resto del centro di costo; i risultati a 6 e 12 mesi.",
+        "en": "The cost of each service (LuganoNetWork, Spazio lavoro e formazione, Punto digitale, eQuiD), separate from the rest of the cost centre; results after 6 and 12 months."
+      },
+      "missingFields": [
+        "cost_per_employment_service",
+        "placement_outcomes_6_months",
+        "placement_outcomes_12_months"
+      ],
+      "expectedReleaseWindow": "2027-04 (Consuntivo 2026) — partial",
+      "commercialRelevance": "medium",
+      "decisionUseCases": [
+        "Evaluate training-provider effectiveness and local talent pipeline outcomes",
+        "Compare cost-per-placement across municipal employment programs"
+      ],
+      "foiTemplate": {
+        "it": "Si richiede il costo annuo separato per ciascun servizio di formazione e reinserimento (LuganoNetWork, Spazio lavoro e formazione, Punto digitale, eQuiD) e i relativi tassi di inserimento a 6 e 12 mesi.",
+        "en": "Requesting separate annual costs for each training and back-to-work service (LuganoNetWork, Spazio lavoro e formazione, Punto digitale, eQuiD) along with 6-month and 12-month placement outcomes."
+      }
+    }
+  ]
+}

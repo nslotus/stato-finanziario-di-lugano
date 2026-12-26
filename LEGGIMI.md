@@ -44,10 +44,11 @@ condiviso da un telefono apre la stessa voce su un computer.
 
 | Percorso | Che cos'è |
 |---|---|
-| [`docs/`](docs/) | La pagina (pubblicata da GitHub Pages). `data/data.js` e `data/data-more.js` sono generati; `assets/app.js` (il cielo) e `assets/phone.js` (telefoni, riquadri) non contengono cifre |
+| [`docs/`](docs/) | La pagina (pubblicata da GitHub Pages). `data/data.js` e `data/data-more.js` sono generati; `data/agent/` e `llms.txt` espongono il catalogo JSON, lo schema e le lacune per agenti; `assets/app.js` (il cielo) e `assets/phone.js` (telefoni, riquadri) non contengono cifre |
 | [`sources/`](sources/) | I documenti archiviati e [`MANIFEST.json`](sources/MANIFEST.json) |
 | [`src/`](src/) | I lettori (`adapters/`), un modulo per settore, i costruttori (`build.ts`, `personale.ts`, `site.ts`, `docs.ts`) e `verify.ts` |
 | [`catalog/`](catalog/) | Le cifre lette dalle fonti: i dati leggibili da una macchina di questo progetto |
+| [`tools/`](tools/) | Script di utilità: calcolatore/verifica imposte, `export-agent-data.mjs` (genera `docs/data/agent/` e `docs/llms.txt`) ed `explore.mjs` (CLI senza dipendenze per persone e agenti) |
 | [`translations/`](translations/) | I nomi inglesi delle voci e dei dicasteri, e la versione italiana di ogni indicazione di fonte (entrambi non ufficiali) |
 | [`method/`](method/) | La mappa delle fonti di ogni settore: che cosa è stato cercato, trovato, letto e scartato (in inglese) |
 | [`METODO.md`](METODO.md) | Come le cifre vengono lette, definite, calcolate e controllate ([`METHOD.md`](METHOD.md) in inglese) |
@@ -81,6 +82,8 @@ npm run verify         # every check, including a full rebuild from the archived
 npm run verify:quick   # every check except the rebuild
 npm run verify:selftest  # plants known errors and requires the checks to catch them
 npm run all            # rebuild: build → staff → site → docs
+npm run agent:export   # generate docs/data/agent/ (catalog, gaps, schema) and docs/llms.txt
+npm run explore -- summary   # query 2025 lines, contracts, investments and gaps (--json for agents)
 npm run serve          # view the page at http://127.0.0.1:8080/
 ```
 

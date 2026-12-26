@@ -1,0 +1,32 @@
+# Stato finanziario di Lugano
+
+> Independent, open-source, bilingual (IT/EN) financial dataset for the City of Lugano (Ticino, Switzerland). Every figure is extracted by code from archived public documents in `sources/` with SHA-256 verification and dual-reader PDF checks. No numbers are invented or estimated to fill unpublished gaps.
+
+## Licenses
+- Code: MIT (`LICENSE`)
+- Data & texts: CC BY 4.0 (`LICENSE-DATA.md`) — credit *nslotus, Stato finanziario di Lugano*, and original publishers.
+- Archived PDFs/spreadsheets in `sources/`: remain under their publishers' terms.
+
+## Machine-Readable Endpoints (static, no auth, no rate limits)
+- [data/agent/catalog.json](data/agent/catalog.json): 72 spending lines (2025 budget vs. actual, gap, revenue, page citations), 89 sourced indicators (contracts, investment pipeline, unspent credits, economy, taxes, schools, transport, safety, health, culture, social), department summaries, and staff counts.
+- [data/agent/gaps.json](data/agent/gaps.json): 7 documented structural data gaps with holders, missing field identifiers, expected release windows, commercial/decision relevance, and IT/EN FOI request templates.
+- [data/agent/schema.json](data/agent/schema.json): JSON Schema (draft 2020-12) for the agent data contract.
+- [data/tax.json](data/tax.json): Municipal tax allocation model, tax multipliers, and net-cost shares across lines.
+
+## Units & Conventions
+- Currency: CHF. Most spending lines and indicator values are in `mio CHF` (millions of Swiss francs); always check each item's `unit` field.
+- Gap sign convention: `gap2025 = actual2025 - budget2025` (positive = spent more than budgeted; negative = spent less than budgeted).
+- Tone: factual and non-judgmental. Check original archived sources before relying on a figure for legal or financial decisions.
+
+## Local Explorer CLI (zero dependencies)
+Run from the repository root:
+- `node tools/explore.mjs summary --json`
+- `node tools/explore.mjs lines --over --sort gap --limit 10 --json`
+- `node tools/explore.mjs contracts --json`
+- `node tools/explore.mjs investments --json`
+- `node tools/explore.mjs search "edilizi" --json`
+- `node tools/explore.mjs gaps --json`
+
+## Verification
+- Sources as of: 2026-11-01T22:36:33.321Z
+- Full offline verification: `npm run verify` and `npm run verify:selftest`
