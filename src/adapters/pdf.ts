@@ -16,12 +16,14 @@ export type Item = { s: string; x: number; y: number; w: number; sp: boolean };
 type Page = { text: string; items: Item[] };
 const cache = new Map<string, { numPages: number; pages: Map<number, Page> }>();
 
+const readPdfBytes = (p: string) => new Uint8Array(readFileSync(p));
+
 /** Text (items joined by spaces, whitespace collapsed) and positioned items of the given pages; all pages when omitted. */
 export async function readPdf(file: string, wanted?: number[]) {
   let entry = cache.get(file);
   const missing = (n: number) => !entry || !entry.pages.has(n);
   if (!entry || !wanted || wanted.some(missing)) {
-    const doc = await PDFJS.getDocument(readFileSync(rawPath(file)));
+    const doc = await PDFJS.getDocument(readPdfBytes(rawPath(file)));
     try {
       entry = entry ?? { numPages: doc.numPages, pages: new Map() };
       cache.set(file, entry);
@@ -46,7 +48,7 @@ export async function readPdf(file: string, wanted?: number[]) {
 
 /** The Author field of a PDF's document information, or "" (staff names that must never reach the site: check 10). */
 export async function pdfAuthor(file: string): Promise<string> {
-  const doc = await PDFJS.getDocument(readFileSync(file));
+  const doc = await PDFJS.getDocument(readPdfBytes(file));
   try { return String((await doc.getMetadata())?.info?.Author ?? "").trim(); } finally { doc.destroy(); }
 }
 
