@@ -159,13 +159,19 @@ const icsLines = [
 ];
 
 for (const ev of events) {
+  const isSpan = ev.datePrecision === "day";
   const dtStart = startDateYmd(ev.startDate, "startDate", ev.id);
-  const dtEndExclusive = nextDayYmd(ev.endDate, "endDate", ev.id);
+  // Only exact-day events (Council sessions, statutory deadlines) span multiple days in the ICS grid.
+  // Month/window/season release windows render as a single-day marker on startDate so they don't
+  // clutter every day of the month; the full startDate..endDate range stays in DESCRIPTION and calendar.json.
+  const dtEndExclusive = isSpan
+    ? nextDayYmd(ev.endDate, "endDate", ev.id)
+    : nextDayYmd(ev.startDate, "startDate", ev.id);
   const dtStamp = `${dtStart}T000000Z`;
-  const summary = ev.title.en;
+  const summary = isSpan ? ev.title.en : `[Expected] ${ev.title.en}`;
   const descriptionParts = [
     `IT: ${ev.title.it}`,
-    `Window: ${ev.window}`,
+    `Expected window: ${ev.window} (${ev.startDate}${ev.endDate !== ev.startDate ? ` to ${ev.endDate}` : ""})`,
     `Date precision: ${ev.datePrecision}`,
     `Action: ${ev.relatedAction}`,
     `Source: ${ev.source}`,
