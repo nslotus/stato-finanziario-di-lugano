@@ -14,7 +14,7 @@
 - [calendar.ics](calendar.ics): Subscribable RFC 5545 iCalendar feed with built-in alarm reminders (zero accounts, zero tracking).
 - [data/agent/programs.json](data/agent/programs.json): 18 repo-verified public programs, subsidies, training services, and initiatives linked to official `.ch` URLs and budget lines.
 - [data/agent/schema.json](data/agent/schema.json): JSON Schema (draft 2020-12) for the agent data contract.
-- [data/tax.json](data/tax.json): Municipal tax allocation model, tax multipliers, and net-cost shares across lines.
+- [data/tax.js](data/tax.js): Municipal tax allocation model, tax multipliers, and net-cost shares across lines (`window.TAX`).
 
 ## Units & Conventions
 - Currency: CHF. Most spending lines and indicator values are in `mio CHF` (millions of Swiss francs); always check each item's `unit` field.

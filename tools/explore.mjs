@@ -90,7 +90,7 @@ const printTable = (headers, rows) => {
 const cmdSummary = () => {
   const lines = loadLines();
   const starsData = loadStars();
-  const tax = readJson("docs/data/tax.json");
+  const tax = loadTaxData();
   const totalBudget = lines.reduce((a, r) => a + r.budget2025, 0);
   const totalActual = lines.reduce((a, r) => a + r.actual2025, 0);
   const totalGap = totalActual - totalBudget;

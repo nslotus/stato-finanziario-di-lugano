@@ -14,6 +14,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 import readline from "node:readline";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
@@ -38,7 +39,15 @@ const pickText = (v) => (typeof v === "string" ? v : v && typeof v === "object" 
 // Load verified local datasets once at startup (read-only).
 const catalog = readJson("docs/data/agent/catalog.json");
 const gapsData = readJson("docs/data/agent/gaps.json");
-const taxData = readJson("docs/data/tax.json");
+const loadTax = () => {
+  const jsonPath = path.join(ROOT, "docs/data/tax.json");
+  if (fs.existsSync(jsonPath)) return JSON.parse(fs.readFileSync(jsonPath, "utf8"));
+  const ctx = { window: {} };
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "docs/data/tax.js"), "utf8"), ctx);
+  return ctx.window.TAX;
+};
+const taxData = loadTax();
 const calendarData = readJsonIfExists("docs/data/agent/calendar.json");
 const programsData = readJsonIfExists("docs/data/agent/programs.json");
 const { parseAmount, allocate } = require(path.join(ROOT, "docs/assets/tax-calc.js"));

@@ -7,6 +7,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
@@ -22,7 +23,15 @@ const starsData = readJson("catalog/stars.json");
 const funzioni = readJson("catalog/funzioni.json");
 const dicasteri = readJson("catalog/dicasteri.json");
 const personale = readJson("catalog/personale.json");
-const tax = readJson("docs/data/tax.json");
+const loadTax = () => {
+  const jsonPath = path.join(ROOT, "docs/data/tax.json");
+  if (fs.existsSync(jsonPath)) return JSON.parse(fs.readFileSync(jsonPath, "utf8"));
+  const ctx = { window: {} };
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "docs/data/tax.js"), "utf8"), ctx);
+  return ctx.window.TAX;
+};
+const tax = loadTax();
 const missingRaw = readJson("src/missing.json");
 const perche = readJson("src/perche.json");
 const vincoli = readJson("src/vincoli.json");
@@ -402,7 +411,7 @@ const llmsTxt = `# Stato finanziario di Lugano
 - [calendar.ics](calendar.ics): Subscribable RFC 5545 iCalendar feed with built-in alarm reminders (zero accounts, zero tracking).
 - [data/agent/programs.json](data/agent/programs.json): ${programsRaw.length} repo-verified public programs, subsidies, training services, and initiatives linked to official \`.ch\` URLs and budget lines.
 - [data/agent/schema.json](data/agent/schema.json): JSON Schema (draft 2020-12) for the agent data contract.
-- [data/tax.json](data/tax.json): Municipal tax allocation model, tax multipliers, and net-cost shares across lines.
+- [data/tax.js](data/tax.js): Municipal tax allocation model, tax multipliers, and net-cost shares across lines (\`window.TAX\`).
 
 ## Units & Conventions
 - Currency: CHF. Most spending lines and indicator values are in \`mio CHF\` (millions of Swiss francs); always check each item's \`unit\` field.
