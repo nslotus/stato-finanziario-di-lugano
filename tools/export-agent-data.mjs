@@ -410,6 +410,7 @@ const llmsTxt = `# Stato finanziario di Lugano
 - [data/agent/calendar.json](data/agent/calendar.json): Upcoming budget, accounts, and statistical release milestones derived from \`FUTURE_REMINDER.md\`.
 - [calendar.ics](calendar.ics): Subscribable RFC 5545 iCalendar feed with built-in alarm reminders (zero accounts, zero tracking).
 - [data/agent/programs.json](data/agent/programs.json): ${programsRaw.length} repo-verified public programs, subsidies, training services, and initiatives linked to official \`.ch\` URLs and budget lines.
+- [programs.html](programs.html): Interactive bilingual browser view of the verified programs and the 7 documented data gaps (with FOI/LTrasp drafts).
 - [data/agent/schema.json](data/agent/schema.json): JSON Schema (draft 2020-12) for the agent data contract.
 - [data/tax.js](data/tax.js): Municipal tax allocation model, tax multipliers, and net-cost shares across lines (\`window.TAX\`).
 
@@ -459,6 +460,9 @@ writeFile("docs/data/agent/catalog.json", `${JSON.stringify(catalogExport, null,
 writeFile("docs/data/agent/gaps.json", `${JSON.stringify(gapsExport, null, 2)}\n`);
 writeFile("docs/data/agent/programs.json", `${JSON.stringify(programsExport, null, 2)}\n`);
 writeFile("docs/data/agent/schema.json", `${JSON.stringify(schemaExport, null, 2)}\n`);
+// Classic-script bundle so static CSP-locked pages (no fetch()) can load programs and gaps directly.
+const agentUiJs = `window.AGENT_UI = ${JSON.stringify({ sourcesAsOf: starsData.sourcesAsOf ?? null, programs: programsExport.items, gaps: gapsExport.items })};\n`;
+writeFile("docs/data/agent-ui.js", agentUiJs);
 writeFile("docs/llms.txt", llmsTxt);
 execFileSync(process.execPath, [path.join(ROOT, "tools/build-calendar.mjs")], { cwd: ROOT, stdio: "inherit" });
 

@@ -164,7 +164,7 @@
       <div class="ph-cal">
         <p class="ph-cal-t">${esc(p.calTitle)}</p>
         <p class="small">${esc(p.calWhy)}</p>
-        <p class="ph-cal-acts"><a class="ph-cal-btn" href="calendar.ics" download="lugano-budget-calendar.ics">${esc(p.calBtn)} ↓</a><a href="data/agent/calendar.json" target="_blank" rel="noopener">${esc(p.calJson)} ↗</a></p>
+        <p class="ph-cal-acts"><a class="ph-cal-btn" href="calendar.ics" download="lugano-budget-calendar.ics">${esc(p.calBtn)} ↓</a><a href="programs.html">${esc(p.openDataPrograms)} →</a><a href="data/agent/calendar.json" target="_blank" rel="noopener">${esc(p.calJson)} ↗</a></p>
       </div>
       <details class="ph-how"><summary>${p.how}</summary>${p.howText.map((x) => `<p>${x}</p>`).join("")}<p>${t.neutral}</p><p><a href="${methodUrl()}" target="_blank" rel="noopener">${t.method} ↗</a></p><p>${esc(p.openData)}: <a href="data/agent/catalog.json" target="_blank" rel="noopener">${esc(p.openDataCatalog)} ↗</a> · <a href="data/agent/gaps.json" target="_blank" rel="noopener">${esc(p.openDataGaps)} ↗</a> · <a href="data/agent/programs.json" target="_blank" rel="noopener">${esc(p.openDataPrograms)} ↗</a> · <a href="calendar.ics" target="_blank" rel="noopener">${esc(p.openDataCal)} ↗</a> · <a href="llms.txt" target="_blank" rel="noopener">${esc(p.openDataIndex)} ↗</a></p></details>
       <p class="small ph-wide">${p.wide}</p>

@@ -1,5 +1,7 @@
 # Stato finanziario di Lugano
 
+[![verify](https://github.com/nslotus/stato-finanziario-di-lugano/actions/workflows/verify.yml/badge.svg)](https://github.com/nslotus/stato-finanziario-di-lugano/actions/workflows/verify.yml)
+
 **The financial state of the City of Lugano: its 2025 spending against its budget, line by line, with every figure traced to the document it comes from. The page is called *Lugano: spesa 2025 rispetto al preventivo* (in English, *Lugano: 2025 spending against budget*); its sky view, *Cielo del preventivo*, is the explore mode.**
 
 > **Italiano:** [`LEGGIMI.md`](LEGGIMI.md). The full method in Italian is [`METODO.md`](METODO.md).
@@ -84,6 +86,12 @@ npm run agent:export   # generate docs/data/agent/ (catalog, gaps, schema) and d
 npm run explore -- summary   # query 2025 lines, contracts, investments and gaps (--json for agents)
 npm run serve          # view the page at http://127.0.0.1:8080/
 ```
+
+## For AI agents & builders
+
+- **Agent index:** [`docs/llms.txt`](docs/llms.txt) · **Programs & data gaps UI:** [`docs/programs.html`](docs/programs.html) · **Budget calendar (.ics):** [`docs/calendar.ics`](docs/calendar.ics)
+- **JSON feeds:** [`catalog.json`](docs/data/agent/catalog.json), [`gaps.json`](docs/data/agent/gaps.json), [`programs.json`](docs/data/agent/programs.json), [`calendar.json`](docs/data/agent/calendar.json), [`schema.json`](docs/data/agent/schema.json)
+- **Local tools (zero dependencies, read-only):** `npm run explore -- summary --json`, `npm run diff -- docs/data/agent/catalog.json <new.json>`, `npm run mcp` (stdio MCP server with 7 tools)
 
 ## Licences
 

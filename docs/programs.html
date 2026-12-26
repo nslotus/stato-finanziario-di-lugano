@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Lugano: programmi pubblici e lacune dei dati</title>
+<meta name="description" content="Programmi pubblici, sovvenzioni, formazione e iniziative verificate del Comune di Lugano, più le 7 lacune dei dati con bozze di richiesta LTrasp.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="pg-body">
+<header class="pg-head">
+  <div class="pg-head-in">
+    <a class="pg-back" id="pg-back" href="index.html">← Bilancio 2025</a>
+    <div class="pg-lang" role="group" aria-label="Language">
+      <button id="pg-it" type="button" aria-pressed="true">IT</button>
+      <button id="pg-en" type="button" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <h1 id="pg-h1"></h1>
+  <p class="pg-lede" id="pg-lede"></p>
+  <nav class="pg-tabs" role="tablist">
+    <button id="pg-tab-prog" type="button" role="tab" aria-selected="true"></button>
+    <button id="pg-tab-gaps" type="button" role="tab" aria-selected="false"></button>
+  </nav>
+</header>
+
+<main class="pg-main">
+  <section id="pg-panel-prog" role="tabpanel" aria-labelledby="pg-tab-prog">
+    <div class="pg-controls">
+      <input id="pg-q" class="ph-search" type="search" autocomplete="off">
+      <div class="pg-chips" id="pg-aud" role="group"></div>
+    </div>
+    <p class="pg-count small" id="pg-count" aria-live="polite"></p>
+    <div class="pg-grid" id="pg-list"></div>
+    <p class="small pg-note" id="pg-prog-note"></p>
+  </section>
+
+  <section id="pg-panel-gaps" role="tabpanel" aria-labelledby="pg-tab-gaps" hidden>
+    <p class="pg-note small" id="pg-gaps-intro"></p>
+    <div class="pg-grid" id="pg-gaps"></div>
+  </section>
+
+  <footer class="pg-foot small">
+    <a href="calendar.ics" download="lugano-budget-calendar.ics" id="pg-cal"></a> ·
+    <a href="data/agent/programs.json" target="_blank" rel="noopener">programs.json ↗</a> ·
+    <a href="data/agent/gaps.json" target="_blank" rel="noopener">gaps.json ↗</a> ·
+    <a href="llms.txt" target="_blank" rel="noopener">llms.txt ↗</a>
+  </footer>
+</main>
+
+<script src="data/agent-ui.js"></script>
+<script src="assets/programs.js"></script>
+</body>
+</html>

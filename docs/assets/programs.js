@@ -1,0 +1,218 @@
+"use strict";
+(() => {
+  const DATA = window.AGENT_UI || { programs: [], gaps: [] };
+  const REPO_ISSUES = "https://github.com/nslotus/stato-finanziario-di-lugano/issues/";
+
+  const T = {
+    it: {
+      back: "← Bilancio 2025",
+      title: "Programmi pubblici e lacune dei dati",
+      lede: "Iniziative, formazione e sostegni citati nei documenti archiviati della Città di Lugano, e le 7 lacune ancora da pubblicare.",
+      tabProg: "Programmi",
+      tabGaps: "Lacune dei dati (7)",
+      search: "Cercate per nome, categoria o voce…",
+      all: "Tutti",
+      aud: {
+        residents: "Residenti",
+        businesses: "Imprese",
+        job_seekers: "In cerca di lavoro",
+        students: "Studenti",
+        nonprofits: "Enti non profit",
+      },
+      cat: {
+        training: "Formazione",
+        subsidy: "Sussidio",
+        grant: "Contributo",
+        contribution: "Contributo",
+        initiative: "Iniziativa",
+        procurement: "Appalti",
+        energy: "Energia",
+        other: "Servizio",
+      },
+      count: (n, tot) => `${n} di ${tot} voci`,
+      empty: "Nessun programma corrisponde ai filtri.",
+      openSrc: "Fonte ufficiale",
+      linked: "Riferimento bilancio",
+      statusCheck: "Verificate scadenze e requisiti sulla fonte ufficiale",
+      progNote: "Ogni link punta al documento archiviato o ufficiale indicato nel repository. Nessuna scadenza o regola inventata. Per segnalare un aggiornamento o un bando aperto, aprite una issue.",
+      gapsIntro: "Queste 7 lacune documentate in src/missing.json non sono ancora pubblicate in forma completa. Ogni scheda include l'ente titolare, i campi mancanti e una bozza di richiesta LTrasp pronta da copiare.",
+      holder: "Ente",
+      window: "Finestra prevista",
+      fields: "Campi mancanti",
+      foiLabel: "Bozza richiesta LTrasp / FOI",
+      copy: "Copia testo",
+      copied: "Copiato",
+      issueLink: "Vai alla issue GitHub",
+      calLink: "Calendario del bilancio (.ics) ↓",
+      relevance: { very_high: "Rilevanza molto alta", high: "Rilevanza alta", medium: "Rilevanza media", low: "Rilevanza bassa" },
+      docTitle: "Lugano: programmi pubblici e lacune dei dati",
+    },
+    en: {
+      back: "← 2025 budget",
+      title: "Public programs and data gaps",
+      lede: "Initiatives, training, and support cited in Lugano's archived public documents, plus the 7 gaps not yet published.",
+      tabProg: "Programs",
+      tabGaps: "Data gaps (7)",
+      search: "Search by name, category, or budget line…",
+      all: "All",
+      aud: {
+        residents: "Residents",
+        businesses: "Businesses",
+        job_seekers: "Job seekers",
+        students: "Students",
+        nonprofits: "Nonprofits",
+      },
+      cat: {
+        training: "Training",
+        subsidy: "Subsidy",
+        grant: "Grant",
+        contribution: "Contribution",
+        initiative: "Initiative",
+        procurement: "Procurement",
+        energy: "Energy",
+        other: "Service",
+      },
+      count: (n, tot) => `${n} of ${tot} entries`,
+      empty: "No programs match your filters.",
+      openSrc: "Official source",
+      linked: "Budget reference",
+      statusCheck: "Confirm current deadlines and eligibility on the official source",
+      progNote: "Every link points to the archived or official document referenced in this repository. No deadlines or eligibility rules are invented. Open a GitHub Issue to flag updates or open calls.",
+      gapsIntro: "These 7 gaps documented in src/missing.json are not yet fully published. Each card lists the data holder, missing fields, and a copy-ready FOI / LTrasp request draft.",
+      holder: "Holder",
+      window: "Expected window",
+      fields: "Missing fields",
+      foiLabel: "FOI / LTrasp request draft",
+      copy: "Copy draft",
+      copied: "Copied",
+      issueLink: "Open GitHub Issue",
+      calLink: "Budget calendar (.ics) ↓",
+      relevance: { very_high: "Very high relevance", high: "High relevance", medium: "Medium relevance", low: "Low relevance" },
+      docTitle: "Lugano: public programs and data gaps",
+    },
+  };
+
+  let lang = (location.hash.includes("en") ? "en" : "it");
+  let tab = location.hash.startsWith("#gaps") ? "gaps" : "prog";
+  let audience = "all";
+  let query = "";
+
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const L = (v) => (typeof v === "string" ? v : v && typeof v === "object" ? v[lang] || v.it || v.en || "" : "");
+  const fold = (s) => String(s ?? "").normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+  const byId = (id) => document.getElementById(id);
+
+  function renderChips() {
+    const t = T[lang];
+    const keys = ["all", "residents", "businesses", "job_seekers", "students", "nonprofits"];
+    byId("pg-aud").innerHTML = keys
+      .map((k) => `<button type="button" class="pg-chip" data-aud="${k}" aria-pressed="${audience === k}">${esc(k === "all" ? t.all : t.aud[k])}</button>`)
+      .join("");
+    for (const btn of byId("pg-aud").querySelectorAll("[data-aud]")) {
+      btn.addEventListener("click", () => {
+        audience = btn.dataset.aud;
+        renderChips();
+        renderPrograms();
+      });
+    }
+  }
+
+  function renderPrograms() {
+    const t = T[lang];
+    const q = fold(query.trim());
+    const items = (DATA.programs || []).filter((p) => {
+      if (audience !== "all" && !(p.eligibility || []).includes(audience)) return false;
+      if (!q) return true;
+      const hay = fold(`${p.id} ${L(p.title)} ${p.category} ${t.cat[p.category] || ""} ${p.linkedIndicator || ""} ${p.linkedLine || ""}`);
+      return hay.includes(q);
+    });
+    byId("pg-count").textContent = t.count(items.length, (DATA.programs || []).length);
+    byId("pg-list").innerHTML = items.length
+      ? items
+          .map((p) => {
+            const tags = (p.eligibility || []).map((a) => `<span class="pg-tag">${esc(t.aud[a] || a)}</span>`).join("");
+            const ref = [p.linkedIndicator, p.linkedLine].filter(Boolean).join(" · ") || "—";
+            return `<article class="pg-card">
+              <div class="pg-card-top"><span class="pg-cat">${esc(t.cat[p.category] || p.category)}</span><span class="pg-ref">${esc(ref)}</span></div>
+              <h2>${esc(L(p.title))}</h2>
+              <div class="pg-tags">${tags}</div>
+              <p class="small pg-status">${esc(t.statusCheck)}</p>
+              ${p.officialUrl ? `<a class="pg-link" href="${esc(p.officialUrl)}" target="_blank" rel="noopener">${esc(t.openSrc)} ↗</a>` : ""}
+            </article>`;
+          })
+          .join("")
+      : `<p class="small">${esc(t.empty)}</p>`;
+  }
+
+  function renderGaps() {
+    const t = T[lang];
+    byId("pg-gaps-intro").textContent = t.gapsIntro;
+    byId("pg-gaps").innerHTML = (DATA.gaps || [])
+      .map((g) => {
+        const draft = L(g.foiTemplate);
+        return `<article class="pg-card">
+          <div class="pg-card-top">
+            <span class="pg-cat">#${esc(g.issue)} · ${esc(t.relevance[g.commercialRelevance] || "")}</span>
+            <a class="pg-ref" href="${REPO_ISSUES}${esc(g.issue)}" target="_blank" rel="noopener">${esc(t.issueLink)} ↗</a>
+          </div>
+          <h2>${esc(L(g.title))}</h2>
+          <p class="pg-qtext">${esc(L(g.question))}</p>
+          <p class="small"><b>${esc(t.holder)}:</b> ${esc(L(g.holder))}${g.expectedReleaseWindow ? ` · <b>${esc(t.window)}:</b> ${esc(g.expectedReleaseWindow)}` : ""}</p>
+          <p class="small">${esc(L(g.missing))}</p>
+          <div class="pg-tags">${(g.missingFields || []).map((f) => `<span class="pg-tag pg-mono">${esc(f)}</span>`).join("")}</div>
+          <details class="ph-how">
+            <summary>${esc(t.foiLabel)}</summary>
+            <p class="pg-foi">${esc(draft)}</p>
+            <p><button type="button" class="pg-chip pg-copy" data-copy="${esc(g.issue)}">${esc(t.copy)}</button></p>
+          </details>
+        </article>`;
+      })
+      .join("");
+    for (const btn of byId("pg-gaps").querySelectorAll("[data-copy]")) {
+      btn.addEventListener("click", async () => {
+        const g = (DATA.gaps || []).find((x) => String(x.issue) === btn.dataset.copy);
+        if (!g) return;
+        const text = L(g.foiTemplate);
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = T[lang].copied;
+          setTimeout(() => { btn.textContent = T[lang].copy; }, 1600);
+        } catch {
+          btn.textContent = T[lang].copy;
+        }
+      });
+    }
+  }
+
+  function render() {
+    const t = T[lang];
+    document.documentElement.lang = lang;
+    document.title = t.docTitle;
+    byId("pg-back").textContent = t.back;
+    byId("pg-h1").textContent = t.title;
+    byId("pg-lede").textContent = t.lede;
+    byId("pg-tab-prog").textContent = t.tabProg;
+    byId("pg-tab-gaps").textContent = t.tabGaps;
+    byId("pg-q").placeholder = t.search;
+    byId("pg-q").setAttribute("aria-label", t.search);
+    byId("pg-prog-note").textContent = t.progNote;
+    byId("pg-cal").textContent = t.calLink;
+    byId("pg-it").setAttribute("aria-pressed", String(lang === "it"));
+    byId("pg-en").setAttribute("aria-pressed", String(lang === "en"));
+    byId("pg-tab-prog").setAttribute("aria-selected", String(tab === "prog"));
+    byId("pg-tab-gaps").setAttribute("aria-selected", String(tab === "gaps"));
+    byId("pg-panel-prog").hidden = tab !== "prog";
+    byId("pg-panel-gaps").hidden = tab !== "gaps";
+    renderChips();
+    renderPrograms();
+    renderGaps();
+  }
+
+  byId("pg-it").addEventListener("click", () => { lang = "it"; render(); });
+  byId("pg-en").addEventListener("click", () => { lang = "en"; render(); });
+  byId("pg-tab-prog").addEventListener("click", () => { tab = "prog"; render(); });
+  byId("pg-tab-gaps").addEventListener("click", () => { tab = "gaps"; render(); });
+  byId("pg-q").addEventListener("input", (e) => { query = e.target.value; renderPrograms(); });
+
+  render();
+})();

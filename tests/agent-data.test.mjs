@@ -108,6 +108,7 @@ test("export script is deterministic (byte-identical re-run)", () => {
     "docs/data/agent/programs.json",
     "docs/data/agent/calendar.json",
     "docs/data/agent/schema.json",
+    "docs/data/agent-ui.js",
     "docs/calendar.ics",
     "docs/llms.txt",
   ];
