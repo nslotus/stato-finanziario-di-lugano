@@ -181,6 +181,7 @@ for (const ev of events) {
   icsLines.push(
     "BEGIN:VEVENT",
     `UID:${ev.id}@${PROJECT}`,
+    "SEQUENCE:1",
     `DTSTAMP:${dtStamp}`,
     `DTSTART;VALUE=DATE:${dtStart}`,
     `DTEND;VALUE=DATE:${dtEndExclusive}`,
