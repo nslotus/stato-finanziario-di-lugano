@@ -269,9 +269,16 @@ const anchors: Record<string, Anchor> = JSON.parse(readFileSync("src/anchors.jso
     const outputs = ["catalog/stars.json", "catalog/funzioni.json", "catalog/dicasteri.json", "catalog/personale.json", "sources/MANIFEST.json", "docs/data/data.js", "docs/data/data-more.js"];
     await check("rebuild is byte-identical", () => {
       const before = Object.fromEntries(outputs.map((f) => [f, sha(f)]));
-      execSync("npx tsx src/build.ts", { stdio: "ignore" });
-      execSync("npx tsx src/personale.ts", { stdio: "ignore" });
-      execSync("npx tsx src/site.ts", { stdio: "ignore" });
+      const run = (cmd: string) => {
+        try { execSync(cmd, { stdio: "pipe" }); }
+        catch (e: any) {
+          const err = String(e.stderr || e.stdout || e.message).trim().split("\n").slice(-6).join(" | ");
+          fail(`${cmd}: ${err}`);
+        }
+      };
+      run("npx tsx src/build.ts");
+      run("npx tsx src/personale.ts");
+      run("npx tsx src/site.ts");
       const changed = outputs.filter((f) => sha(f) !== before[f]);
       if (changed.length) fail(`rebuilt files differ: ${changed.join(", ")}`);
       return `${outputs.length} files rebuilt from the archived sources, identical`;
