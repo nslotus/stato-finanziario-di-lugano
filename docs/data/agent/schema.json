@@ -209,6 +209,12 @@
     "indicators": {
       "type": "array"
     },
+    "reasonsForLargeGaps": {
+      "type": "object"
+    },
+    "mandatedAndConsortiumConstraints": {
+      "type": "object"
+    },
     "items": {
       "type": "array",
       "items": {

@@ -7,13 +7,20 @@
 //   node tools/explore.mjs lines [--sector 0..9] [--over|--under] [--min-gap N] [--sort gap|abs-gap|actual|budget|pct] [--limit N] [--json]
 //   node tools/explore.mjs contracts [--json]
 //   node tools/explore.mjs investments [--json]
+//   node tools/explore.mjs real-estate [--json]
+//   node tools/explore.mjs business [--json]
+//   node tools/explore.mjs tax <amount-chf> [--basis net|gross] [--level functions|lines] [--limit N] [--json]
+//   node tools/explore.mjs brief [--limit N] [--json]
 //   node tools/explore.mjs search <query> [--limit N] [--json]
 //   node tools/explore.mjs gaps [--issue N] [--holder text] [--json]
 
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
+import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
+const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
 const exists = (rel) => fs.existsSync(path.join(ROOT, rel));
@@ -269,6 +276,101 @@ const cmdGaps = () => {
   }
 };
 
+const loadTaxData = () => {
+  if (exists("docs/data/tax.json")) return readJson("docs/data/tax.json");
+  const ctx = { window: {} };
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "docs/data/tax.js"), "utf8"), ctx);
+  return ctx.window.TAX;
+};
+
+const cmdTax = () => {
+  const raw = rest.find((a) => !a.startsWith("-")) ?? "";
+  const basis = getOpt("basis", "net");
+  const level = getOpt("level", "lines");
+  const limit = Number(getOpt("limit", "15"));
+  const { parseAmount, allocate } = require(path.join(ROOT, "docs/assets/tax-calc.js"));
+  const parsed = parseAmount(raw);
+  if (parsed.error) {
+    console.error(`Invalid amount "${raw}": ${parsed.error}. Usage: node tools/explore.mjs tax <amount-chf> [--basis net|gross] [--level functions|lines] [--limit N] [--json]`);
+    process.exit(1);
+  }
+  const TAX = loadTaxData();
+  const labelMap = new Map(
+    (level === "functions" ? TAX.functions ?? [] : TAX.lines ?? []).map((x) => [x.code, pickText(x.name ?? x.label ?? "")])
+  );
+  if (level === "lines") {
+    for (const l of loadLines()) if (!labelMap.get(l.code)) labelMap.set(l.code, l.label);
+  }
+  const res = allocate(parsed.value, TAX, { level, basis });
+  const sorted = [...res.rows].sort((a, b) => b.chf - a.chf).map((r) => ({ ...r, label: labelMap.get(r.code) ?? r.code }));
+  const shown = Number.isFinite(limit) && limit > 0 ? sorted.slice(0, limit) : sorted;
+
+  const payload = {
+    input: raw,
+    amountChf: parsed.value,
+    totalAllocatedChf: res.total,
+    basis,
+    level,
+    year: TAX.year ?? null,
+    multiplier: TAX.multiplier ?? null,
+    rowCount: sorted.length,
+    rows: shown,
+  };
+  if (asJson) return outJson(payload);
+
+  console.log(`Estimated allocation of CHF ${fmtNum(res.total, res.unit < 1 ? 2 : 0)} (${basis} basis, ${level}, ${TAX.year ?? ""} accounts):`);
+  printTable(
+    ["Code", "Label", "CHF", "Share %"],
+    shown.map((r) => [r.code, pickText(r.label).slice(0, 42), fmtNum(r.chf, res.unit < 1 ? 2 : 0), `${fmtNum((r.share ?? 0) * 100, 1)}%`])
+  );
+  if (sorted.length > shown.length) console.log(`... (${sorted.length - shown.length} more rows; use --limit 100 or --json)`);
+};
+
+const cmdBrief = () => {
+  const limit = Number(getOpt("limit", "10"));
+  const perche = readJson("src/perche.json");
+  const vincoli = readJson("src/vincoli.json");
+  const linesByCode = new Map(loadLines().map((l) => [l.code, l]));
+  const reasonEntries = Object.entries(perche.lines ?? {}).map(([code, info]) => {
+    const line = linesByCode.get(code);
+    return {
+      code,
+      label: line?.label ?? code,
+      gap2025MioChf: line?.gap2025 ?? null,
+      reason: info,
+    };
+  });
+  reasonEntries.sort((a, b) => Math.abs(b.gap2025MioChf ?? 0) - Math.abs(a.gap2025MioChf ?? 0));
+  const shown = Number.isFinite(limit) && limit > 0 ? reasonEntries.slice(0, limit) : reasonEntries;
+  const groups = Object.entries(vincoli.groups ?? {}).map(([key, info]) => ({ key, ...info }));
+  const gaps = loadGaps();
+
+  const payload = {
+    largeGapReasonsCount: reasonEntries.length,
+    netGapReasonsCount: Object.keys(perche.net ?? {}).length,
+    constraintGroupsCount: groups.length,
+    dataGapsCount: gaps.length,
+    largeGapReasons: shown,
+    constraintGroups: groups,
+    gaps: gaps.map((g) => ({ issue: g.issue, slug: g.slug ?? null, title: g.title, holder: g.holder, commercialRelevance: g.commercialRelevance ?? null })),
+  };
+  if (asJson) return outJson(payload);
+
+  console.log("Civic Analyst & Journalist Briefing");
+  console.log(`Large-gap City explanations: ${payload.largeGapReasonsCount} gross, ${payload.netGapReasonsCount} net`);
+  console.log(`Mandated/consortium constraint groups: ${payload.constraintGroupsCount} | Data gaps: ${payload.dataGapsCount}\n`);
+  console.log(`Top ${shown.length} explained gross gaps (2025):`);
+  for (const r of shown) {
+    const summary = pickText(r.reason?.why ?? r.reason?.summary ?? r.reason?.text ?? r.reason?.note ?? "");
+    console.log(`  ${r.code} ${r.label} (${fmtNum(r.gap2025MioChf)} mio CHF)${summary ? `: ${summary.slice(0, 120)}` : ""}`);
+  }
+  console.log("\nMandated / cantonal / consortium constraint groups:");
+  for (const g of groups) {
+    console.log(`  [${g.key}] ${pickText(g.label ?? g.title ?? g.name ?? g.key)}`);
+  }
+};
+
 switch (cmd) {
   case "summary":
     cmdSummary();
@@ -281,6 +383,33 @@ switch (cmd) {
     break;
   case "investments":
     cmdIndicator(["finanze.piano-investimenti", "finanze.opere"], "Lugano Investment Plan & Unspent Credits");
+    break;
+  case "real-estate":
+    cmdIndicator(
+      ["finanze.piano-rivalorizzazioni", "finanze.piano-debito", "finanze.piano-investimenti", "economia.transazioni", "economia.sfitto"],
+      "Lugano Real Estate, Assets for Sale & Debt Trajectory"
+    );
+    break;
+  case "business":
+    cmdIndicator(
+      [
+        "finanze.imposte-pg",
+        "finanze.pg-cantone",
+        "economia.utile-pg",
+        "economia.pg-senza-utile",
+        "economia.forme-giuridiche",
+        "economia.addetti",
+        "economia.aziende",
+        "economia.promozione",
+      ],
+      "Lugano Business, Company Tax & Workforce Indicators"
+    );
+    break;
+  case "tax":
+    cmdTax();
+    break;
+  case "brief":
+    cmdBrief();
     break;
   case "search":
     cmdSearch();
@@ -296,6 +425,10 @@ Commands:
   lines         Filter/sort 72 spending lines (--sector, --over, --under, --min-gap, --sort, --limit)
   contracts     2025 direct and invited contracts breakdown (economia.commesse)
   investments   2026-2033 investment plan & unspent credits (finanze.piano-investimenti, finanze.opere)
+  real-estate   Assets to sell, property sales, vacancy, debt & investment plan
+  business      Company tax, profits, legal forms, jobs, workplaces & promotion
+  tax <chf>     Allocate a municipal tax amount (--basis net|gross, --level functions|lines, --limit N)
+  brief         City explanations for large gaps, mandated/consortium constraints & data gaps
   search <q>    Search across spending lines, indicators, and data gaps
   gaps          List documented data gaps & FOI templates (--issue, --holder)
 

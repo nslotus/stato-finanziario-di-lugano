@@ -34804,5 +34804,1058 @@
         }
       ]
     }
+  },
+  "reasonsForLargeGaps": {
+    "_about": "Perché? For every 2025 spending line whose actual is at least CHF 1 million or 25% away from its budget: what the City says about it, quoted verbatim with its page (checked by npm run verify, check 17), or the pages read where it says nothing. 'computed' is what this repository found itself, never the City's words. Quotes cut with '…'; no personal names. Research drafted with an AI assistant; every quote is matched against its page by check 17, and the computed notes were checked by hand against the cited pages. 'net' holds the same kind of notes for lines whose net gap (cost gap less revenue gap) is large: at least CHF 1 million or 25% of the net budget, where revenue itself moved or the line has no cost note. 'short' is a few words for the group and function cards, summarising the note it sits in.",
+    "lines": {
+      "fn 710": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 42,
+            "it": "Delcredere su crediti d'imposta calcolato su singole posizioni rilevanti."
+          },
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 127,
+            "it": "Per la prima volta si è provveduto alla valutazione dei crediti dubbiosi (delcredere), rilevati presso il CdR 22023 “Altre spese per beni e servizi” – vedi specifico commento."
+          }
+        ],
+        "en": "\"Allowance for doubtful tax receivables, calculated on the individual significant positions\" (account 31800000, CHF 4,161,272.15, not budgeted). \"For the first time the doubtful receivables were assessed, recorded at cost centre 2023, other spending on goods and services.\"",
+        "searched": {
+          "it": "Consuntivo 2025, pp. 1–56, 127–131, 239 e 280; preventivo 2027, pp. 215 e 240.",
+          "en": "2025 accounts, pp. 1–56, 127–131, 239 and 280; 2027 budget, pp. 215 and 240."
+        },
+        "computed": {
+          "it": "i 4.44 milioni di questa voce non sono acqua: sono 0.28 milioni di consumo d'acqua degli immobili della Città e 4.16 milioni di delcredere sui crediti d'imposta, entrambi nel centro 2023 (p. 280), al centesimo. Il preventivo 2025 prevedeva solo l'acqua (0.30). Anche il preventivo 2027 mette qui l'acqua (0.28) e un delcredere di 0.50 milioni (p. 240). La Città non dice perché il delcredere è classificato come approvvigionamento idrico.",
+          "en": "the CHF 4.44 million on this line is not water: it is CHF 0.28 million of water used by the City's buildings and CHF 4.16 million of allowance for doubtful tax receivables, both in cost centre 2023 (p. 280), to the cent. The 2025 budget planned only the water (0.30). The 2027 budget again puts the water (0.28) and a CHF 0.50 million allowance here (p. 240). The City does not say why the allowance is classed as water supply."
+        },
+        "short": {
+          "it": "un delcredere sui crediti d'imposta (4.16), registrato come acqua",
+          "en": "an allowance for doubtful tax receivables (4.16), booked as water"
+        }
+      },
+      "fn 022": {
+        "status": "not_found",
+        "quotes": [],
+        "en": "",
+        "searched": {
+          "it": "consuntivo 2025: l'importo dello scarto (3'193'902) e «servizi generali» in tutto il messaggio; preventivo 2027.",
+          "en": "2025 accounts: the gap's amount (3,193,902) and 'servizi generali' throughout the message; 2027 budget."
+        }
+      },
+      "fn 111": {
+        "status": "none_explained",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 171,
+            "it": "Il risultato si è rivelato migliore delle previsioni con un minore aggravio di CHF 2'089'750.54, dovuto principalmente a una riduzione dei costi per CHF 1'453'169.25, rispettivamente ad un incremento delle entrate pari a CHF 636'581.29."
+          }
+        ],
+        "en": "\"The result was better than forecast, with a lower burden of CHF 2,089,750.54, mainly due to a cost reduction of CHF 1,453,169.25 and higher revenue of CHF 636,581.29.\" (Police division)",
+        "searched": {
+          "it": "consuntivo 2025, pp. 85 e 171–173 (Divisione Polizia).",
+          "en": "2025 accounts, pp. 85 and 171–173 (Police division)."
+        },
+        "computed": {
+          "it": "la tabella del personale (p. 85) conta meno agenti del previsto per i tempi di avvicendamento; la Città non lega queste unità ai franchi.",
+          "en": "the staff table (p. 85) counts fewer officers than planned, because of the time taken to replace staff; the City does not link these units to francs."
+        }
+      },
+      "fn 161": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 136,
+            "it": "36361000 Rimborso spese di manutenzione piazze di tiro L’importante minor costo registrato rispetto sia al P2025 di circa CHF 71'000.--, riguarda il dimezzamento del contributo della Città al fondo di rinnovamento per lo stand della Civici Carabinieri di Lugano di originali CHF 120'000.--, nell’ambito del piano di risanamento adottato."
+          }
+        ],
+        "en": "Shooting-range maintenance: the saving of about CHF 71,000 against the budget comes from halving the City's contribution, originally CHF 120,000, to the renewal fund for the Civici Carabinieri di Lugano stand, under the adopted recovery plan.",
+        "searched": {
+          "it": "consuntivo 2025, pp. 48 e 136.",
+          "en": "2025 accounts, pp. 48 and 136."
+        }
+      },
+      "fn 213": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 204,
+            "it": "Nell’ambito delle misure di risparmio adottate nel corso del 2025 il contributo alle casse allievi delle scuole medie è stato ridotto, a partire dall’anno scolastico 2025-2026 da CHF 90.-- a CHF 50.-- per allievo, ciò che giustifica il minor esborso sia rispetto al P2025 (CHF -49'160.--, sia rispetto al C2024 (CHF -56’350.--)."
+          }
+        ],
+        "en": "As part of the 2025 savings measures, the contribution to the lower-secondary pupils' funds was cut from CHF 90 to CHF 50 per pupil from school year 2025-2026, which explains the lower outlay against the 2025 budget (CHF -49,160) and the 2024 accounts (CHF -56,350).",
+        "searched": {
+          "it": "consuntivo 2025, pp. 48 e 204.",
+          "en": "2025 accounts, pp. 48 and 204."
+        }
+      },
+      "fn 512": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 202,
+            "it": "La posta in questione, preventivata in CHF 35’400’000.--, in forza del calcolo stesso del contributo, si è infine dimostrata insufficiente a coprire la richiesta del contributo finale, gravato anche dall’aumento del gettito cantonale base di competenza della Città."
+          }
+        ],
+        "en": "The item, budgeted at CHF 35,400,000, proved insufficient, given how the contribution is calculated, to cover the final contribution requested, which was also raised by the increase in the City's basic cantonal tax yield.",
+        "searched": {
+          "it": "consuntivo 2025, pp. 47 e 202–203; preventivo 2025, p. 222.",
+          "en": "2025 accounts, pp. 47 and 202–203; 2025 budget, p. 222."
+        },
+        "computed": {
+          "it": "la Città commenta il contributo al Cantone per casse malati, prestazioni complementari, AVS e AI nel suo insieme (39.0 milioni contro 35.4 a preventivo, p. 202), non la sola quota delle riduzioni dei premi.",
+          "en": "the City comments on the contribution to the canton for health insurance, supplementary benefits, AVS and AI as a whole (CHF 39.0 million against 35.4 budgeted, p. 202), not on the premium-reduction share alone."
+        }
+      },
+      "fn 615": {
+        "status": "none_explained",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 42,
+            "it": "31410000 Manutenzione strade 5 379 900.77 5 100 000.00 279 900.77 Maggiori inverventi di manutenzione delle strade eseguite dalla Divisione Spazi Urbani."
+          }
+        ],
+        "en": "Road maintenance, CHF +279,900.77: \"more road maintenance work carried out by the Urban Spaces Division.\" This goes the other way: it does not explain the lower spending of the line as a whole.",
+        "searched": {
+          "it": "consuntivo 2025, pp. 42, 85 e 158–163.",
+          "en": "2025 accounts, pp. 42, 85 and 158–163."
+        }
+      },
+      "fn 632": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 130,
+            "it": "Il risultato d’esercizio dell’aeroporto è sostanzialmente in linea con il preventivo ma in leggera flessione rispetto al C2024. L’aumento dei costi è stato completamente bilanciato da maggiori introiti."
+          },
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 131,
+            "it": "- costi per l’acquisto di carburante coperti dai maggiori ricavi derivanti dalla vendita (vedi gruppo 42 “tasse e retribuzioni”) CHF +410'184.11 … - costi Skyguide per avvicinamenti integralmente coperti dai maggiori introiti per tasse di avvicinamento e dai sussidi UFAC a copertura dei costi Skyguide CHF +1'156'162.61"
+          }
+        ],
+        "en": "The airport's operating result is broadly in line with the budget but slightly down on 2024. The increase in costs was fully offset by higher revenue. Fuel purchases, covered by higher fuel sales: CHF +410,184.11. Skyguide approach costs, fully covered by higher approach fees and federal (FOCA) subsidies: CHF +1,156,162.61.",
+        "searched": {
+          "it": "consuntivo 2025, pp. 42 e 130–131.",
+          "en": "2025 accounts, pp. 42 and 130–131."
+        }
+      },
+      "fn 720": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 184,
+            "it": "36121100 Consorzio depurazione acque Lugano e dintorni Il minor costo di CHF 1'205'560.97, è relativo al conguaglio 2024, risultato inferiore a quanto previsto ed accantonato al 31.12.2024."
+          },
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 184,
+            "it": "36121101 Consorzio Depurazione acque Pian Scairolo Anche in questo caso, il minor costo per rapporto al P2025 (CHF 52'528.44) è legato al conguaglio 2024, risultato inferiore a quanto previsto e accantonato al 31.12.2024."
+          }
+        ],
+        "en": "Lugano wastewater treatment consortium: CHF 1,205,560.97 less, because the 2024 balancing payment was lower than forecast and set aside at 31.12.2024. Pian Scairolo wastewater consortium: CHF 52,528.44 less, for the same reason.",
+        "searched": {
+          "it": "consuntivo 2025, pp. 47, 158, 163 e 184.",
+          "en": "2025 accounts, pp. 47, 158, 163 and 184."
+        },
+        "computed": {
+          "it": "queste due voci spiegano 1.26 dei 1.67 milioni; il resto non è commentato.",
+          "en": "these two items explain CHF 1.26 million of the 1.67 million; the rest is not commented."
+        }
+      },
+      "fn 930": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 136,
+            "it": "36227000 Cantone: livellamento potenzialità fiscale … L’importante aumento sia rispetto al P2025 che al C2024, non riguarda solo il contributo ricalcolato dalla SEL in base ai nuovi dati (C2025 CHF +884'086.--); concretamente in sede di consuntivo 2025 (come già avvenuto nel 2024), non si è ritenuto necessario effettuare nessun prelievo dal fondo di stabilizzazione, come invece era stato previsto in sede di Preventivo 2025 per un importo di CHF 1’500'000.--."
+          }
+        ],
+        "en": "Equalisation of fiscal capacity (36227000): the large increase is not only the contribution recalculated by the canton's local authorities section on new data (CHF +884,086). In the 2025 accounts, as in 2024, no draw on the stabilisation fund was needed, whereas the 2025 budget had planned one of CHF 1,500,000.",
+        "searched": {
+          "it": "consuntivo 2025, pp. 47 e 136.",
+          "en": "2025 accounts, pp. 47 and 136."
+        }
+      },
+      "fn 969": {
+        "status": "not_found",
+        "quotes": [],
+        "en": "",
+        "searched": {
+          "it": "consuntivo 2025, pp. 44, 129–130 e 280; preventivo 2027.",
+          "en": "2025 accounts, pp. 44, 129–130 and 280; 2027 budget."
+        },
+        "computed": {
+          "it": "la voce è il conto 34190000 «Perdite sul cambio» (6'212.14 franchi contro 2'000 a preventivo, p. 280).",
+          "en": "the line is account 34190000, exchange losses (CHF 6,212.14 against 2,000 budgeted, p. 280)."
+        }
+      },
+      "fn 990": {
+        "status": "none_explained",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 128,
+            "it": "Leggermente inferiori alle previsioni ma sostanzialmente ma sostanzialmente in linea con il C2024 gli ammortamenti registrati nel 2024."
+          },
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 15,
+            "it": "Gli ammortamenti dell’anno ammontano a CHF 18.9 mio rispetto al budget preventivato di CHF 20.4 mio (CHF -1.5 mio, -7.2%)."
+          }
+        ],
+        "en": "\"Depreciation recorded in 2024 [sic] slightly below forecast but broadly in line with the 2024 accounts.\" \"Depreciation for the year amounts to CHF 18.9 million against a budget of CHF 20.4 million (CHF -1.5 million, -7.2%).\"",
+        "searched": {
+          "it": "consuntivo 2025, pp. 12–15, 44, 128 e 136.",
+          "en": "2025 accounts, pp. 12–15, 44, 128 and 136."
+        },
+        "computed": {
+          "it": "la voce è per quattro quinti ammortamenti (centro 2021: 21.2 milioni, p. 128) e lo scarto è quello degli ammortamenti, −1.89 milioni.",
+          "en": "four fifths of the line is depreciation (cost centre 2021: CHF 21.2 million, p. 128), and the gap is the depreciation gap, −1.89 million."
+        }
+      },
+      "org 1232": {
+        "status": "none_explained",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 115,
+            "it": "Non si segnalano scostamenti significativi rispetto al preventivo."
+          }
+        ],
+        "en": "\"No significant deviations from the budget to report.\" (Communication and Digital Innovation division)",
+        "searched": {
+          "it": "consuntivo 2025, pp. 42, 85, 115 e 117.",
+          "en": "2025 accounts, pp. 42, 85, 115 and 117."
+        },
+        "computed": {
+          "it": "la tabella del personale (p. 85) indica 3.9 unità invece di 4.8, per un avvicendamento rinviato.",
+          "en": "the staff table (p. 85) shows 3.9 staff units instead of 4.8, because a replacement was postponed."
+        }
+      },
+      "org 15": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 123,
+            "it": "Rispetto al P25 si registra una diminuzione delle spese per il personale pari a circa CHF 100'000.--. … Anche il gruppo 31 chiude il 2025 con una minor spesa rispetto al preventivo, … dovuta principalmente a minori spese sostenute nell’ambito dei nuovi progetti e a minori spese per consulenti esterni, periti, esperti."
+          }
+        ],
+        "en": "Against the 2025 budget, staff spending fell by about CHF 100,000. Goods and services also closed below budget, mainly because of lower spending on new projects and on external consultants and experts.",
+        "searched": {
+          "it": "consuntivo 2025, pp. 42, 85 e 123.",
+          "en": "2025 accounts, pp. 42, 85 and 123."
+        }
+      },
+      "org 2021": {
+        "status": "none_explained",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 128,
+            "it": "Leggermente inferiori alle previsioni ma sostanzialmente ma sostanzialmente in linea con il C2024 gli ammortamenti registrati nel 2024."
+          },
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 15,
+            "it": "Gli ammortamenti dell’anno ammontano a CHF 18.9 mio rispetto al budget preventivato di CHF 20.4 mio (CHF -1.5 mio, -7.2%)."
+          }
+        ],
+        "en": "\"Depreciation recorded in 2024 [sic] slightly below forecast but broadly in line with the 2024 accounts.\" \"Depreciation for the year amounts to CHF 18.9 million against a budget of CHF 20.4 million (CHF -1.5 million, -7.2%).\"",
+        "searched": {
+          "it": "consuntivo 2025, pp. 12–15, 44, 47 e 128.",
+          "en": "2025 accounts, pp. 12–15, 44, 47 and 128."
+        }
+      },
+      "org 2023": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 130,
+            "it": "- Rettifica di valore e perdite su crediti: valutazione crediti dubbiosi (delcredere) calcolata sulle singole posizioni rilevanti CHF +4.16 mio"
+          },
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 127,
+            "it": "Per la prima volta si è provveduto alla valutazione dei crediti dubbiosi (delcredere), rilevati presso il CdR 22023 “Altre spese per beni e servizi” – vedi specifico commento."
+          }
+        ],
+        "en": "\"Value adjustments and losses on receivables: assessment of doubtful receivables, calculated on the individual significant positions, CHF +4.16 million.\" \"For the first time the doubtful receivables were assessed, recorded at cost centre 2023.\" The City's list (pp. 129–130) also names lower electricity tariffs (−0.26), more public-lighting work (+0.22) and uninsured damage.",
+        "searched": {
+          "it": "consuntivo 2025, pp. 42, 127–130 e 280.",
+          "en": "2025 accounts, pp. 42, 127–130 and 280."
+        },
+        "computed": {
+          "it": "nel conto della funzione questo delcredere compare sotto «710 Approvvigionamento idrico». La Città stampa «Danni non assicurati e franchigie CHF +0.89 mio», ma il dettaglio del conto (p. 280) dà 239'002 franchi contro 150'000 a preventivo: +0.09 milioni.",
+          "en": "in the accounts by function this allowance appears under 710, water supply. The City prints 'uninsured damage and deductibles CHF +0.89 million', but the account detail (p. 280) gives CHF 239,002 against 150,000 budgeted: +0.09 million."
+        }
+      },
+      "org 2030": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 130,
+            "it": "Il risultato d’esercizio dell’aeroporto è sostanzialmente in linea con il preventivo ma in leggera flessione rispetto al C2024. L’aumento dei costi è stato completamente bilanciato da maggiori introiti."
+          },
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 131,
+            "it": "- costi per l’acquisto di carburante coperti dai maggiori ricavi derivanti dalla vendita (vedi gruppo 42 “tasse e retribuzioni”) CHF +410'184.11 … - costi Skyguide per avvicinamenti integralmente coperti dai maggiori introiti per tasse di avvicinamento e dai sussidi UFAC a copertura dei costi Skyguide CHF +1'156'162.61"
+          }
+        ],
+        "en": "The airport's operating result is broadly in line with the budget but slightly down on 2024. The increase in costs was fully offset by higher revenue. Fuel purchases, covered by higher fuel sales: CHF +410,184.11. Skyguide approach costs, fully covered by higher approach fees and federal (FOCA) subsidies: CHF +1,156,162.61.",
+        "searched": {
+          "it": "consuntivo 2025, pp. 42 e 130–131.",
+          "en": "2025 accounts, pp. 42 and 130–131."
+        }
+      },
+      "org 2900": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 136,
+            "it": "36227000 Cantone: livellamento potenzialità fiscale … L’importante aumento sia rispetto al P2025 che al C2024, non riguarda solo il contributo ricalcolato dalla SEL in base ai nuovi dati (C2025 CHF +884'086.--); concretamente in sede di consuntivo 2025 (come già avvenuto nel 2024), non si è ritenuto necessario effettuare nessun prelievo dal fondo di stabilizzazione, come invece era stato previsto in sede di Preventivo 2025 per un importo di CHF 1’500'000.--."
+          }
+        ],
+        "en": "Equalisation of fiscal capacity (36227000): the large increase is not only the contribution recalculated by the canton's local authorities section on new data (CHF +884,086). In the 2025 accounts, as in 2024, no draw on the stabilisation fund was needed, whereas the 2025 budget had planned one of CHF 1,500,000.",
+        "searched": {
+          "it": "consuntivo 2025, pp. 136–137.",
+          "en": "2025 accounts, pp. 136–137."
+        }
+      },
+      "org 4011": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 163,
+            "it": "La voce spese per il personale costituisce la maggiore differenza (CHF - 428'004), …"
+          },
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 163,
+            "it": "L’area ha occupato 72.84 unità lavorative, contro un preventivo di 75.5, con una differenza dovuta ai tempi degli avvicendamenti del personale e alla rinuncia di una posizione tecnica/operativa trasferita ad un’altra divisione."
+          }
+        ],
+        "en": "Staff spending is the largest difference (CHF −428,004). The area employed 72.84 staff units against 75.5 budgeted, because of the time taken to replace staff and a technical post given up and moved to another division.",
+        "searched": {
+          "it": "consuntivo 2025, pp. 159–163.",
+          "en": "2025 accounts, pp. 159–163."
+        }
+      },
+      "org 4040": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 170,
+            "it": "A causa della riorganizzazione dell’UCCL, la posizione di responsabile è rimasta vacante per sei mesi. Ciò ha comportato un significativo rallentamento dei lavori programmati, come evidenziato sia dai conti della gestione ordinaria, che registrano minori spese per consulenze esterne e servizi di terzi, …"
+          }
+        ],
+        "en": "Because the coordination unit was reorganised, its head's post was vacant for six months. This significantly slowed the planned work, as the operating accounts show with lower spending on external consultancy and third-party services.",
+        "searched": {
+          "it": "consuntivo 2025, p. 170.",
+          "en": "2025 accounts, p. 170."
+        }
+      },
+      "org 4110": {
+        "status": "none_explained",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 172,
+            "it": "Il Centro di Responsabilità 4110 propone per il 2025 uscite pari a CHF 15'931’415.60 ed entrate per CHF 5'821'940.38, con un disavanzo d’esercizio di CHF 10'109'475.22."
+          }
+        ],
+        "en": "\"Cost centre 4110 shows 2025 spending of CHF 15,931,415.60 and revenue of CHF 5,821,940.38, an operating deficit of CHF 10,109,475.22.\"",
+        "searched": {
+          "it": "consuntivo 2025, pp. 85 e 171–173.",
+          "en": "2025 accounts, pp. 85 and 171–173."
+        },
+        "computed": {
+          "it": "il personale spiega −1.13 dei −1.28 milioni (p. 172); la tabella del personale (p. 85) conta meno agenti del previsto per i tempi di avvicendamento.",
+          "en": "staff accounts for −1.13 of the −1.28 million (p. 172); the staff table (p. 85) counts fewer officers than planned, because of the time taken to replace staff."
+        }
+      },
+      "org 4900": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 184,
+            "it": "36121100 Consorzio depurazione acque Lugano e dintorni Il minor costo di CHF 1'205'560.97, è relativo al conguaglio 2024, risultato inferiore a quanto previsto ed accantonato al 31.12.2024."
+          },
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 184,
+            "it": "36121101 Consorzio Depurazione acque Pian Scairolo Anche in questo caso, il minor costo per rapporto al P2025 (CHF 52'528.44) è legato al conguaglio 2024, risultato inferiore a quanto previsto e accantonato al 31.12.2024."
+          }
+        ],
+        "en": "Lugano wastewater treatment consortium: CHF 1,205,560.97 less, because the 2024 balancing payment was lower than forecast and set aside at 31.12.2024. Pian Scairolo wastewater consortium: CHF 52,528.44 less, for the same reason.",
+        "searched": {
+          "it": "consuntivo 2025, p. 184.",
+          "en": "2025 accounts, p. 184."
+        }
+      },
+      "org 5130": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 197,
+            "it": "Nel 2025 si è registrata una diminuzione delle domande presentate e gestite tramite il Regolamento, passate da 433 nel 2024 a 312 nel 2025. Tale andamento è riconducibile in larga misura al rafforzamento dell’attività di consulenza, sempre più orientata a individuare e affrontare le cause delle difficoltà attraverso soluzioni sostenibili nel tempo, piuttosto che intervenire unicamente a copertura delle spese."
+          }
+        ],
+        "en": "In 2025 the applications handled under the regulation on municipal social benefits fell from 433 in 2024 to 312. The City attributes this largely to stronger counselling, aimed at tackling the causes of difficulties with lasting solutions rather than only covering expenses.",
+        "searched": {
+          "it": "consuntivo 2025, pp. 47 e 196–197.",
+          "en": "2025 accounts, pp. 47 and 196–197."
+        },
+        "computed": {
+          "it": "quasi tutto lo scarto (−0.81 milioni) è nel conto delle prestazioni comunali in ambito sociale (p. 47); la Città non scrive esplicitamente che il calo delle domande ne è la causa.",
+          "en": "almost all the gap (−0.81 million) is in the account for municipal social benefits (p. 47); the City does not say outright that the fall in applications caused it."
+        }
+      },
+      "org 5900": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 202,
+            "it": "La posta in questione, preventivata in CHF 35’400’000.--, in forza del calcolo stesso del contributo, si è infine dimostrata insufficiente a coprire la richiesta del contributo finale, gravato anche dall’aumento del gettito cantonale base di competenza della Città."
+          },
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 203,
+            "it": "36321000 Finanziamento delle case per anziani Complessivamente il contributo in questione somma CHF 39'171'750.39 a fronte di un preventivo di CHF 38'500’000.-- (CHF +671'750.39)."
+          }
+        ],
+        "en": "The item, budgeted at CHF 35,400,000, proved insufficient, given how the contribution is calculated, to cover the final contribution requested, which was also raised by the increase in the City's basic cantonal tax yield. Care homes: CHF 39,171,750.39 against CHF 38,500,000 budgeted (CHF +671,750.39).",
+        "searched": {
+          "it": "consuntivo 2025, pp. 202–203.",
+          "en": "2025 accounts, pp. 202–203."
+        }
+      }
+    },
+    "net": {
+      "fn 341": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 207,
+            "it": "Si sono anche realizzati maggiori ricavi in tutte le classi, soprattutto grazie agli aggiornamenti tariffali delle strutture sportive."
+          },
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 208,
+            "it": "Gli introiti supplementari derivano principalmente dalla quota annua del corrispettivo di CHF 50'000.--, prevista dal contratto stipulato con la Federazione Banche Raiffeisen Ticino e Moesano per la concessione dei diritti di denominazione del Palazzetto dello Sport."
+          }
+        ],
+        "en": "\"Revenue was higher in all classes, above all thanks to the updated fees for the sports facilities.\" \"The extra income comes mainly from the annual CHF 50,000 payment under the contract with the Federazione Banche Raiffeisen Ticino e Moesano for the naming rights of the Palazzetto dello Sport.\"",
+        "searched": {
+          "it": "consuntivo 2025, pp. 207–211 (Divisione Sport).",
+          "en": "2025 accounts, pp. 207–211 (Sport division)."
+        },
+        "computed": {
+          "it": "la Divisione Sport spiega +0.51 dei +0.53 milioni di ricavi in più (p. 207); i costi sono stati 0.73 milioni sotto il preventivo, senza un commento che li leghi a questa voce.",
+          "en": "the Sport division accounts for +0.51 of the +0.53 million of extra revenue (p. 207); costs were 0.73 million below budget, with no comment tying them to this line."
+        },
+        "short": {
+          "it": "tariffe aggiornate degli impianti sportivi",
+          "en": "updated fees for the sports facilities"
+        }
+      },
+      "fn 632": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 130,
+            "it": "Il risultato d’esercizio dell’aeroporto è sostanzialmente in linea con il preventivo ma in leggera flessione rispetto al C2024. L’aumento dei costi è stato completamente bilanciato da maggiori introiti."
+          },
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 54,
+            "it": "46309900 Sussidio UFAC per costi Skyguide 6 598 074.08 5 460 000.00 1 138 074.08 Aeroporto: maggiori sussidi a seguito dei maggiori costi sostenuti (vedi conto 31309990)"
+          }
+        ],
+        "en": "\"The airport's operating result is broadly in line with the budget … The cost increase was fully offset by higher income.\" Account 46309900, federal (FOCA) subsidy for Skyguide costs: CHF 6,598,074.08 against 5,460,000.00 budgeted: \"higher subsidies because of the higher costs incurred\".",
+        "searched": {
+          "it": "consuntivo 2025, pp. 54 e 130.",
+          "en": "2025 accounts, pp. 54 and 130."
+        },
+        "computed": {
+          "it": "ricavi +1.56 milioni, di cui +1.14 di sussidio federale per Skyguide (p. 54); lo scarto netto è −0.04.",
+          "en": "revenue +1.56 million, of which +1.14 is the federal Skyguide subsidy (p. 54); the net gap is −0.04."
+        }
+      },
+      "fn 720": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 163,
+            "it": "42400300 “Tassa d’uso canalizzazioni” – La minor entrata di oltre CHF 4.4 milioni, è dovuta alle motivazioni riportate di seguito. Nel 2024 si è passati da un sistema di riversamento delle tasse di canalizzazione da parte di AIL alla Città basato su acconti e conguagli, ad un sistema di rendicontazione trimestrale"
+          },
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 163,
+            "it": "Al momento dell'emissione dei conguagli ai clienti relativi all'anno 2023, il sistema non ha gestito correttamente l'attribuzione contabile degli acconti versati, ciò che ne ha generato un doppio riversamento alla Città. Nel 2025 si è quindi proceduto al riaccredito ad AIL degli acconti versati in doppio."
+          }
+        ],
+        "en": "Sewer use charge (account 42400300): \"the shortfall of more than CHF 4.4 million\" has these causes. In 2024 AIL moved from passing the sewer charges on to the City through advances and balancing payments to quarterly reporting of the charges actually billed. \"When the balancing bills for 2023 were issued to customers, the system did not book the advances already paid correctly, so they were passed on to the City twice. In 2025 the advances paid twice were therefore credited back to AIL.\"",
+        "searched": {
+          "it": "consuntivo 2025, pp. 52, 153 e 159–163.",
+          "en": "2025 accounts, pp. 52, 153 and 159–163."
+        },
+        "computed": {
+          "it": "la tassa d'uso delle canalizzazioni ha reso 2.04 milioni contro 6.49 a preventivo (−4.45, p. 52), quasi tutto lo scarto dei ricavi della voce (−4.52). Per questo la voce, sotto il preventivo nei costi (−1.67), è sopra nel netto (+2.85).",
+          "en": "the sewer use charge brought in CHF 2.04 million against 6.49 budgeted (−4.45, p. 52), almost all of the line's revenue gap (−4.52). This is why the line, below budget on cost (−1.67), is above it net (+2.85)."
+        },
+        "short": {
+          "it": "tassa d'uso canalizzazioni: nuovo sistema di riversamento di AIL e acconti versati due volte, restituiti",
+          "en": "the sewer use charge: AIL's new way of passing it on, and advances paid twice, paid back"
+        }
+      },
+      "fn 769": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 224,
+            "it": "Come detto in precedenza, il Contributo FER (46310100) ha avuto maggiori incassi per CHF 94'586"
+          },
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 230,
+            "it": "In crescita per contro i prelievi dal fondo (CHF +376'682.20 rispetto al P2025 e CHF +297'938.20 rispetto al C2024) in particolare per la copertura delle spese per il sovvenzionamento degli abbonamenti annuali Arcobaleno."
+          },
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 215,
+            "it": "Maggiori ricavi per 29’004.55 dovuti essenzialmente ad una stima prudente dei ricavi nel preventivo 2025"
+          }
+        ],
+        "en": "\"The FER contribution (46310100) brought in CHF 94,586 more.\" \"Withdrawals from the fund rose (CHF +376,682.20 against the 2025 budget and CHF +297,938.20 against the 2024 accounts), mainly to pay for the subsidies on annual Arcobaleno passes.\" Bike sharing: \"revenue was higher by 29,004.55, mainly because revenue was estimated prudently in the 2025 budget.\"",
+        "searched": {
+          "it": "consuntivo 2025, pp. 54–55, 215, 222–230.",
+          "en": "2025 accounts, pp. 54–55, 215, 222–230."
+        },
+        "computed": {
+          "it": "i tre importi spiegano tutto lo scarto dei ricavi (+0.50 milioni): l'attribuzione alla voce è dedotta dagli importi, la Città non la indica.",
+          "en": "the three amounts account for the whole revenue gap (+0.50 million): their attribution to this line is inferred from the amounts; the City does not state it."
+        },
+        "short": {
+          "it": "contributo FER e prelievi dal fondo per gli abbonamenti Arcobaleno, attribuiti qui dagli importi",
+          "en": "the FER contribution and fund withdrawals for Arcobaleno passes, placed here by their amounts"
+        }
+      },
+      "fn 850": {
+        "status": "not_found",
+        "quotes": [],
+        "en": "",
+        "searched": {
+          "it": "consuntivo 2025, pp. 123–124, 213–217 e 239: nessun centro o commento corrisponde agli importi della voce.",
+          "en": "2025 accounts, pp. 123–124, 213–217 and 239: no centre or comment matches the line's amounts."
+        },
+        "computed": {
+          "it": "lo scarto netto (−0.76 milioni) viene dai costi (−0.73), non dai ricavi.",
+          "en": "the net gap (−0.76 million) comes from costs (−0.73), not revenue."
+        }
+      },
+      "fn 910": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 127,
+            "it": "Di seguito riportiamo i principali scostamenti dei ricavi da imposte – gruppo 40: … Sopravvenienze imposta PF e PG + CHF23.36 mio … Imposte suppletorie PF e PG + CHF 2.67 mio … Recupero imposte abbandonate PF e PG + CHF 0.87 mio … Computi globali di imposta PF e PG - CHF 2.62 mio … Imposte alla fonte PF + CHF 1.40 mio … Imposte speciali + CHF 2.27 mio"
+          },
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 58,
+            "it": "Questa significativa variazione è in gran parte giustificata da decisioni di tassazione di imprese operanti nel settore del “trading” di materie prime e dello “shipping” che hanno beneficiato di condizioni di mercato eccezionali negli anni di esercizio 2022-2024."
+          }
+        ],
+        "en": "The main deviations in tax revenue (group 40) against the 2025 budget: tax windfalls (late assessments) from individuals and companies +CHF 23.36 million; supplementary taxes +2.67; abandoned taxes recovered +0.87; global tax credits −2.62; withholding tax +1.40; special taxes +2.27. \"This large change is mostly explained by tax assessments of companies in commodity trading and shipping, which enjoyed exceptional market conditions in the financial years 2022–2024.\"",
+        "searched": {
+          "it": "consuntivo 2025, pp. 14, 38, 40, 50, 57–59 e 127.",
+          "en": "2025 accounts, pp. 14, 38, 40, 50, 57–59 and 127."
+        },
+        "computed": {
+          "it": "le voci elencate dalla Città sommano a +27.95 milioni (23.36 + 2.67 + 0.87 − 2.62 + 1.40 + 2.27), contro uno scarto dei ricavi della voce di +27.61: la differenza (−0.34) riguarda voci minori che la Città non elenca. Il gettito (258 milioni) è stato quello previsto.",
+          "en": "the items the City lists add up to +27.95 million (23.36 + 2.67 + 0.87 − 2.62 + 1.40 + 2.27), against a revenue gap on this line of +27.61: the difference (−0.34) is smaller items the City does not list. The tax yield (258 million) was as budgeted."
+        },
+        "short": {
+          "it": "sopravvenienze d'imposta (+23.36); per quelle delle imprese la Città cita il trading e lo shipping",
+          "en": "late tax assessments (+23.36); for companies, the City points to trading and shipping"
+        }
+      },
+      "fn 961": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 128,
+            "it": "Alle entrate – gruppo 44 “ricavi finanziari” - segnaliamo in particolare i maggiori introiti per piazzamenti di liquidità a breve termine (CHF +937'333.33 rispetto al P2025), finalizzati alla parziale copertura degli interessi generati dall’emissione anticipata di un bond nel mese di novembre 2024"
+          },
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 127,
+            "it": "In ascesa gli interessi di mora su crediti d’imposta – gruppo 44 “ricavi finanziari” (CHF +686'769.84 rispetto al P2025"
+          }
+        ],
+        "en": "\"On the revenue side, group 44 'financial revenue', we note in particular higher income from short-term cash placements (CHF +937,333.33 against the 2025 budget), meant to partly cover the interest on a bond issued early, in November 2024.\" \"Default interest on tax receivables rose (CHF +686,769.84 against the 2025 budget).\"",
+        "searched": {
+          "it": "consuntivo 2025, pp. 14, 53, 127 e 128.",
+          "en": "2025 accounts, pp. 14, 53, 127 and 128."
+        },
+        "computed": {
+          "it": "le due voci commentate spiegano 1.62 dei 2.02 milioni di ricavi in più; il resto non è commentato.",
+          "en": "the two items commented on explain 1.62 of the 2.02 million of extra revenue; the rest is not commented on."
+        },
+        "short": {
+          "it": "più ricavi da liquidità a breve termine e interessi di mora sulle imposte",
+          "en": "more income from short-term cash and default interest on taxes"
+        }
+      },
+      "fn 969": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 53,
+            "it": "44430000 Rivalutazioni di immobili dei BP 10 837 401.00 10 837 401.00 Trasferimento dei mappali ex Casa anziani Castagneto dai beni amministrativi ai beni patrimoniali e conseguente rivalutazione secondo i criteri MCA2."
+          }
+        ],
+        "en": "Account 44430000, revaluation of financial-asset property, CHF 10,837,401.00, not budgeted: \"the plots of the former Castagneto care home were moved from administrative to financial assets and then revalued under the MCA2 rules.\"",
+        "searched": {
+          "it": "consuntivo 2025, pp. 14, 53 e 129–130.",
+          "en": "2025 accounts, pp. 14, 53 and 129–130."
+        },
+        "computed": {
+          "it": "è una rivalutazione contabile, non un incasso: 10.84 dei 10.85 milioni di ricavi della voce.",
+          "en": "it is a book revaluation, not cash received: 10.84 of the line's 10.85 million of revenue."
+        },
+        "short": {
+          "it": "rivalutazione contabile dei mappali ex Casa anziani Castagneto, non un incasso",
+          "en": "a book revaluation of the former Castagneto care home plots, not cash"
+        }
+      },
+      "fn 970": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 224,
+            "it": "si segnala il mancato incasso dei CHF 70'000 per la ridistribuzione della tassa sul CO2: a partire dal 2025, i gestori con impegno di riduzione a livello federale sono esentati dalla tassa sul CO 2 ed esclusi dalla relativa ridistribuzione."
+          }
+        ],
+        "en": "\"We note that the CHF 70,000 from the redistribution of the CO2 levy was not received: from 2025, operators with a reduction commitment at federal level are exempt from the CO2 levy and excluded from its redistribution.\" The redistribution was postponed to 2026.",
+        "searched": {
+          "it": "consuntivo 2025, pp. 54–55, 224, 310 e 345.",
+          "en": "2025 accounts, pp. 54–55, 224, 310 and 345."
+        }
+      },
+      "org 1214": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 96,
+            "it": "La voce spese di trasferimento, scostamento CHF +80'667.70 (+8.45%), deve essere letta unitamente alla voce Ricavi CHF +344'465.82 (+16.87%); a fronte, infatti, di maggiori entrate per il rilascio di documenti (Carte di Identità e Passaporti) vi è stato contestualmente un maggiore importo da riversare."
+          }
+        ],
+        "en": "\"Transfer spending, gap CHF +80,667.70 (+8.45%), has to be read together with revenue, CHF +344,465.82 (+16.87%): higher income from issuing documents (identity cards and passports) came with a larger amount to pass on.\"",
+        "searched": {
+          "it": "consuntivo 2025, pp. 52 e 96.",
+          "en": "2025 accounts, pp. 52 and 96."
+        }
+      },
+      "org 1231": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 116,
+            "it": "La variazione del 18.38% alla voce Regalie e concessioni (41) è riconducibile al meccanismo contabile legato alla Convenzione tra la Città di Lugano e la Società Generale di Affissione (SGA)."
+          }
+        ],
+        "en": "\"The 18.38% change in royalties and concessions (41) comes from the accounting mechanism of the agreement between the City of Lugano and the Società Generale di Affissione (SGA)\": the services are invoiced both ways, so cost and revenue rise together.",
+        "searched": {
+          "it": "consuntivo 2025, pp. 51 e 116.",
+          "en": "2025 accounts, pp. 51 and 116."
+        }
+      },
+      "org 2010": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 127,
+            "it": "Di seguito riportiamo i principali scostamenti dei ricavi da imposte – gruppo 40: … Sopravvenienze imposta PF e PG + CHF23.36 mio … Imposte suppletorie PF e PG + CHF 2.67 mio … Recupero imposte abbandonate PF e PG + CHF 0.87 mio … Computi globali di imposta PF e PG - CHF 2.62 mio … Imposte alla fonte PF + CHF 1.40 mio … Imposte speciali + CHF 2.27 mio"
+          },
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 58,
+            "it": "Questa significativa variazione è in gran parte giustificata da decisioni di tassazione di imprese operanti nel settore del “trading” di materie prime e dello “shipping” che hanno beneficiato di condizioni di mercato eccezionali negli anni di esercizio 2022-2024."
+          }
+        ],
+        "en": "The main deviations in tax revenue (group 40) against the 2025 budget: tax windfalls (late assessments) from individuals and companies +CHF 23.36 million; supplementary taxes +2.67; abandoned taxes recovered +0.87; global tax credits −2.62; withholding tax +1.40; special taxes +2.27. \"This large change is mostly explained by tax assessments of companies in commodity trading and shipping, which enjoyed exceptional market conditions in the financial years 2022–2024.\" Default interest on tax receivables also rose, +CHF 686,769.84 (p. 127).",
+        "searched": {
+          "it": "consuntivo 2025, pp. 14, 50, 57–59 e 127.",
+          "en": "2025 accounts, pp. 14, 50, 57–59 and 127."
+        },
+        "computed": {
+          "it": "le voci elencate (+27.95 milioni), gli interessi di mora (+0.69) e il contributo cantonale (+0.14, p. 127) sommano a +28.78, contro uno scarto dei ricavi del centro di +28.44: la differenza (−0.34) non è commentata. I ricavi qui sono senza il gettito di 258 milioni, come nella tabella per dicastero (p. 40).",
+          "en": "the listed items (+27.95 million), default interest (+0.69) and the cantonal contribution (+0.14, p. 127) add up to +28.78, against a revenue gap for the centre of +28.44: the difference (−0.34) is not commented on. Revenue here excludes the 258 million tax yield, as in the department table (p. 40)."
+        },
+        "short": {
+          "it": "sopravvenienze d'imposta (+23.36); per quelle delle imprese la Città cita il trading e lo shipping",
+          "en": "late tax assessments (+23.36); for companies, the City points to trading and shipping"
+        }
+      },
+      "org 2020": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 128,
+            "it": "Alle entrate – gruppo 44 “ricavi finanziari” - segnaliamo in particolare i maggiori introiti per piazzamenti di liquidità a breve termine (CHF +937'333.33 rispetto al P2025), finalizzati alla parziale copertura degli interessi generati dall’emissione anticipata di un bond nel mese di novembre 2024"
+          }
+        ],
+        "en": "\"On the revenue side, group 44 'financial revenue', we note in particular higher income from short-term cash placements (CHF +937,333.33 against the 2025 budget), meant to partly cover the interest on a bond issued early, in November 2024.\"",
+        "searched": {
+          "it": "consuntivo 2025, pp. 14, 53 e 128.",
+          "en": "2025 accounts, pp. 14, 53 and 128."
+        },
+        "computed": {
+          "it": "la voce commentata spiega 0.94 dei 1.34 milioni di ricavi in più; il resto non è commentato.",
+          "en": "the item commented on explains 0.94 of the 1.34 million of extra revenue; the rest is not commented on."
+        },
+        "short": {
+          "it": "più ricavi da liquidità a breve termine",
+          "en": "more income from short-term cash"
+        }
+      },
+      "org 2023": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 130,
+            "it": "Ai ricavi segnaliamo l’importante variazione rispetto al P2025 del gruppo 44 “ricavi finanziari”, derivante dal trasferimento dai beni amministrativi ai beni patrimoniali dell’ex Casa anziani Castagneto (MM 11885, Ris. C.C. 30.06.2025), che ne ha comportato la rivalutazione"
+          }
+        ],
+        "en": "\"On the revenue side we note the large change against the 2025 budget in group 44 'financial revenue', from moving the former Castagneto care home from administrative to financial assets (MM 11885, Council resolution 30.06.2025), which led to its revaluation\" (CHF 10.8 million).",
+        "searched": {
+          "it": "consuntivo 2025, pp. 14, 53 e 129–130.",
+          "en": "2025 accounts, pp. 14, 53 and 129–130."
+        },
+        "computed": {
+          "it": "la rivalutazione (10.84 milioni) è contabile, non un incasso; i costi del centro salgono soprattutto per il delcredere di 4.16 milioni (vedi il «Perché?» dei costi).",
+          "en": "the revaluation (10.84 million) is a book entry, not cash; the centre's costs rise mainly because of the 4.16 million allowance for doubtful receivables (see the cost \"Why?\")."
+        },
+        "short": {
+          "it": "rivalutazione contabile ex Casa anziani Castagneto (10.84 di ricavi), in parte compensata dal delcredere (4.16 di costi)",
+          "en": "a book revaluation of the former Castagneto care home (10.84 of revenue), partly offset by the allowance for doubtful receivables (4.16 of cost)"
+        }
+      },
+      "org 4011": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 163,
+            "it": "42400300 “Tassa d’uso canalizzazioni” – La minor entrata di oltre CHF 4.4 milioni, è dovuta alle motivazioni riportate di seguito. Nel 2024 si è passati da un sistema di riversamento delle tasse di canalizzazione da parte di AIL alla Città basato su acconti e conguagli, ad un sistema di rendicontazione trimestrale"
+          },
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 163,
+            "it": "Al momento dell'emissione dei conguagli ai clienti relativi all'anno 2023, il sistema non ha gestito correttamente l'attribuzione contabile degli acconti versati, ciò che ne ha generato un doppio riversamento alla Città. Nel 2025 si è quindi proceduto al riaccredito ad AIL degli acconti versati in doppio."
+          }
+        ],
+        "en": "Sewer use charge (account 42400300): \"the shortfall of more than CHF 4.4 million\" has these causes. In 2024 AIL moved from passing the sewer charges on to the City through advances and balancing payments to quarterly reporting of the charges actually billed. \"When the balancing bills for 2023 were issued to customers, the system did not book the advances already paid correctly, so they were passed on to the City twice. In 2025 the advances paid twice were therefore credited back to AIL.\"",
+        "searched": {
+          "it": "consuntivo 2025, pp. 52, 153 e 159–163.",
+          "en": "2025 accounts, pp. 52, 153 and 159–163."
+        },
+        "short": {
+          "it": "tassa d'uso canalizzazioni: nuovo sistema di riversamento di AIL e acconti versati due volte, restituiti",
+          "en": "the sewer use charge: AIL's new way of passing it on, and advances paid twice, paid back"
+        }
+      },
+      "org 6211": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 215,
+            "it": "Maggiori ricavi per 29’004.55 dovuti essenzialmente ad una stima prudente dei ricavi nel preventivo 2025"
+          }
+        ],
+        "en": "\"Revenue was higher by 29,004.55, mainly because revenue was estimated prudently in the 2025 budget.\"",
+        "searched": {
+          "it": "consuntivo 2025, p. 215.",
+          "en": "2025 accounts, p. 215."
+        }
+      },
+      "org 7910": {
+        "status": "quote",
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 230,
+            "it": "In crescita per contro i prelievi dal fondo (CHF +376'682.20 rispetto al P2025 e CHF +297'938.20 rispetto al C2024) in particolare per la copertura delle spese per il sovvenzionamento degli abbonamenti annuali Arcobaleno."
+          }
+        ],
+        "en": "\"Withdrawals from the fund rose (CHF +376,682.20 against the 2025 budget and CHF +297,938.20 against the 2024 accounts), mainly to pay for the subsidies on annual Arcobaleno passes.\"",
+        "searched": {
+          "it": "consuntivo 2025, pp. 54 e 228–230.",
+          "en": "2025 accounts, pp. 54 and 228–230."
+        }
+      }
+    }
+  },
+  "mandatedAndConsortiumConstraints": {
+    "_about": "Lines whose 2025 amount is set outside the Municipio, as the cited documents say: by the Canton (kind 'cantonal') or by a consortium of municipalities in which the City has a share of votes and costs (kind 'consortium'). A line is tagged only when the cited accounts make up at least 90% of its actual spending (checked by npm run site) and every quote and account amount is printed on its page (npm run verify, check 17). Gathered with an AI assistant; every quote and amount is checked against its page. Lines not listed are not shown as set elsewhere: the City does not publish its spending by legal basis (missing data #2).",
+    "groups": [
+      {
+        "lines": [
+          "512",
+          "522",
+          "532"
+        ],
+        "accounts": [
+          {
+            "name": "36310000 Cantone: AVS, AI, PC e CM (oneri sociali)",
+            "chf": 39005575.3,
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 202
+          }
+        ],
+        "basis": {
+          "it": "Contributo al Cantone per AVS, AI, prestazioni complementari e casse malati: il Cantone lo calcola come percentuale del gettito cantonale della Città (9% per Lugano nel 2025). Le voci 512, 522 e 532 insieme sono questo conto, al centesimo.",
+          "en": "Contribution to the Canton for old-age and disability insurance, supplementary benefits and health insurance: the Canton calculates it as a percentage of the City's cantonal tax yield (9% for Lugano in 2025). Lines 512, 522 and 532 together are this account, to the centime."
+        },
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 202,
+            "it": "Per quanto attiene a questo importante contributo cantonale, ricordiamo come lo stesso, di carattere perequativo, si basa su una percentuale rapportata al gettito cantonale base al netto del livellamento, percentuale che per Lugano si fissa alla quota massima del 9%."
+          }
+        ],
+        "kind": "cantonal"
+      },
+      {
+        "lines": [
+          "930"
+        ],
+        "accounts": [
+          {
+            "name": "36227000 Contributo al fondo di livellamento della potenzialità fiscale",
+            "chf": 31584086,
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 136
+          }
+        ],
+        "basis": {
+          "it": "Contributo al fondo cantonale di livellamento della potenzialità fiscale, ricalcolato dalla Sezione degli enti locali. Una parte dello scarto 2025, 1.5 milioni, viene però da una scelta della Città: non prelevare dal proprio fondo di stabilizzazione, come previsto a preventivo.",
+          "en": "Contribution to the cantonal fund that levels out tax capacity, recalculated by the cantonal Local Authorities Section. Part of the 2025 gap, CHF 1.5 million, comes from a choice of the City, though: not to draw on its own stabilisation fund, as the budget had planned."
+        },
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 136,
+            "it": "L'importante aumento sia rispetto al P2025 che al C2024, non riguarda solo il contributo ricalcolato dalla SEL in base ai nuovi dati (C2025 CHF +884'086.--); concretamente in sede di consuntivo 2025 (come già avvenuto nel 2024), non si è ritenuto necessario effettuare nessun prelievo dal fondo di stabilizzazione, come invece era stato previsto in sede di Preventivo 2025 per un importo di CHF 1'500'000.--."
+          }
+        ],
+        "kind": "cantonal"
+      },
+      {
+        "lines": [
+          "412"
+        ],
+        "accounts": [
+          {
+            "name": "36321000 Finanziamento delle case per anziani",
+            "chf": 39171750.39,
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 203
+          }
+        ],
+        "basis": {
+          "it": "Contributo prelevato dal Cantone per gli anziani domiciliati a Lugano negli istituti riconosciuti: le giornate di presenza per il costo unitario fissato dal Cantone, più una percentuale del gettito cantonale. Il Cantone fissa le tariffe; il volume dipende dalle giornate dei residenti.",
+          "en": "Contribution the Canton levies for elderly Lugano residents in recognised care homes: days of residence times the unit cost the Canton sets, plus a percentage of the cantonal tax yield. The Canton sets the rates; the volume depends on residents' days."
+        },
+        "quotes": [
+          {
+            "file": "sources/city-preventivo-2027-messaggio.pdf",
+            "page": 153,
+            "it": "L'ammontare del contributo prelevato dal Cantone per gli anziani ospiti domiciliati nel Comune, in istituti riconosciuti dal Cantone, è determinato con l'ausilio di quattro distinte chiavi: l'ammontare complessivo delle giornate di presenza nelle nostre strutture, moltiplicato per il costo unitario stabilito per giornata degli ospiti."
+          },
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 203,
+            "it": "vi è una % da contrapporre al gettito cantonale base, stabilita a fronte del fabbisogno necessario alla copertura dei costi totali delle case anziani a livello cantonale."
+          }
+        ],
+        "kind": "cantonal"
+      },
+      {
+        "lines": [
+          "421"
+        ],
+        "accounts": [
+          {
+            "name": "36321030 + 36321040 Servizi d'appoggio e aiuto domiciliare (SPITEX)",
+            "chf": 19387931.25,
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 203
+          }
+        ],
+        "basis": {
+          "it": "Contributi cantonali per l'assistenza e cura a domicilio (SPITEX): una percentuale del gettito cantonale fissata ogni anno. Il resto della voce, circa il 9%, non è commentato.",
+          "en": "Cantonal contributions for home care (SPITEX): a percentage of the cantonal tax yield set every year. The rest of the line, about 9%, is not commented on."
+        },
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 203,
+            "it": "Questi conti conglobano i contributi cantonali (ex Spitex) SACD, OACD, infermieri indipendenti, servizi d'appoggio. Alla base di questo contributo vi è una % da contrapporre al gettito cantonale base."
+          }
+        ],
+        "kind": "cantonal"
+      },
+      {
+        "kind": "consortium",
+        "lines": [
+          "162"
+        ],
+        "accounts": [
+          {
+            "name": "36121300 Consorzio Protezione Civile Lugano Città",
+            "chf": 1962062.43,
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 47
+          }
+        ],
+        "basis": {
+          "it": "Consorzio Protezione Civile Regione di Lugano Città: 15 comuni. La Città vi ha 18 voti e ne paga il 65.638% delle spese, in base alla popolazione residente: l'importo lo decide il consorzio, non il solo Municipio.",
+          "en": "Civil protection consortium of the Lugano City region: 15 municipalities. The City has 18 votes and pays 65.638% of its costs, by resident population: the amount is decided by the consortium, not by the Municipio alone."
+        },
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 33,
+            "it": "Consorzio Protezione Civile Regione di Lugano Città Legge sul consorziamento dei Comuni del 22 febbraio 2010"
+          },
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 33,
+            "it": "15 Comuni 18 In base alla popolazione residente permanente in %"
+          }
+        ]
+      },
+      {
+        "kind": "consortium",
+        "lines": [
+          "422"
+        ],
+        "accounts": [
+          {
+            "name": "36140000 Contributo Croce Verde",
+            "chf": 1236844.55,
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 47
+          }
+        ],
+        "basis": {
+          "it": "Croce Verde Lugano: servizio ambulanze per 46 comuni, nel quale la Città ha 63 voti; le spese sono ripartite per abitante. Il resto della voce, 0.02 milioni, va alle società di salvataggio.",
+          "en": "Croce Verde Lugano: ambulance service for 46 municipalities, in which the City has 63 votes; costs are shared per resident. The rest of the line, CHF 0.02 million, goes to rescue societies."
+        },
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 33,
+            "it": "Croce Verde Lugano Regolamento della Legge sul servizio pre-ospedaliero di soccorso e trasporto sanitatio Servizio ambulanze e servizio Medico Dentario 46 Comuni 63 Popolazione residente permanente x pro capite Ripartito ai Comuni"
+          }
+        ]
+      },
+      {
+        "kind": "consortium",
+        "lines": [
+          "741"
+        ],
+        "accounts": [
+          {
+            "name": "36121200 Consorzio arginature Pian Scairolo e Collina (CMAPS)",
+            "chf": 258060.69,
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 47
+          },
+          {
+            "name": "36121202 Consorzio arginature Valle del Cassarate e Golfo di Lugano (CVC)",
+            "chf": 967228.59,
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 47
+          },
+          {
+            "name": "36121203 Consorzio sistemazione Vedeggio Camignolo (CSV)",
+            "chf": 30097.55,
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 47
+          },
+          {
+            "name": "36121204 Consorzio arginature Basso Ceresio",
+            "chf": 4000,
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 47
+          },
+          {
+            "name": "36121205 Consorzio arginature Basso Vedeggio (CMABV)",
+            "chf": 86155.75,
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 47
+          }
+        ],
+        "basis": {
+          "it": "Cinque consorzi per le opere di arginatura (Valle del Cassarate e Golfo di Lugano, Pian Scairolo e Collina, Vedeggio, Basso Ceresio, Basso Vedeggio), nei quali la Città paga dal 2.00% al 50.26% delle spese.",
+          "en": "Five consortia for river embankment works (Cassarate valley and Gulf of Lugano, Pian Scairolo and Collina, Vedeggio, Basso Ceresio, Basso Vedeggio), in which the City pays from 2.00% to 50.26% of the costs."
+        },
+        "quotes": [
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 33,
+            "it": "Valle del Cassarate e Golfo di Lugano (CVC) Legge sui Consorzi del 21.07.1913"
+          },
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 33,
+            "it": "9 Comuni e 8 Altri Enti 10 50.26% Ripartito ai Comuni"
+          },
+          {
+            "file": "sources/city-consuntivo-2025-messaggio.pdf",
+            "page": 33,
+            "it": "Consorzio di manutenzione opere di arginatura del Pian Scairolo e Collina (CMAPS) Legge sui Consorzi del 21.07.1913"
+          }
+        ]
+      }
+    ]
   }
 }

@@ -23,6 +23,8 @@ const dicasteri = readJson("catalog/dicasteri.json");
 const personale = readJson("catalog/personale.json");
 const tax = readJson("docs/data/tax.json");
 const missingRaw = readJson("src/missing.json");
+const perche = readJson("src/perche.json");
+const vincoli = readJson("src/vincoli.json");
 
 // Metadata enrichment for the 7 documented data gaps in src/missing.json.
 // Contains zero invented figures; only structured fields, release windows
@@ -268,6 +270,8 @@ const catalogExport = {
     tempCount: Array.isArray(personale.temp) ? personale.temp.length : 0,
     nature: personale.nature ?? null,
   },
+  reasonsForLargeGaps: perche,
+  mandatedAndConsortiumConstraints: vincoli,
 };
 
 const gapsExport = {
@@ -374,6 +378,8 @@ const schemaExport = {
       },
     },
     indicators: { type: "array" },
+    reasonsForLargeGaps: { type: "object" },
+    mandatedAndConsortiumConstraints: { type: "object" },
     items: { type: "array", items: { $ref: "#/$defs/gapItem" } },
   },
 };
@@ -388,7 +394,7 @@ const llmsTxt = `# Stato finanziario di Lugano
 - Archived PDFs/spreadsheets in \`sources/\`: remain under their publishers' terms.
 
 ## Machine-Readable Endpoints (static, no auth, no rate limits)
-- [data/agent/catalog.json](data/agent/catalog.json): ${spendingLines.length} spending lines (2025 budget vs. actual, gap, revenue, page citations), ${starsData.stars.length} sourced indicators (contracts, investment pipeline, unspent credits, economy, taxes, schools, transport, safety, health, culture, social), department summaries, and staff counts.
+- [data/agent/catalog.json](data/agent/catalog.json): ${spendingLines.length} spending lines (2025 budget vs. actual, gap, revenue, page citations), ${starsData.stars.length} sourced indicators (contracts, investment pipeline, unspent credits, assets to sell, real estate, economy, taxes, schools, transport, safety, health, culture, social), City explanations for large gaps (\`reasonsForLargeGaps\`), cantonal/consortium constraints (\`mandatedAndConsortiumConstraints\`), department summaries, and staff counts.
 - [data/agent/gaps.json](data/agent/gaps.json): ${missingRaw.length} documented structural data gaps with holders, missing field identifiers, expected release windows, commercial/decision relevance, and IT/EN FOI request templates.
 - [data/agent/schema.json](data/agent/schema.json): JSON Schema (draft 2020-12) for the agent data contract.
 - [data/tax.json](data/tax.json): Municipal tax allocation model, tax multipliers, and net-cost shares across lines.
@@ -399,11 +405,15 @@ const llmsTxt = `# Stato finanziario di Lugano
 - Tone: factual and non-judgmental. Check original archived sources before relying on a figure for legal or financial decisions.
 
 ## Local Explorer CLI (zero dependencies)
-Run from the repository root:
+Run from the repository root (add \`--json\` for machine-readable output):
 - \`node tools/explore.mjs summary --json\`
 - \`node tools/explore.mjs lines --over --sort gap --limit 10 --json\`
 - \`node tools/explore.mjs contracts --json\`
 - \`node tools/explore.mjs investments --json\`
+- \`node tools/explore.mjs real-estate --json\`
+- \`node tools/explore.mjs business --json\`
+- \`node tools/explore.mjs tax 4000 --json\`
+- \`node tools/explore.mjs brief --json\`
 - \`node tools/explore.mjs search "edilizi" --json\`
 - \`node tools/explore.mjs gaps --json\`
 

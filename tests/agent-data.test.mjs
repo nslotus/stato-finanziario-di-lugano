@@ -20,10 +20,14 @@ test("agent exports match catalog and missing.json counts", () => {
   const funzioni = readJson("catalog/funzioni.json");
   const stars = readJson("catalog/stars.json");
   const missing = readJson("src/missing.json");
+  const perche = readJson("src/perche.json");
+  const vincoli = readJson("src/vincoli.json");
 
   assert.equal(catalog.project, "stato-finanziario-di-lugano");
   assert.equal(catalog.spendingLines2025.items.length, funzioni.lines25.length);
   assert.equal(catalog.indicators.length, stars.stars.length);
+  assert.equal(Object.keys(catalog.reasonsForLargeGaps.lines).length, Object.keys(perche.lines).length);
+  assert.equal(Object.keys(catalog.mandatedAndConsortiumConstraints.groups).length, Object.keys(vincoli.groups).length);
   assert.equal(gaps.items.length, missing.length);
   assert.ok(schema.$schema.includes("json-schema.org"));
   for (const g of gaps.items) {
@@ -50,12 +54,16 @@ test("llms.txt links resolve to existing files in docs/", () => {
   }
 });
 
-test("explorer CLI emits valid JSON for summary, contracts, investments, and gaps", () => {
+test("explorer CLI emits valid JSON for all workflow commands", () => {
   for (const argv of [
     ["tools/explore.mjs", "summary", "--json"],
     ["tools/explore.mjs", "lines", "--over", "--limit", "5", "--json"],
     ["tools/explore.mjs", "contracts", "--json"],
     ["tools/explore.mjs", "investments", "--json"],
+    ["tools/explore.mjs", "real-estate", "--json"],
+    ["tools/explore.mjs", "business", "--json"],
+    ["tools/explore.mjs", "tax", "4000", "--json"],
+    ["tools/explore.mjs", "brief", "--limit", "5", "--json"],
     ["tools/explore.mjs", "gaps", "--issue", "6", "--json"],
   ]) {
     const out = execFileSync(process.execPath, argv, { cwd: ROOT, encoding: "utf8" });
