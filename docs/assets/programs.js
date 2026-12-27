@@ -18,6 +18,7 @@
       all: "Tutti",
       aud: {
         residents: "Residenti",
+        seniors: "Anziani",
         businesses: "Imprese",
         job_seekers: "In cerca di lavoro",
         students: "Studenti",
@@ -65,6 +66,7 @@
       all: "All",
       aud: {
         residents: "Residents",
+        seniors: "Seniors",
         businesses: "Businesses",
         job_seekers: "Job seekers",
         students: "Students",
@@ -114,7 +116,7 @@
 
   function renderChips() {
     const t = T[lang];
-    const keys = ["all", "residents", "businesses", "job_seekers", "students", "nonprofits"];
+    const keys = ["all", "residents", "seniors", "businesses", "job_seekers", "students", "nonprofits"];
     byId("pg-aud").innerHTML = keys
       .map((k) => `<button type="button" class="pg-chip" data-aud="${k}" aria-pressed="${audience === k}">${esc(k === "all" ? t.all : t.aud[k])}</button>`)
       .join("");

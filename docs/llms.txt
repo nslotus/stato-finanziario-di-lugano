@@ -12,7 +12,7 @@
 - [data/agent/gaps.json](data/agent/gaps.json): 7 documented structural data gaps with holders, missing field identifiers, expected release windows, commercial/decision relevance, and IT/EN FOI request templates.
 - [data/agent/calendar.json](data/agent/calendar.json): Upcoming budget, accounts, and statistical release milestones derived from `FUTURE_REMINDER.md`.
 - [calendar.ics](calendar.ics): Subscribable RFC 5545 iCalendar feed with built-in alarm reminders (zero accounts, zero tracking).
-- [data/agent/programs.json](data/agent/programs.json): 24 repo-verified public programs, subsidies, training services, and initiatives linked to official `.ch` URLs and budget lines.
+- [data/agent/programs.json](data/agent/programs.json): 29 repo-verified public programs, subsidies, training services, and initiatives linked to official `.ch` URLs and budget lines.
 - [programs.html](programs.html): Interactive bilingual browser view of the verified programs and the 7 documented data gaps (with FOI/LTrasp drafts).
 - [data/agent/schema.json](data/agent/schema.json): JSON Schema (draft 2020-12) for the agent data contract.
 - [data/tax.js](data/tax.js): Municipal tax allocation model, tax multipliers, and net-cost shares across lines (`window.TAX`).

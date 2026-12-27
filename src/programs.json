@@ -180,7 +180,7 @@
       "en": "Supplementary benefits to AVS/AI pensions (PC) and helplessness allowance (AGI)"
     },
     "category": "subsidy",
-    "eligibility": ["residents"],
+    "eligibility": ["residents", "seniors"],
     "linkedIndicator": "sociale.pc",
     "linkedLine": "522",
     "status": "check_official_source",
@@ -351,5 +351,80 @@
     "applicationUrl": "https://www.innosuisse.admin.ch/en/start-up-innovation-projects",
     "officialUrl": "https://www.innosuisse.admin.ch/en/start-up-innovation-projects",
     "sourceNote": "Swiss Innovation Agency (federal non-dilutive startup funding); verified HTTP 200."
+  },
+  {
+    "id": "lugano-arcobaleno-senior-subsidy",
+    "title": {
+      "it": "Sovvenzione comunale abbonamento annuale Arcobaleno (64+/65+)",
+      "en": "Lugano municipal subsidy for annual Arcobaleno pass (64+/65+)"
+    },
+    "category": "subsidy",
+    "eligibility": ["seniors", "residents"],
+    "linkedIndicator": "trasporti.pubblico",
+    "linkedLine": null,
+    "status": "check_official_source",
+    "applicationUrl": "https://www.lugano.ch/vivere-lugano/muoversi-lugano/biglietti-offerte/arcobaleno/",
+    "officialUrl": "https://www.lugano.ch/vivere-lugano/muoversi-lugano/biglietti-offerte/arcobaleno/",
+    "sourceNote": "City of Lugano Arcobaleno offers page (subsidies for domiciled women 64+ / men 65+); verified live redirect."
+  },
+  {
+    "id": "ti-senior-license-surrender-voucher",
+    "title": {
+      "it": "Trasporto pubblico e terza età (buoni FFS/Arcobaleno per rinuncia alla patente)",
+      "en": "Public transport & seniors (SBB/Arcobaleno vouchers for returning driver's license)"
+    },
+    "category": "subsidy",
+    "eligibility": ["seniors"],
+    "linkedIndicator": "trasporti.pubblico",
+    "linkedLine": null,
+    "status": "check_official_source",
+    "applicationUrl": "https://www4.ti.ch/di/strade-sicure/trasporti-pubblici/trasporto-pubblico-e-terza-eta",
+    "officialUrl": "https://www4.ti.ch/di/strade-sicure/trasporti-pubblici/trasporto-pubblico-e-terza-eta",
+    "sourceNote": "Canton Ticino Dipartimento delle istituzioni initiative; verified live redirect."
+  },
+  {
+    "id": "lugano-seniors-guide",
+    "title": {
+      "it": "Guida ai servizi per gli anziani (Città di Lugano)",
+      "en": "Seniors services guide (City of Lugano)"
+    },
+    "category": "other",
+    "eligibility": ["seniors", "residents"],
+    "linkedIndicator": "sociale.spesa",
+    "linkedLine": null,
+    "status": "check_official_source",
+    "applicationUrl": "https://www.lugano.ch/temi-servizi/sociale/anziani/guida-servizi-anziani/",
+    "officialUrl": "https://www.lugano.ch/temi-servizi/sociale/anziani/guida-servizi-anziani/",
+    "sourceNote": "City of Lugano official guide covering financial aid, home care, mobility, and activities; verified live redirect."
+  },
+  {
+    "id": "atte-uni3-lifelong-learning",
+    "title": {
+      "it": "UNI3 — Università della Terza Età (ATTE Ticino)",
+      "en": "UNI3 — University of the Third Age (ATTE Ticino)"
+    },
+    "category": "training",
+    "eligibility": ["seniors", "residents"],
+    "linkedIndicator": "cultura.spesa",
+    "linkedLine": null,
+    "status": "check_official_source",
+    "applicationUrl": "https://atte.ch/uni3",
+    "officialUrl": "https://atte.ch/uni3",
+    "sourceNote": "Open lectures, seminars, and cultural excursions across Ticino (no exams); verified live redirect."
+  },
+  {
+    "id": "atte-luganese-courses",
+    "title": {
+      "it": "ATTE Sezione Luganese (corsi digitali, lingue, memoria e movimento)",
+      "en": "ATTE Lugano section (digital help desk, languages, memory & fitness courses)"
+    },
+    "category": "training",
+    "eligibility": ["seniors", "residents"],
+    "linkedIndicator": "sociale.spesa",
+    "linkedLine": null,
+    "status": "check_official_source",
+    "applicationUrl": "https://atte.ch/luganese",
+    "officialUrl": "https://atte.ch/luganese",
+    "sourceNote": "ATTE regional centre in Lugano (Via Beltramina 20A); verified live redirect."
   }
 ]
