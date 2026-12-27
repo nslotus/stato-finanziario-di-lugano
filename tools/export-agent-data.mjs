@@ -8,6 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
@@ -494,6 +495,15 @@ const opportunities = OPPORTUNITY_IDS.map((id) => {
 }).filter(Boolean);
 const agentUiJs = `window.AGENT_UI = ${JSON.stringify({ sourcesAsOf: starsData.sourcesAsOf ?? null, programs: programsExport.items, gaps: gapsExport.items, opportunities })};\n`;
 writeFile("docs/data/agent-ui.js", agentUiJs);
+// Stamp deterministic content-hash cache-buster in docs/programs.html so mobile browsers always fetch fresh data after a deploy.
+const agentUiHash = crypto.createHash("sha256").update(agentUiJs).digest("hex").slice(0, 8);
+const progHtmlPath = path.join(ROOT, "docs/programs.html");
+const progHtml = fs.readFileSync(progHtmlPath, "utf8");
+const progHtmlUpdated = progHtml.replace(
+  /<script src="data\/agent-ui\.js(?:\?v=[0-9a-f]+)?"><\/script>/,
+  `<script src="data/agent-ui.js?v=${agentUiHash}"></script>`
+);
+if (progHtmlUpdated !== progHtml) fs.writeFileSync(progHtmlPath, progHtmlUpdated, "utf8");
 writeFile("docs/llms.txt", llmsTxt);
 execFileSync(process.execPath, [path.join(ROOT, "tools/build-calendar.mjs")], { cwd: ROOT, stdio: "inherit" });
 
