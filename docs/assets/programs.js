@@ -9,7 +9,10 @@
       title: "Programmi pubblici e lacune dei dati",
       lede: "Iniziative, formazione e sostegni citati nei documenti archiviati della Città di Lugano, e le 7 lacune ancora da pubblicare.",
       tabProg: "Programmi",
+      tabOpp: "Opportunità e dati",
       tabGaps: "Lacune dei dati (7)",
+      oppIntro: "Quadro sintetico per fornitori, imprese, investitori immobiliari e residenti: commesse pubbliche, investimenti pianificati, 22 beni da vendere, debito e indicatori fiscali. Ogni valore proviene dai documenti archiviati.",
+      applyPortal: "Portale / Domanda",
       search: "Cercate per nome, categoria o voce…",
       all: "Tutti",
       aud: {
@@ -52,7 +55,10 @@
       title: "Public programs and data gaps",
       lede: "Initiatives, training, and support cited in Lugano's archived public documents, plus the 7 gaps not yet published.",
       tabProg: "Programs",
+      tabOpp: "Opportunities & data",
       tabGaps: "Data gaps (7)",
+      oppIntro: "Snapshot for suppliers, businesses, real-estate investors, and residents: public contracts, planned investments, 22 assets to sell, debt, and tax indicators. Every value comes from archived documents.",
+      applyPortal: "Portal / Apply",
       search: "Search by name, category, or budget line…",
       all: "All",
       aud: {
@@ -93,11 +99,12 @@
   };
 
   let lang = (location.hash.includes("en") ? "en" : "it");
-  let tab = location.hash.startsWith("#gaps") ? "gaps" : "prog";
+  let tab = location.hash.startsWith("#gaps") ? "gaps" : location.hash.startsWith("#opp") ? "opp" : "prog";
   let audience = "all";
   let query = "";
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmt = (v) => (typeof v === "number" && Number.isFinite(v) ? v.toLocaleString("de-CH", { maximumFractionDigits: Math.abs(v) >= 100 ? 1 : 2 }) : "—");
   const L = (v) => (typeof v === "string" ? v : v && typeof v === "object" ? v[lang] || v.it || v.en || "" : "");
   const fold = (s) => String(s ?? "").normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
   const byId = (id) => document.getElementById(id);
@@ -137,7 +144,10 @@
               <h2>${esc(L(p.title))}</h2>
               <div class="pg-tags">${tags}</div>
               <p class="small pg-status">${esc(t.statusCheck)}</p>
-              ${p.officialUrl ? `<a class="pg-link" href="${esc(p.officialUrl)}" target="_blank" rel="noopener">${esc(t.openSrc)} ↗</a>` : ""}
+              <div class="pg-links">
+                ${p.applicationUrl ? `<a class="pg-link" href="${esc(p.applicationUrl)}" target="_blank" rel="noopener">${esc(t.applyPortal)} ↗</a>` : ""}
+                ${p.officialUrl ? `<a class="pg-link pg-link-sec" href="${esc(p.officialUrl)}" target="_blank" rel="noopener">${esc(t.openSrc)} ↗</a>` : ""}
+              </div>
             </article>`;
           })
           .join("")
@@ -184,6 +194,41 @@
     }
   }
 
+  function renderOpp() {
+    const t = T[lang];
+    byId("pg-opp-intro").textContent = t.oppIntro;
+    const opps = DATA.opportunities || [];
+    const kpiIds = new Set(["finanze.piano-debito", "economia.transazioni", "economia.sfitto", "finanze.imposte-pg", "economia.utile-pg", "economia.pg-senza-utile", "economia.forme-giuridiche", "economia.addetti"]);
+    const kpis = opps.filter((o) => kpiIds.has(o.id));
+    const featured = opps.filter((o) => !kpiIds.has(o.id));
+    const kpiHtml = kpis.length
+      ? `<div class="pg-grid">${kpis.map((o) => `<article class="pg-card">
+          <div class="pg-card-top"><span class="pg-cat">${esc(o.year)}</span><span class="pg-ref">${esc(o.id)}</span></div>
+          <h2>${esc(L(o.label))}</h2>
+          <p class="pg-kpi">${esc(fmt(o.value))} <small>${esc(o.unit)}</small></p>
+        </article>`).join("")}</div>`
+      : "";
+    const featHtml = featured.map((o) => {
+      const chartsHtml = (o.charts || []).map((c) => {
+        const max = Math.max(...c.data.map((r) => Math.abs(r.value || 0)), 1e-9);
+        const rows = c.data.slice(0, 12).map((r) => {
+          const pct = Math.max(1, Math.round((Math.abs(r.value || 0) / max) * 100));
+          return `<div class="pg-bar-row"><div class="pg-bar-lbl"><span>${esc(L(r.label))}</span><b>${esc(fmt(r.value))} ${esc(c.unit)}</b></div><div class="pg-bar-track"><i data-w="${pct}"></i></div></div>`;
+        }).join("");
+        return `<div class="pg-chart"><h3>${esc(L(c.title))}</h3>${rows}</div>`;
+      }).join("");
+      return `<article class="pg-card pg-opp-card">
+        <div class="pg-card-top"><span class="pg-cat">${esc(o.year)}</span><span class="pg-ref">${esc(o.id)}</span></div>
+        <h2>${esc(L(o.label))}</h2>
+        <p class="pg-kpi">${esc(fmt(o.value))} <small>${esc(o.unit)}</small></p>
+        ${chartsHtml}
+      </article>`;
+    }).join("");
+    const root = byId("pg-opp");
+    root.innerHTML = featHtml + kpiHtml;
+    for (const el of root.querySelectorAll("i[data-w]")) el.style.width = `${el.dataset.w}%`;
+  }
+
   function render() {
     const t = T[lang];
     document.documentElement.lang = lang;
@@ -192,6 +237,7 @@
     byId("pg-h1").textContent = t.title;
     byId("pg-lede").textContent = t.lede;
     byId("pg-tab-prog").textContent = t.tabProg;
+    byId("pg-tab-opp").textContent = t.tabOpp;
     byId("pg-tab-gaps").textContent = t.tabGaps;
     byId("pg-q").placeholder = t.search;
     byId("pg-q").setAttribute("aria-label", t.search);
@@ -200,17 +246,21 @@
     byId("pg-it").setAttribute("aria-pressed", String(lang === "it"));
     byId("pg-en").setAttribute("aria-pressed", String(lang === "en"));
     byId("pg-tab-prog").setAttribute("aria-selected", String(tab === "prog"));
+    byId("pg-tab-opp").setAttribute("aria-selected", String(tab === "opp"));
     byId("pg-tab-gaps").setAttribute("aria-selected", String(tab === "gaps"));
     byId("pg-panel-prog").hidden = tab !== "prog";
+    byId("pg-panel-opp").hidden = tab !== "opp";
     byId("pg-panel-gaps").hidden = tab !== "gaps";
     renderChips();
     renderPrograms();
+    renderOpp();
     renderGaps();
   }
 
   byId("pg-it").addEventListener("click", () => { lang = "it"; render(); });
   byId("pg-en").addEventListener("click", () => { lang = "en"; render(); });
   byId("pg-tab-prog").addEventListener("click", () => { tab = "prog"; render(); });
+  byId("pg-tab-opp").addEventListener("click", () => { tab = "opp"; render(); });
   byId("pg-tab-gaps").addEventListener("click", () => { tab = "gaps"; render(); });
   byId("pg-q").addEventListener("input", (e) => { query = e.target.value; renderPrograms(); });
 

@@ -10,6 +10,7 @@
     "linkedIndicator": "economia.lavoro",
     "linkedLine": null,
     "status": "check_official_source",
+    "applicationUrl": "https://www.lugano.ch",
     "officialUrl": "https://www.lugano.ch/dam/jcr:f89681db-6cca-4833-8346-7c3de4735f8a/LNW%20Rapporto%20di%20attivit%C3%A0%202025.pdf",
     "sourceNote": "src/iniziative.ts (star economia.lavoro, cost centre 5121 'Prossimità e lavoro', LNW activity reports 2022–2025); URL from sources/MANIFEST.json."
   },
@@ -136,6 +137,7 @@
     "linkedIndicator": "economia.commesse",
     "linkedLine": null,
     "status": "check_official_source",
+    "applicationUrl": "https://www.simap.ch",
     "officialUrl": "https://www.lugano.ch/dam/jcr:dd115cd0-f784-4e0f-9cc2-62ee95e004ce/Lista%20commesse%20pubbliche%202025.xlsx",
     "sourceNote": "src/iniziative.ts (star economia.commesse; LCPubb art. 7 cpv. 5 list above CHF 5,000); URL from sources/MANIFEST.json."
   },
@@ -164,6 +166,7 @@
     "linkedIndicator": "sociale.contributi",
     "linkedLine": "512",
     "status": "check_official_source",
+    "applicationUrl": "https://www.ti.ch/ripam",
     "officialUrl": "https://www3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/12083",
     "sourceNote": "src/sociale.ts (star sociale.contributi, line 512, LaLPC art. 33); URL from sources/MANIFEST.json."
   },
@@ -178,6 +181,7 @@
     "linkedIndicator": "sociale.pc",
     "linkedLine": "522",
     "status": "check_official_source",
+    "applicationUrl": "https://www.iasticino.ch",
     "officialUrl": "https://www3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/12083",
     "sourceNote": "src/sociale.ts (stars sociale.pc and sociale.contributi, lines 522/532); URL from sources/MANIFEST.json."
   },
@@ -192,6 +196,7 @@
     "linkedIndicator": "sociale.casi",
     "linkedLine": "572",
     "status": "check_official_source",
+    "applicationUrl": "https://www.lugano.ch",
     "officialUrl": "https://statistica.lugano.ch/site/wp-content/uploads/2026/06/A5_LiC_2026_Web_def.pdf",
     "sourceNote": "src/sociale.ts (stars sociale.casi and sociale.assistiti, line 572); source PDF URL from sources/MANIFEST.json."
   },
@@ -206,6 +211,7 @@
     "linkedIndicator": "sociale.prestazioni",
     "linkedLine": null,
     "status": "check_official_source",
+    "applicationUrl": "https://www.lugano.ch",
     "officialUrl": "https://statistica.lugano.ch/site/wp-content/uploads/2026/06/A5_LiC_2026_Web_def.pdf",
     "sourceNote": "src/sociale.ts (star sociale.prestazioni); source PDF URL from sources/MANIFEST.json."
   },

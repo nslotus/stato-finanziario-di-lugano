@@ -23,6 +23,7 @@
   <p class="pg-lede" id="pg-lede"></p>
   <nav class="pg-tabs" role="tablist">
     <button id="pg-tab-prog" type="button" role="tab" aria-selected="true"></button>
+    <button id="pg-tab-opp" type="button" role="tab" aria-selected="false"></button>
     <button id="pg-tab-gaps" type="button" role="tab" aria-selected="false"></button>
   </nav>
 </header>
@@ -36,6 +37,11 @@
     <p class="pg-count small" id="pg-count" aria-live="polite"></p>
     <div class="pg-grid" id="pg-list"></div>
     <p class="small pg-note" id="pg-prog-note"></p>
+  </section>
+
+  <section id="pg-panel-opp" role="tabpanel" aria-labelledby="pg-tab-opp" hidden>
+    <p class="pg-note small" id="pg-opp-intro"></p>
+    <div class="pg-opp-list" id="pg-opp"></div>
   </section>
 
   <section id="pg-panel-gaps" role="tabpanel" aria-labelledby="pg-tab-gaps" hidden>

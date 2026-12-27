@@ -460,8 +460,39 @@ writeFile("docs/data/agent/catalog.json", `${JSON.stringify(catalogExport, null,
 writeFile("docs/data/agent/gaps.json", `${JSON.stringify(gapsExport, null, 2)}\n`);
 writeFile("docs/data/agent/programs.json", `${JSON.stringify(programsExport, null, 2)}\n`);
 writeFile("docs/data/agent/schema.json", `${JSON.stringify(schemaExport, null, 2)}\n`);
-// Classic-script bundle so static CSP-locked pages (no fetch()) can load programs and gaps directly.
-const agentUiJs = `window.AGENT_UI = ${JSON.stringify({ sourcesAsOf: starsData.sourcesAsOf ?? null, programs: programsExport.items, gaps: gapsExport.items })};\n`;
+// Classic-script bundle so static CSP-locked pages (no fetch()) can load programs, gaps, and decision snapshots directly.
+const OPPORTUNITY_IDS = [
+  "economia.commesse",
+  "finanze.piano-investimenti",
+  "finanze.piano-rivalorizzazioni",
+  "finanze.piano-debito",
+  "economia.transazioni",
+  "economia.sfitto",
+  "finanze.imposte-pg",
+  "economia.utile-pg",
+  "economia.pg-senza-utile",
+  "economia.forme-giuridiche",
+  "economia.addetti",
+];
+const opportunities = OPPORTUNITY_IDS.map((id) => {
+  const st = starsData.stars.find((s) => s.id === id);
+  if (!st) return null;
+  const hbars = (st.detail ?? []).filter((d) => Array.isArray(d.chart?.data)).map((d) => ({
+    title: d.title,
+    unit: d.chart.unit ?? st.unit,
+    data: d.chart.data.map((row) => ({ label: row.label, value: row.value })),
+  }));
+  return {
+    id: st.id,
+    label: st.label,
+    value: st.value,
+    unit: st.unit,
+    year: st.year,
+    source: st.source?.ref ?? st.source?.title ?? null,
+    charts: hbars,
+  };
+}).filter(Boolean);
+const agentUiJs = `window.AGENT_UI = ${JSON.stringify({ sourcesAsOf: starsData.sourcesAsOf ?? null, programs: programsExport.items, gaps: gapsExport.items, opportunities })};\n`;
 writeFile("docs/data/agent-ui.js", agentUiJs);
 writeFile("docs/llms.txt", llmsTxt);
 execFileSync(process.execPath, [path.join(ROOT, "tools/build-calendar.mjs")], { cwd: ROOT, stdio: "inherit" });
