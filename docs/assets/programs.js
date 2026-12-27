@@ -9,8 +9,9 @@
       title: "Programmi pubblici e lacune dei dati",
       lede: "Iniziative, formazione e sostegni citati nei documenti archiviati della Città di Lugano, e le 7 lacune ancora da pubblicare.",
       tabProg: "Programmi",
-      tabOpp: "Opportunità e dati",
-      tabGaps: "Lacune dei dati (7)",
+      tabOpp: "Dati",
+      tabGaps: "Lacune (7)",
+      oppRoles: { all: "Tutti", suppliers: "Fornitori", property: "Immobili", business: "Imprese" },
       oppIntro: "Quadro sintetico per fornitori, imprese, investitori immobiliari e residenti: commesse pubbliche, investimenti pianificati, 22 beni da vendere, debito e indicatori fiscali. Ogni valore proviene dai documenti archiviati.",
       applyPortal: "Portale / Domanda",
       search: "Cercate per nome, categoria o voce…",
@@ -44,7 +45,7 @@
       fields: "Campi mancanti",
       foiLabel: "Bozza richiesta LTrasp / FOI",
       copy: "Copia testo",
-      copied: "Copiato",
+      copied: (num) => `Copiato — incollate in email o Issue #${num}`,
       issueLink: "Vai alla issue GitHub",
       calLink: "Calendario del bilancio (.ics) ↓",
       relevance: { very_high: "Rilevanza molto alta", high: "Rilevanza alta", medium: "Rilevanza media", low: "Rilevanza bassa" },
@@ -55,8 +56,9 @@
       title: "Public programs and data gaps",
       lede: "Initiatives, training, and support cited in Lugano's archived public documents, plus the 7 gaps not yet published.",
       tabProg: "Programs",
-      tabOpp: "Opportunities & data",
-      tabGaps: "Data gaps (7)",
+      tabOpp: "Data",
+      tabGaps: "Gaps (7)",
+      oppRoles: { all: "All", suppliers: "Suppliers", property: "Property", business: "Business" },
       oppIntro: "Snapshot for suppliers, businesses, real-estate investors, and residents: public contracts, planned investments, 22 assets to sell, debt, and tax indicators. Every value comes from archived documents.",
       applyPortal: "Portal / Apply",
       search: "Search by name, category, or budget line…",
@@ -90,7 +92,7 @@
       fields: "Missing fields",
       foiLabel: "FOI / LTrasp request draft",
       copy: "Copy draft",
-      copied: "Copied",
+      copied: (num) => `Copied — paste into email or Issue #${num}`,
       issueLink: "Open GitHub Issue",
       calLink: "Budget calendar (.ics) ↓",
       relevance: { very_high: "Very high relevance", high: "High relevance", medium: "Medium relevance", low: "Low relevance" },
@@ -98,9 +100,10 @@
     },
   };
 
-  let lang = (location.hash.includes("en") ? "en" : "it");
+  let lang = location.hash.includes("-en") || location.hash === "#en" ? "en" : "it";
   let tab = location.hash.startsWith("#gaps") ? "gaps" : location.hash.startsWith("#opp") ? "opp" : "prog";
   let audience = "all";
+  let oppRole = "all";
   let query = "";
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -185,8 +188,8 @@
         const text = L(g.foiTemplate);
         try {
           await navigator.clipboard.writeText(text);
-          btn.textContent = T[lang].copied;
-          setTimeout(() => { btn.textContent = T[lang].copy; }, 1600);
+          btn.textContent = T[lang].copied(g.issue);
+          setTimeout(() => { btn.textContent = T[lang].copy; }, 2200);
         } catch {
           btn.textContent = T[lang].copy;
         }
@@ -194,10 +197,32 @@
     }
   }
 
+  const OPP_ROLES = {
+    suppliers: new Set(["economia.commesse", "finanze.piano-investimenti"]),
+    property: new Set(["finanze.piano-rivalorizzazioni", "finanze.piano-debito", "economia.transazioni", "economia.sfitto"]),
+    business: new Set(["finanze.imposte-pg", "economia.utile-pg", "economia.pg-senza-utile", "economia.forme-giuridiche", "economia.addetti"]),
+  };
+
+  function renderOppRoles() {
+    const t = T[lang];
+    const keys = ["all", "suppliers", "property", "business"];
+    byId("pg-opp-role").innerHTML = keys
+      .map((k) => `<button type="button" class="pg-chip" data-role="${k}" aria-pressed="${oppRole === k}">${esc(t.oppRoles[k])}</button>`)
+      .join("");
+    for (const btn of byId("pg-opp-role").querySelectorAll("[data-role]")) {
+      btn.addEventListener("click", () => {
+        oppRole = btn.dataset.role;
+        renderOppRoles();
+        renderOpp();
+      });
+    }
+  }
+
   function renderOpp() {
     const t = T[lang];
     byId("pg-opp-intro").textContent = t.oppIntro;
-    const opps = DATA.opportunities || [];
+    const allow = oppRole === "all" ? null : OPP_ROLES[oppRole];
+    const opps = (DATA.opportunities || []).filter((o) => !allow || allow.has(o.id));
     const kpiIds = new Set(["finanze.piano-debito", "economia.transazioni", "economia.sfitto", "finanze.imposte-pg", "economia.utile-pg", "economia.pg-senza-utile", "economia.forme-giuridiche", "economia.addetti"]);
     const kpis = opps.filter((o) => kpiIds.has(o.id));
     const featured = opps.filter((o) => !kpiIds.has(o.id));
@@ -253,6 +278,7 @@
     byId("pg-panel-gaps").hidden = tab !== "gaps";
     renderChips();
     renderPrograms();
+    renderOppRoles();
     renderOpp();
     renderGaps();
   }
