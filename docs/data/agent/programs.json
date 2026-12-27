@@ -21,7 +21,7 @@
       "linkedIndicator": "economia.lavoro",
       "linkedLine": null,
       "status": "check_official_source",
-      "applicationUrl": "https://www.lugano.ch",
+      "applicationUrl": "https://www.lugano.ch/temi-servizi/lavoro-e-impresa/trovare-lavoro/luganonetwork/",
       "officialUrl": "https://www.lugano.ch/dam/jcr:f89681db-6cca-4833-8346-7c3de4735f8a/LNW%20Rapporto%20di%20attivit%C3%A0%202025.pdf",
       "sourceNote": "src/iniziative.ts (star economia.lavoro, cost centre 5121 'Prossimità e lavoro', LNW activity reports 2022–2025); URL from sources/MANIFEST.json."
     },
@@ -55,6 +55,7 @@
       "linkedIndicator": "economia.living-lab",
       "linkedLine": "31991100",
       "status": "check_official_source",
+      "applicationUrl": "https://www.luganolivinglab.ch/",
       "officialUrl": "https://www.lugano.ch/dam/jcr:5b2703d5-bf4c-446d-85d9-20bfdc2b2fc6/Messaggio%20generale_Preventivo%202027.pdf",
       "sourceNote": "src/iniziative.ts (star economia.living-lab, cost centre 1230, account 31991100); URL from sources/MANIFEST.json."
     },
@@ -122,6 +123,7 @@
       "linkedIndicator": "economia.promozione",
       "linkedLine": "36368000",
       "status": "check_official_source",
+      "applicationUrl": "https://www.ersl.ch/aziende-privati",
       "officialUrl": "https://www.lugano.ch/dam/jcr:5b2703d5-bf4c-446d-85d9-20bfdc2b2fc6/Messaggio%20generale_Preventivo%202027.pdf",
       "sourceNote": "src/iniziative.ts (star economia.promozione, account 36368000); URL from sources/MANIFEST.json."
     },
@@ -190,6 +192,7 @@
       "linkedIndicator": "economia.plan-b",
       "linkedLine": null,
       "status": "check_official_source",
+      "applicationUrl": "https://planb.lugano.ch/",
       "officialUrl": "https://planb.lugano.ch/wp-content/uploads/2026/06/LVGA_Tether_Mou_EN.pdf",
       "sourceNote": "src/iniziative.ts (star economia.plan-b; 2026–2030 MoU); URL from sources/MANIFEST.json."
     },
@@ -223,7 +226,7 @@
       "linkedIndicator": "sociale.pc",
       "linkedLine": "522",
       "status": "check_official_source",
-      "applicationUrl": "https://www.iasticino.ch",
+      "applicationUrl": "https://www4.ti.ch/dss/ias/prestazioni-e-contributi/scheda/p/s/dettaglio/prestazioni-complementari-allavs-e-allai/prestazioni-complementari-come-fare-richiesta/",
       "officialUrl": "https://www3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/12083",
       "sourceNote": "src/sociale.ts (stars sociale.pc and sociale.contributi, lines 522/532); URL from sources/MANIFEST.json."
     },
@@ -240,7 +243,7 @@
       "linkedIndicator": "sociale.casi",
       "linkedLine": "572",
       "status": "check_official_source",
-      "applicationUrl": "https://www.lugano.ch",
+      "applicationUrl": "https://www.lugano.ch/temi-servizi/sociale/prestazioni-sociali/cantonali/",
       "officialUrl": "https://statistica.lugano.ch/site/wp-content/uploads/2026/06/A5_LiC_2026_Web_def.pdf",
       "sourceNote": "src/sociale.ts (stars sociale.casi and sociale.assistiti, line 572); source PDF URL from sources/MANIFEST.json."
     },
@@ -258,7 +261,7 @@
       "linkedIndicator": "sociale.prestazioni",
       "linkedLine": null,
       "status": "check_official_source",
-      "applicationUrl": "https://www.lugano.ch",
+      "applicationUrl": "https://www.lugano.ch/temi-servizi/sociale/prestazioni-sociali/comunali/",
       "officialUrl": "https://statistica.lugano.ch/site/wp-content/uploads/2026/06/A5_LiC_2026_Web_def.pdf",
       "sourceNote": "src/sociale.ts (star sociale.prestazioni); source PDF URL from sources/MANIFEST.json."
     },
@@ -275,6 +278,7 @@
       "linkedIndicator": "sociale.nidi",
       "linkedLine": null,
       "status": "check_official_source",
+      "applicationUrl": "https://lugano-lis.ch/asili-nido-e-casa-primavera/nidi-d-infanzia/iscrizioni-ammissioni-e-costi/",
       "officialUrl": "https://www.lugano.ch/downloadCc?name=RispostaInterrogazione_1426.pdf&type=risposte&unid=6AE9B8E9477E45FFC1258B6A0030C1D3",
       "sourceNote": "src/sociale.ts (star sociale.nidi); source PDF URL from sources/MANIFEST.json."
     },
@@ -292,6 +296,7 @@
       "linkedIndicator": "ambiente.energia",
       "linkedLine": "769",
       "status": "check_official_source",
+      "applicationUrl": "https://www.lugano.ch/temi-servizi/energia-ambiente/energia/incentivi-efficienza-energetica/",
       "officialUrl": "https://www.lugano.ch/dam/jcr:e6231a39-ee28-4066-92c9-3f62e5f5da89/PECo.pdf",
       "sourceNote": "src/ambiente.ts (star ambiente.energia, line 769); URL from sources/MANIFEST.json."
     },
