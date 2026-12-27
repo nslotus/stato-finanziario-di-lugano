@@ -261,5 +261,95 @@
     "status": "check_official_source",
     "officialUrl": "https://www.lugano.ch/dam/jcr:5b2703d5-bf4c-446d-85d9-20bfdc2b2fc6/Messaggio%20generale_Preventivo%202027.pdf",
     "sourceNote": "src/cultura.ts (star cultura.istituzioni); URL from sources/MANIFEST.json."
+  },
+  {
+    "id": "ti-uast-study-grants",
+    "title": {
+      "it": "Borse di studio, assegni di tirocinio e prestiti (DECS / UAST Ticino)",
+      "en": "Study grants, apprenticeship allowances and loans (DECS / UAST Ticino)"
+    },
+    "category": "grant",
+    "eligibility": ["students"],
+    "linkedIndicator": "istruzione.usi",
+    "linkedLine": null,
+    "status": "annual",
+    "applicationUrl": "https://www.ti.ch/aiutistudio",
+    "officialUrl": "https://www.ti.ch/aiutistudio",
+    "sourceNote": "Canton Ticino Ufficio degli aiuti allo studio (UAST); verified live redirect (HTTP 301 -> ti.ch)."
+  },
+  {
+    "id": "usi-startup-centre",
+    "title": {
+      "it": "USI Startup Centre (incubazione, mentoring e supporto founder)",
+      "en": "USI Startup Centre (incubation, mentoring and founder support)"
+    },
+    "category": "initiative",
+    "eligibility": ["students", "businesses"],
+    "linkedIndicator": "istruzione.usi",
+    "linkedLine": null,
+    "status": "check_official_source",
+    "applicationUrl": "https://www.usi.ch/en/research/technology-transfer/usi-startup-centre",
+    "officialUrl": "https://www.usi.ch/en/research/technology-transfer/usi-startup-centre",
+    "sourceNote": "Università della Svizzera italiana (Lugano); verified HTTP 200."
+  },
+  {
+    "id": "innosuisse-training-ticino",
+    "title": {
+      "it": "Corsi gratuiti Innosuisse Entrepreneurship Training (Ticino)",
+      "en": "Innosuisse Entrepreneurship Training courses (Ticino)"
+    },
+    "category": "training",
+    "eligibility": ["students", "businesses"],
+    "linkedIndicator": "istruzione.usi",
+    "linkedLine": null,
+    "status": "check_official_source",
+    "applicationUrl": "https://innosuisse-training-ticino.ch/it",
+    "officialUrl": "https://innosuisse-training-ticino.ch/it",
+    "sourceNote": "Regional Innosuisse training delivered with USI & SUPSI; verified HTTP 301 -> /it."
+  },
+  {
+    "id": "boldbrain-startup-challenge",
+    "title": {
+      "it": "Boldbrain Startup Challenge (acceleratore e premi per startup in Ticino)",
+      "en": "Boldbrain Startup Challenge (accelerator and startup prizes in Ticino)"
+    },
+    "category": "grant",
+    "eligibility": ["students", "businesses"],
+    "linkedIndicator": "economia.sviluppo",
+    "linkedLine": null,
+    "status": "annual",
+    "applicationUrl": "https://www.boldbrain.ch/",
+    "officialUrl": "https://www.boldbrain.ch/",
+    "sourceNote": "Organised by Fondazione Agire & USI Startup Centre; verified HTTP 200."
+  },
+  {
+    "id": "fondazione-agire-ris",
+    "title": {
+      "it": "Fondazione Agire / Sistema regionale d'innovazione (RIS Ticino)",
+      "en": "Fondazione Agire / Regional Innovation System (RIS Ticino)"
+    },
+    "category": "initiative",
+    "eligibility": ["businesses", "students"],
+    "linkedIndicator": "economia.sviluppo",
+    "linkedLine": null,
+    "status": "check_official_source",
+    "applicationUrl": "https://agire.ch/",
+    "officialUrl": "https://agire.ch/",
+    "sourceNote": "Ticino regional innovation agency; verified HTTP 301 -> agire.ch."
+  },
+  {
+    "id": "innosuisse-startup-innovation-projects",
+    "title": {
+      "it": "Innosuisse — Progetti d'innovazione per startup (finanziamento federale diretto)",
+      "en": "Innosuisse — Start-up innovation projects (direct federal funding)"
+    },
+    "category": "grant",
+    "eligibility": ["businesses"],
+    "linkedIndicator": "economia.sviluppo",
+    "linkedLine": null,
+    "status": "check_official_source",
+    "applicationUrl": "https://www.innosuisse.admin.ch/en/start-up-innovation-projects",
+    "officialUrl": "https://www.innosuisse.admin.ch/en/start-up-innovation-projects",
+    "sourceNote": "Swiss Innovation Agency (federal non-dilutive startup funding); verified HTTP 200."
   }
 ]
